@@ -488,6 +488,53 @@
     .signal-group span::before { content:"·"; margin-right:.75rem; color:var(--gold); }
     @keyframes marquee { to { transform: translateX(-50%); } }
 
+    .news {
+      display: grid;
+      grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+      align-items: start;
+      gap: clamp(2rem, 5vw, 5rem);
+      padding-block: clamp(3rem, 6vw, 5rem);
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: var(--header-h);
+    }
+    .news .eyebrow { margin-bottom: .65rem; }
+    .news h2 {
+      margin: 0;
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(2.4rem, 4.3vw, 3.8rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -.04em;
+    }
+    .news-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line-strong);
+    }
+    .news-list li { border-bottom: 1px solid var(--line); }
+    .news-list a {
+      display: grid;
+      grid-template-columns: 6.2rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.15rem .35rem;
+      line-height: 1.65;
+      text-decoration: none;
+    }
+    .news-list time {
+      color: var(--gold);
+      font-size: .8rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .06em;
+    }
+    .news-arrow { color: var(--sage); }
+    .news-list a:hover, .news-list a:focus-visible {
+      color: var(--gold);
+      background: var(--paper-2);
+    }
+    .news-list a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
     .section-kicker {
       position: absolute;
       top: clamp(3rem, 6vw, 4rem);
@@ -799,6 +846,9 @@
       .signal-group { padding-left:1.6rem; }
       .section-heading { margin-bottom:2.4rem; }
       .section-kicker { font-size:3.2rem; top:2.8rem; }
+      .news { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 3rem; }
+      .news-list a { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; }
+      .news-arrow { grid-column: 2; grid-row: 1 / span 2; }
       .learning-item { grid-template-columns:1fr; gap:.75rem; }
       .learning-facts { justify-content:flex-start; text-align:left; }
       .learning-item.is-featured { padding:1.3rem .9rem; }
@@ -935,6 +985,7 @@
 
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
       <nav class="nav-links" id="navLinks" aria-label="主要ナビゲーション">
+        <a href="#news" lang="en">What's New</a>
         <details class="nav-disclosure" name="header-submenus">
           <summary class="nav-highlight">次元</summary>
           <ul class="nav-disclosure-links">
@@ -1023,6 +1074,36 @@
         </div>
       </div>
     </div>
+
+    <section class="section news" id="news" aria-labelledby="news-title" tabindex="-1">
+      <header>
+        <p class="eyebrow">更新情報</p>
+        <h2 id="news-title" lang="en">What's New</h2>
+      </header>
+      <ul class="news-list" role="list">
+        <li>
+          <a href="assets/physical-ai-advanced-1-certificate.pdf">
+            <time datetime="2026-11-30">2026.11.30</time>
+            <span>Physical AI 応用編①の修了証を公開（PDF）</span>
+            <span class="news-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="moon.html">
+            <time datetime="2026-11-22">2026.11.22</time>
+            <span>「Moon」の鳥居に八咫烏が舞い降りるようになりました</span>
+            <span class="news-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="llm-course-2-2026/">
+            <time datetime="2026-11-15">2026.11.15</time>
+            <span>大規模言語モデル講座②のRAG実験ノートに、追加学習の結果を追記</span>
+            <span class="news-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
 
     <section class="section" id="learning" aria-labelledby="learning-title">
       <span class="section-kicker" aria-hidden="true">01</span>
