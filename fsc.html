@@ -23,8 +23,8 @@ sets the number of light marks. These choices are artistic mappings,
 NOT a scientific explanation of Maitreya, Monet or sacred geometry.
 The fine-structure constant is NOT the golden angle.
 
-All illustration, CSS and JavaScript are embedded. No network request is
-needed for rendering. Local system fonts are used intentionally.
+The garden illustration, CSS and JavaScript are embedded. The cat reuses
+the top page's local WebP images. Local system fonts are used intentionally.
 Deploy as index.html in the existing demimomi GitHub Pages directory.
 A local-file-only click handler resolves ./llm.html against the source URL
 without modifying the anchor's href attribute.
@@ -44,6 +44,7 @@ without modifying the anchor's href attribute.
   --max: 1256px; --gutter: clamp(22px,5.2vw,80px);
   --header-h: 87px; --ease: cubic-bezier(.22,.8,.24,1);
   --alpha-period: 137.035999177s;
+  --fsc-cat-size: clamp(112px,12vw,172px);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 106px; background: var(--paper); }
@@ -214,9 +215,35 @@ pre { overflow-x: auto; margin: 0; padding: 37px 24px 48px; color: #eceddc; tab-
 .closing h2 { font-size: clamp(40px,5.8vw,79px); line-height: 1.43; margin-bottom: 27px; }
 .closing h2 span { color: #6f7a55; }
 .closing p:not(.eyebrow) { max-width: 560px; margin: 0 auto 28px; font-size: 12px; line-height: 2.1; color: #5f6c58; }
-footer { width: min(calc(100% - var(--gutter)*2),var(--max)); min-height: 99px; display: flex; align-items: center; justify-content: space-between; margin: auto; gap: 20px; color: #6e7767; font-size: 9px; letter-spacing: .025em; }
+footer { width: min(calc(100% - var(--gutter)*2),var(--max)); min-height: 99px; display: flex; align-items: center; justify-content: space-between; margin: auto; gap: 20px; padding-inline-end: calc(var(--fsc-cat-size)*.65); color: #6e7767; font-size: 9px; letter-spacing: .025em; }
 .status { display: inline-flex; align-items: center; gap: 9px; }
 .status::before { content: ''; width: 5px; height: 5px; background: #839461; border-radius: 50%; }
+.fsc-cat {
+  position: fixed;
+  right: max(5px,env(safe-area-inset-right));
+  bottom: max(8px,env(safe-area-inset-bottom));
+  z-index: 45;
+  width: var(--fsc-cat-size);
+  pointer-events: none;
+  user-select: none;
+}
+.fsc-cat::before {
+  content: '';
+  position: absolute;
+  inset: auto 19% 2% 9%;
+  height: 22%;
+  border-radius: 50%;
+  border: 1px solid #94704440;
+  background: radial-gradient(ellipse,#718e7938,transparent 72%);
+  box-shadow: 0 0 0 4px #718e7924;
+}
+.fsc-cat img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(.82) drop-shadow(0 2px 3px #4b52482e);
+}
 /* Reveal is an enhancement, never a prerequisite for accessing the content. */
 .reveal { opacity: 1; }
 .js-reveal .reveal:not(.is-visible) { opacity: 0; transform: translateY(16px); }
@@ -275,7 +302,7 @@ footer { width: min(calc(100% - var(--gutter)*2),var(--max)); min-height: 99px; 
   .code-shell { max-width: 100%; } pre { font-size: 13px; }
 }
 @media(max-width:640px) {
-  :root { --gutter: 24px; --header-h: 70px; }
+  :root { --gutter: 24px; --header-h: 70px; --fsc-cat-size: clamp(90px,25vw,118px); }
   .nav-wrap { gap: 12px; } .brand > span:last-child { font-size: 10px; }
   .brand-mark { width: 32px; height: 32px; }
   .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-top: 108px; padding-bottom: 35px; gap: 31px; }
@@ -343,7 +370,7 @@ footer { width: min(calc(100% - var(--gutter)*2),var(--max)); min-height: 99px; 
   .closing p:not(.eyebrow) { font-size: 11px; }
   .closing .eyebrow { font-size: 8px; letter-spacing: .1em; }
   .closing-geometry { width: 640px; max-width: none; height: 640px; opacity: .36; }
-  footer { min-height: 98px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; font-size: 8px; }
+  footer { min-height: 98px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding-inline-end: 0; font-size: 8px; }
 }
 @media(max-width:360px) {
   :root { --gutter: 19px; }
@@ -361,7 +388,8 @@ footer { width: min(calc(100% - var(--gutter)*2),var(--max)); min-height: 99px; 
 }
 @media print {
   :root { --gutter: 20px; }
-  .site-header { position: static; } .nav-links,.nav-toggle,.motion-control,.scroll-progress { display: none !important; }
+  .site-header { position: static; } .nav-links,.nav-toggle,.motion-control,.scroll-progress,.fsc-cat { display: none !important; }
+  footer { padding-inline-end: 0; }
   .hero { padding-top: 30px; } .section { padding-top: 30px !important; padding-bottom: 30px !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .learning-summary { position: static; } .project-card,.principle { break-inside: avoid; }
@@ -645,11 +673,14 @@ model = AutoModel.<span class="tok-fn">from_pretrained</span>(
 </div>
 </section>
 </main>
+<div aria-hidden="true" class="fsc-cat">
+  <img id="fscCat" src="assets/cats/real-cat-poster.webp" data-animated-src="assets/cats/real-cat-site.webp" alt="" width="320" height="226" decoding="async" draggable="false">
+</div>
 <footer>
 <span>© <span id="year"></span> Toshiki Demizu / demimomi</span>
 <span class="status">Still edited by a human.</span>
 </footer>
-<noscript><style>.motion-control{display:none}.site-header{position:relative}.nav-wrap{flex-wrap:wrap}.nav-links{display:flex;position:static;flex-wrap:wrap;box-shadow:none;border:0;padding:0 0 12px}.nav-toggle{display:none}.hero{padding-top:45px}</style></noscript>
+<noscript><style>.motion-control{display:none}.site-header{position:relative}.nav-wrap{flex-wrap:wrap}.nav-links{display:flex;position:static;flex-wrap:wrap;box-shadow:none;border:0;padding:0 0 12px}.nav-toggle{display:none}.hero{padding-top:45px}@media(max-width:640px){.fsc-cat{width:72px}}</style></noscript>
 <script>
 (() => {
   'use strict';
@@ -928,6 +959,8 @@ model = AutoModel.<span class="tok-fn">from_pretrained</span>(
   const hero = document.getElementById('heroSystem');
   const photon = document.getElementById('photonCanvas');
   const pause = document.getElementById('motionControl');
+  const cat = document.getElementById('fscCat');
+  const catPoster = cat.getAttribute('src');
   let ctx = null, paused = reduced.matches, inView = true, frameId = 0;
   let simTime = 0, lastTime = 0;
   const random = rng(369137);
@@ -977,6 +1010,8 @@ model = AutoModel.<span class="tok-fn">from_pretrained</span>(
   }
   function syncAnimation() {
     root.classList.toggle('motion-off', paused || document.hidden);
+    const catSource = paused ? catPoster : cat.dataset.animatedSrc;
+    if (cat.getAttribute('src') !== catSource) cat.src = catSource;
     pause.setAttribute('aria-pressed', String(paused));
     const label = paused ? '\u30a2\u30cb\u30e1\u30fc\u30b7\u30e7\u30f3\u3092\u518d\u751f' : '\u30a2\u30cb\u30e1\u30fc\u30b7\u30e7\u30f3\u3092\u4e00\u6642\u505c\u6b62';
     pause.setAttribute('aria-label', label); pause.setAttribute('title', label);
