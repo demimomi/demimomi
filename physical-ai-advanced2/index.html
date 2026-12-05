@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b17">
+  <meta name="description" content="Physical AI 応用編②の最終課題制作記。Pandaアームが画像で治具を見つけ、接触後に差し直すはめ込み作業をMuJoCoで評価しました。">
+  <link rel="canonical" href="https://demimomi.github.io/demimomi/physical-ai-advanced2/">
+  <title>位置ずれに対応する部品のはめ込み | Physical AI 応用編②</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111b17;
+      --panel: #192820;
+      --panel-dark: #15221c;
+      --text: #f1f5eb;
+      --muted: #b3c5b9;
+      --line: #3c5146;
+      --accent: #adf3bc;
+      --amber: #ffd198;
+      font-family: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.72; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: .14em; }
+    a:focus-visible, video:focus-visible { outline: 2px solid var(--amber); outline-offset: 5px; }
+    .shell { width: min(1160px, 100% - clamp(32px, 8vw, 120px)); margin-inline: auto; }
+    .skip { position: absolute; top: .8rem; left: .8rem; padding: .5rem 1rem; color: var(--bg); background: var(--accent); transform: translateY(-180%); z-index: 1; }
+    .skip:focus { transform: none; }
+    header { border-bottom: 1px solid var(--line); }
+    header .shell { display: flex; justify-content: space-between; align-items: center; gap: 14px 30px; min-height: 69px; padding-block: 12px; }
+    .back { color: var(--text); font-size: .92rem; font-weight: 700; text-decoration: none; }
+    .back span { color: var(--accent); margin-inline-end: .45em; }
+    nav { display: flex; gap: 8px clamp(14px, 3vw, 36px); flex-wrap: wrap; }
+    nav a { color: var(--muted); font-size: .84rem; text-decoration: none; }
+    nav a:hover, .back:hover { color: var(--accent); text-decoration: underline; }
+    .hero { padding-block: clamp(42px, 7vw, 94px) clamp(34px, 6vw, 72px); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); align-items: center; gap: clamp(25px, 5vw, 76px); }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1 { font-size: clamp(2.15rem, 4.1vw, 3.3rem); line-height: 1.17; letter-spacing: -.055em; text-wrap: balance; }
+    .course { margin-bottom: 16px; color: var(--accent); font-size: .88rem; font-weight: 700; letter-spacing: .055em; }
+    .intro { margin-top: 20px; color: var(--muted); font-size: clamp(.96rem, 1.3vw, 1.08rem); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 21px; margin-top: 26px; font-size: .9rem; }
+    .button { display: inline-block; padding: 8px 15px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: var(--bg); font-weight: 750; text-decoration: none; }
+    .button:hover { background: #d2fbd8; }
+    .video { align-self: center; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 12px; background: #0a1724; }
+    figcaption { margin-top: 11px; color: var(--muted); font-size: .85rem; }
+    figcaption a { margin-inline-start: .5em; white-space: nowrap; }
+    .summary { margin-top: clamp(25px, 5vw, 61px); border-block: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr 1.15fr; }
+    .summary > div { padding: 17px clamp(10px, 3vw, 33px); display: grid; align-content: start; gap: 4px; }
+    .summary > div:first-child { padding-inline-start: 0; }
+    .summary > div + div { border-inline-start: 1px solid var(--line); }
+    .summary strong { font-size: clamp(1.2rem, 4vw, 2.5rem); color: var(--accent); line-height: 1.22; font-variant-numeric: tabular-nums; }
+    .summary span { color: var(--muted); font-size: .82rem; line-height: 1.45; }
+    .sections { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, .9fr); gap: clamp(30px, 5vw, 70px); padding-bottom: 50px; }
+    section { scroll-margin-top: 18px; }
+    h2 { font-size: clamp(1.5rem, 2.6vw, 2.12rem); letter-spacing: -.03em; line-height: 1.3; }
+    h2 + p { margin-block: 13px 21px; color: var(--muted); }
+    .results { overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--panel-dark); }
+    table { width: 100%; border-collapse: collapse; font-size: .91rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: 14px clamp(8px, 1.7vw, 19px); text-align: left; vertical-align: middle; }
+    thead { color: var(--muted); }
+    thead th { font-size: .79rem; }
+    tbody tr { border-top: 1px solid var(--line); }
+    tbody tr:last-child { background: var(--panel); }
+    tbody th { width: 44%; font-weight: 650; line-height: 1.45; }
+    td { width: 28%; }
+    td strong { color: var(--accent); }
+    .bar { display: block; width: 100%; max-width: 100px; height: 4px; margin-top: 5px; background: #3e5148; border-radius: 4px; }
+    .bar::before { content: ""; display: block; width: var(--value); height: 100%; background: var(--accent); border-radius: inherit; }
+    .result-note { margin-top: 13px; color: var(--muted); font-size: .83rem; }
+    .method { display: grid; margin-top: 15px; }
+    .method article { padding: 14px 0; border-top: 1px solid var(--line); }
+    .method h3 { color: var(--accent); font-size: 1rem; }
+    .method p { margin-top: 5px; color: var(--muted); font-size: .9rem; }
+    .next { padding: clamp(22px, 4vw, 43px); margin-bottom: clamp(40px, 7vw, 82px); border: 1px solid var(--line); border-radius: 12px; background: var(--panel); display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.5fr); gap: 18px 32px; }
+    .next p { font-size: .94rem; color: var(--muted); }
+    .next p + p { margin-top: 10px; }
+    .next strong { color: var(--amber); }
+    footer { border-top: 1px solid var(--line); }
+    footer .shell { display: flex; gap: 12px 35px; flex-wrap: wrap; justify-content: space-between; padding-block: 23px 29px; font-size: .83rem; color: var(--muted); }
+    @media (max-width: 860px) {
+      .hero-grid, .sections { grid-template-columns: 1fr; }
+      h1 { max-width: 13em; }
+      .video { max-width: 710px; }
+      .sections { padding-bottom: 35px; }
+    }
+    @media (max-width: 520px) {
+      header .shell { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .summary span, thead th { font-size: .75rem; }
+      .next { grid-template-columns: 1fr; }
+      .actions { gap: 10px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header>
+    <div class="shell">
+      <a class="back" href="https://demimomi.github.io/demimomi/"><span aria-hidden="true">←</span> ホームへ戻る</a>
+      <nav aria-label="ページ内の目次">
+        <a href="#demo">デモ</a><a href="#experiment">比較結果</a><a href="#method">実装</a><a href="#next">次の検証</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-grid">
+        <div>
+          <p class="course">Physical AI 応用編② ｜ 最終課題制作記</p>
+          <h1 id="title">位置ずれに対応する<br>部品のはめ込み</h1>
+          <p class="intro">Pandaアームがカメラで治具を見つけ、角形部品を差し込みます。数ミリの誤差で縁に当たったら、部品を引き上げて位置を修正し、差し直します。</p>
+          <div class="actions">
+            <a class="button" href="#experiment">20配置の比較を見る</a>
+            <a href="https://weblab.t.u-tokyo.ac.jp/lecture/course-list/physical-ai/advanced2/">松尾・岩澤研究室の講座案内 ↗</a>
+          </div>
+        </div>
+        <figure class="video" id="demo">
+          <video controls playsinline preload="metadata" poster="preview.webp" aria-label="同じ位置ずれで、差し込み動作を左右比較した27秒の試作動画" aria-describedby="demo-caption">
+            <source src="preview.mp4" type="video/mp4">
+            <a href="preview.mp4">試作動画（MP4）を開く</a>
+          </video>
+          <figcaption id="demo-caption">27秒の試作動画。左は縁との接触で停止。右は部品を持ち上げて横へずらし、差し直したあと手を離します。<a href="preview.mp4">MP4を開く</a></figcaption>
+        </figure>
+      </div>
+      <div class="summary" aria-label="試作の概要">
+        <div><strong>9 / 10</strong><span>カメラずれありでの着座成功<br>再試行あり</span></div>
+        <div><strong>20配置</strong><span>3方式を同じ条件で比較</span></div>
+        <div><strong>MuJoCo</strong><span>Pandaアームによるシミュレーション</span></div>
+      </div>
+    </section>
+    <div class="sections">
+      <section id="experiment" aria-labelledby="experiment-title">
+        <h2 id="experiment-title">同じ条件での比較</h2>
+        <p>治具の配置と照明を変え、3方式を同じ条件で比較しました。20配置のうち10配置では、カメラの設置位置を前後・左右にそれぞれ2.2〜3.2&nbsp;mmずらしています。</p>
+        <div class="results">
+          <table aria-label="カメラの取り付け条件ごとの着座成功数">
+            <thead><tr><th scope="col">方式</th><th scope="col">ずれなし</th><th scope="col">ずれあり</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">固定座標</th><td>0 / 10<span class="bar" style="--value:0%" aria-hidden="true"></span></td><td>0 / 10<span class="bar" style="--value:0%" aria-hidden="true"></span></td></tr>
+              <tr><th scope="row">AIで位置推定</th><td>10 / 10<span class="bar" style="--value:100%" aria-hidden="true"></span></td><td>0 / 10<span class="bar" style="--value:0%" aria-hidden="true"></span></td></tr>
+              <tr><th scope="row">AI＋接触後の再試行</th><td><strong>10 / 10</strong><span class="bar" style="--value:100%" aria-hidden="true"></span></td><td><strong>9 / 10</strong><span class="bar" style="--value:90%" aria-hidden="true"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="result-note">部品を解放して手を離したあと、治具の底との接触、位置、傾きが条件を満たせば成功と判定。部品と治具は各1種類です。</p>
+      </section>
+      <section id="method" aria-labelledby="method-title">
+        <h2 id="method-title">実装した動作</h2>
+        <div class="method">
+          <article><h3>画像から治具を見つける</h3><p>真上から撮影した96×96画素のRGB画像を使います。合成画像で学習したロジスティック回帰で治具の縁を抽出し、その重心から挿入目標を求めます。</p></article>
+          <article><h3>部品をつかんで運ぶ</h3><p>減衰付き最小二乗法で逆運動学を解き、手先を下向きに保って搬送します。部品はグリッパーとの接触と摩擦で保持します。</p></article>
+          <article><h3>接触したら差し直す</h3><p>縁との接触力が0.8&nbsp;Nを超えたら下降を打ち切ります。接触点を手がかりに横へずらし、再試行します。接触点と接触力はシミュレータから取得しています。</p></article>
+        </div>
+      </section>
+    </div>
+    <section class="next" id="next" aria-labelledby="next-title">
+      <h2 id="next-title">次の検証</h2>
+      <div>
+        <p><strong>再試行の時間を短縮する。</strong> カメラずれありの成功9件は、平均25.13秒かかりました。着座できなかった1件の接触ログを調べ、差し直す方向の選び方を見直します。</p>
+        <p>提出用の動画では、同じ位置ずれから始めて、縁との接触、引き上げ、差し直し、着座確認までを左右で見せます。</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell">
+      <p><time datetime="2026-12-05">2026年12月5日</time>時点の進捗</p>
+      <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/526cc497b73413ecd990200b926be9357c6e6b26/franka_emika_panda">使用モデル：MuJoCo Menagerie の Panda ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
