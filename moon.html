@@ -154,6 +154,12 @@
       mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 97%);
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 97%);
     }
+    @media (prefers-reduced-motion: no-preference) {
+      .moon-cycle > g { animation: moon-cycle-emerge 2.8s ease-out both; }
+      .moon-cycle > g:nth-child(2) { animation-delay: .3s; }
+      .moon-cycle > g:nth-child(3) { animation-delay: .6s; }
+    }
+    @keyframes moon-cycle-emerge { from { opacity: 0; } to { opacity: 1; } }
     /* A landing pass, a quiet look at the cats, then a later flyby. */
     @media (prefers-reduced-motion: no-preference) {
       .moon-yatagarasu, .moon-yatagarasu [class] {
@@ -766,6 +772,23 @@
 
             <g mask="url(#sceneEdge)">
             <circle cx="610" cy="145" r="220" fill="url(#halo)"/>
+            <g class="moon-cycle" text-anchor="middle" font-family="Georgia, serif" font-size="42">
+              <g transform="translate(511 87)" fill="#d8bf97">
+                <text opacity=".38">3</text>
+                <text y="18" font-size="11" opacity=".64">創造</text>
+                <path d="M0-45v-12m-6 6h12m-9-3 6 6m0-6-6 6" fill="none" stroke="#d8bf97" stroke-opacity=".53" stroke-width=".8"/>
+              </g>
+              <g transform="translate(610 54)" fill="#a8bb95">
+                <text font-size="38" opacity=".40">6</text>
+                <text x="30" y="-7" font-size="11" opacity=".64">維持</text>
+                <circle cx="30" cy="-24" r="4.5" fill="none" stroke="#a8bb95" stroke-opacity=".52" stroke-width=".8"/>
+              </g>
+              <g transform="translate(710 87)" fill="#c3978f">
+                <text opacity=".42">9</text>
+                <text y="18" font-size="11" opacity=".64">破壊</text>
+                <path d="m-1-48 2-4 2 3-2 3Zm6-8 1-2 1 2-1 1Zm-9-2 1-2 1 1-1 2Z" opacity=".55"/>
+              </g>
+            </g>
             <circle cx="610" cy="139" r="114" stroke="#a9b08a" stroke-opacity=".16" stroke-width=".7"/>
             <circle cx="610" cy="139" r="124" stroke="#a9b08a" stroke-opacity=".22" stroke-width="1" stroke-dasharray="1 15"/>
             <circle cx="610" cy="139" r="85" fill="url(#moonFace)" opacity=".91"/>

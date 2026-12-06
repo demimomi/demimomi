@@ -382,6 +382,30 @@
       isolation: isolate;
       perspective: 900px;
     }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-system, .hero-copy { --precession-period: 137.035999s; }
+      .hero-copy > :is(.earth-wordmark, .eyebrow, #hero-title, .hero-lead) {
+        --precession-x: clamp(3px, .52vw, 8px);
+        --precession-y: clamp(2px, .32vw, 5px);
+        animation: hero-precession var(--precession-period) -11s linear infinite;
+      }
+      .solar-precession {
+        --precession-x: clamp(5px, .8vw, 12px);
+        --precession-y: clamp(3px, .48vw, 7px);
+        animation: hero-precession var(--precession-period) -45.259s linear infinite;
+      }
+    }
+    /* The period borrows 1/alpha; the paths and phase offset are artistic choices. */
+    @keyframes hero-precession {
+      0%, 100% { translate: var(--precession-x) 0; }
+      12.5% { translate: calc(.7071 * var(--precession-x)) calc(.7071 * var(--precession-y)); }
+      25% { translate: 0 var(--precession-y); }
+      37.5% { translate: calc(-.7071 * var(--precession-x)) calc(.7071 * var(--precession-y)); }
+      50% { translate: calc(-1 * var(--precession-x)) 0; }
+      62.5% { translate: calc(-.7071 * var(--precession-x)) calc(-.7071 * var(--precession-y)); }
+      75% { translate: 0 calc(-1 * var(--precession-y)); }
+      87.5% { translate: calc(.7071 * var(--precession-x)) calc(-.7071 * var(--precession-y)); }
+    }
     .system-halo {
       position: absolute;
       width: min(84vw, 500px);
@@ -1090,11 +1114,13 @@
 
       <div class="hero-system reveal" data-delay="1" id="heroSystem" aria-hidden="true">
         <div class="system-halo"></div>
-        <div class="solar-core">
-          <span class="solar-static" aria-hidden="true"></span>
-          <span class="orbit one"><i class="planet sage"></i></span>
-          <span class="orbit two"><i class="planet blue"></i></span>
-          <span class="orbit three"><i class="planet gold"></i></span>
+        <div class="solar-precession">
+          <div class="solar-core">
+            <span class="solar-static" aria-hidden="true"></span>
+            <span class="orbit one"><i class="planet sage"></i></span>
+            <span class="orbit two"><i class="planet blue"></i></span>
+            <span class="orbit three"><i class="planet gold"></i></span>
+          </div>
         </div>
         <div class="hero-note"><strong>SOL = Source of Life</strong>太陽っぽいけど、卵黄でもあるというフラクタルWorld。</div>
         <div class="hero-coordinate">TOKYO / EARTH / HUMAN</div>
