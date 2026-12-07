@@ -486,6 +486,60 @@
       17.1%, 75.5% { opacity: .18; background-position: 0 -2px, 0 0, -13px 11px; }
     }
 
+    /* The resident cat catches the solar signal before the hero copy echoes it. */
+    .cat-walk-layer .resident-cat {
+      left: max(12px, env(safe-area-inset-left));
+      right: auto;
+    }
+    .resident-cat::after {
+      content: "";
+      position: absolute;
+      top: 14%;
+      left: 64%;
+      width: 12px;
+      aspect-ratio: 1;
+      background: #f6d4ae;
+      clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+      opacity: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy > :is(.earth-wordmark, .eyebrow, #hero-title, .hero-lead) {
+        animation: hero-precession var(--precession-period) -11s linear infinite,
+          hero-signal-echo 15s steps(1, end) infinite;
+      }
+      .resident-cat picture { animation: resident-cat-notice 15s ease-in-out infinite; }
+      .resident-cat::after { animation: resident-cat-glint 15s ease-out infinite; }
+    }
+    @keyframes hero-signal-echo {
+      0%, 23.3%, 81.7%, 100% { transform: none; }
+      20.1%, 78.5% { transform: translateX(clamp(3px, .6vw, 7px)) skewX(-.7deg); }
+      20.7%, 79.1% { transform: translateX(clamp(-6px, -.5vw, -3px)); }
+      21.3%, 79.7% { transform: translateX(3px) skewX(.4deg); }
+      22.1%, 80.5% { transform: translateX(-1px); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy .hero-accent { --echo-idle-shadow: 0 0 44px rgba(223,196,134,.08); }
+      .hero-copy .hero-accent, .hero-copy .earth-name {
+        animation: hero-signal-color 15s steps(1, end) infinite;
+      }
+    }
+    @keyframes hero-signal-color {
+      0%, 23.3%, 81.7%, 100% { text-shadow: var(--echo-idle-shadow, none); }
+      20.1%, 78.5% { text-shadow: -3px 0 1px #c890bd99, 3px 0 2px #78d8ce88; }
+      20.7%, 79.1% { text-shadow: 3px 0 1px #c890bd99, -2px 0 2px #78d8ce88; }
+      21.3%, 79.7% { text-shadow: 0 0 13px #c890bd88; }
+    }
+    @keyframes resident-cat-notice {
+      0%, 18.6%, 24.5%, 77%, 82.9%, 100% { transform: none; }
+      19.8%, 78.2% { transform: translate(2px, -5px) rotate(-1deg); }
+      21.1%, 79.5% { transform: translate(2px, -4px) rotate(-.6deg); }
+    }
+    @keyframes resident-cat-glint {
+      0%, 18.6%, 22.8%, 77%, 81.2%, 100% { opacity: 0; transform: translateY(2px) scale(.55); }
+      19.8%, 78.2% { opacity: .78; transform: translateY(-3px) scale(1); }
+      20.5%, 78.9% { opacity: .6; transform: translateY(-4px) scale(.9); }
+    }
+
     .orbit { position:absolute; inset:50%; pointer-events:none; }
     .orbit.one { width: 118%; aspect-ratio: 1; transform: translate(-50%,-50%) rotate(-9deg) scaleY(.87); animation: orbit-spin 15s linear infinite; }
     .orbit.two { width: 156%; aspect-ratio: 1; transform: translate(-50%,-50%) rotate(14deg) scaleY(.79); animation: orbit-spin 26s linear infinite reverse; }
