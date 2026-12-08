@@ -27,6 +27,7 @@
       --line-soft: #232e26;
       --moon: #d6ceb3;
       --gold: #b8a77d;
+      --brand-accent: #e5a313;
       --red: #a05b46;
       --red-bright: #b36b53;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
@@ -80,7 +81,7 @@
       font: 24px/1.2 var(--serif);
       letter-spacing: .025em;
     }
-    .brand-initial { color: #e5a313; }
+    .brand-initial { color: var(--brand-accent); }
     .brand-dot {
       width: 25px;
       height: 25px;
@@ -154,7 +155,9 @@
       mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 97%);
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 97%);
     }
-    .moon-cycle-en { font-size: 13px; letter-spacing: .045em; opacity: .86; }
+    .moon-cycle-en { font-size: 13px; letter-spacing: .045em; }
+    .moon-cycle-en .cycle-initial { fill: var(--brand-accent); font-weight: 700; }
+    .moon-cycle-en .cycle-rest { fill-opacity: .86; }
     @media (prefers-reduced-motion: no-preference) {
       .moon-cycle > g { animation: moon-cycle-emerge 2.8s ease-out both; }
       .moon-cycle > g:nth-child(2) { animation-delay: .3s; }
@@ -777,19 +780,19 @@
               <g transform="translate(511 87)" fill="#d8bf97">
                 <text opacity=".38">3</text>
                 <text y="18" font-size="11" opacity=".64">創造</text>
-                <text class="moon-cycle-en" lang="en" y="34">Creation</text>
+                <text class="moon-cycle-en" lang="en" x="-17" y="34"><tspan class="cycle-initial">G</tspan><tspan class="cycle-rest">enerator</tspan></text>
                 <path d="M0-45v-12m-6 6h12m-9-3 6 6m0-6-6 6" fill="none" stroke="#d8bf97" stroke-opacity=".53" stroke-width=".8"/>
               </g>
               <g transform="translate(610 54)" fill="#a8bb95">
                 <text font-size="38" opacity=".40">6</text>
                 <text x="55" y="-7" font-size="11" opacity=".64">維持</text>
-                <text class="moon-cycle-en" lang="en" x="55" y="8">Preservation</text>
+                <text class="moon-cycle-en" lang="en" x="55" y="8"><tspan class="cycle-initial">O</tspan><tspan class="cycle-rest">perator</tspan></text>
                 <circle cx="30" cy="-24" r="4.5" fill="none" stroke="#a8bb95" stroke-opacity=".52" stroke-width=".8"/>
               </g>
               <g transform="translate(710 87)" fill="#c3978f">
                 <text opacity=".42">9</text>
                 <text x="24" y="18" font-size="11" opacity=".64">破壊</text>
-                <text class="moon-cycle-en" lang="en" x="24" y="34">Destruction</text>
+                <text class="moon-cycle-en" lang="en" x="24" y="34"><tspan class="cycle-initial">D</tspan><tspan class="cycle-rest">isruptor</tspan></text>
                 <path d="m-1-48 2-4 2 3-2 3Zm6-8 1-2 1 2-1 1Zm-9-2 1-2 1 1-1 2Z" opacity=".55"/>
               </g>
             </g>
