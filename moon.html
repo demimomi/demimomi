@@ -158,10 +158,19 @@
     .moon-cycle-en { font-size: 13px; letter-spacing: .045em; }
     .moon-cycle-en .cycle-initial { fill: var(--brand-accent); font-weight: 700; }
     .moon-cycle-en .cycle-rest { fill-opacity: .86; }
+    .moon-phase-moving { display: none; }
+    .moon-phase-glow { opacity: 0; }
     @media (prefers-reduced-motion: no-preference) {
+      .moon-phase-moving { display: inline; }
+      .moon-phase-still { display: none; }
+      .moon-phase-glow { animation: moon-phase-glow 64s ease-in-out both; }
       .moon-cycle > g { animation: moon-cycle-emerge 2.8s ease-out both; }
       .moon-cycle > g:nth-child(2) { animation-delay: .3s; }
       .moon-cycle > g:nth-child(3) { animation-delay: .6s; }
+    }
+    @keyframes moon-phase-glow {
+      from { opacity: 0; }
+      to { opacity: .72; }
     }
     @keyframes moon-cycle-emerge { from { opacity: 0; } to { opacity: 1; } }
     /* A landing pass, a quiet look at the cats, then a later flyby. */
@@ -763,6 +772,14 @@
                 <stop offset="1" stop-color="#9baf88" stop-opacity="0"/>
               </linearGradient>
               <clipPath id="moonClip"><circle cx="610" cy="139" r="85"/></clipPath>
+              <radialGradient id="fullMoonGlow">
+                <stop offset=".43" stop-color="#efe0af" stop-opacity=".18"/>
+                <stop offset=".72" stop-color="#c7ba83" stop-opacity=".055"/>
+                <stop offset="1" stop-color="#c7ba83" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="softMoonShadow" x="490" y="40" width="225" height="200" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feGaussianBlur stdDeviation="2.5"/>
+              </filter>
               <linearGradient id="edgeFade">
                 <stop stop-color="white" stop-opacity="0"/>
                 <stop offset=".16" stop-color="white"/>
@@ -776,6 +793,7 @@
 
             <g mask="url(#sceneEdge)">
             <circle cx="610" cy="145" r="220" fill="url(#halo)"/>
+            <circle class="moon-phase-glow" cx="610" cy="139" r="180" fill="url(#fullMoonGlow)"/>
             <g class="moon-cycle" text-anchor="middle" font-family="Georgia, serif" font-size="42">
               <g transform="translate(511 87)" fill="#d8bf97">
                 <text opacity=".38">3</text>
@@ -800,7 +818,14 @@
             <circle cx="610" cy="139" r="124" stroke="#a9b08a" stroke-opacity=".22" stroke-width="1" stroke-dasharray="1 15"/>
             <circle cx="610" cy="139" r="85" fill="url(#moonFace)" opacity=".91"/>
             <g clip-path="url(#moonClip)">
-              <circle cx="578" cy="114" r="86" fill="#18291b" opacity=".93"/>
+              <g fill="#18291b" opacity=".94" filter="url(#softMoonShadow)">
+                <path class="moon-phase-still" d="M610 53 C704 69 700 182 610 225 H500 V53 Z"/>
+                <path class="moon-phase-moving" d="M610 53 C704 69 700 182 610 225 H500 V53 Z">
+                  <animate attributeName="d" dur="64s" fill="freeze" calcMode="spline"
+                    keyTimes="0;.47;.76;1" keySplines=".4 0 .55 .75;.4 .25 .55 .75;.4 .25 .65 1"
+                    values="M610 53 C704 69 700 182 610 225 H500 V53 Z;M610 53 C610 78 610 201 610 225 H500 V53 Z;M594 53 C517 80 517 199 594 225 H500 V53 Z;M515 53 C515 78 515 201 515 225 H500 V53 Z"/>
+                </path>
+              </g>
               <path d="M656 167c18 7 19 17 7 29-11 9-21 8-27 17m25-97c15-4 23 2 24 12" stroke="#747d5e" stroke-opacity=".19" stroke-width="9"/>
               <path d="M536 181c40-15 94 34 159-3v51H536Z" fill="#263922" opacity=".32"/>
             </g>
