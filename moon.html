@@ -154,6 +154,7 @@
       mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 97%);
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 97%);
     }
+    .moon-cycle-en { font-size: 13px; letter-spacing: .045em; opacity: .86; }
     @media (prefers-reduced-motion: no-preference) {
       .moon-cycle > g { animation: moon-cycle-emerge 2.8s ease-out both; }
       .moon-cycle > g:nth-child(2) { animation-delay: .3s; }
@@ -649,7 +650,7 @@
       .nav a { font-size: 11px; }
       .hero { grid-template-columns: 1fr; gap: 34px; min-height: 0; padding: 42px 0 46px; }
       .scene { inset: 0 -20px 0 0; }
-      .landscape { top: -20px; right: -80px; width: 650px; opacity: .76; }
+      .landscape { top: -12px; right: -34px; width: 650px; opacity: .76; }
       .moon-caption { top: 19px; right: 15px; font-size: 9px; }
       .moon-cat-walk { gap: 8px; }
       .moon-cat-track { --cat-width: 43px; --cat-period: 14s; --cat-phase: -3s; }
@@ -681,7 +682,7 @@
       footer { align-items: flex-start; flex-direction: column; gap: 7px; font-size: 9px; padding: 24px 0 30px; }
     }
     @media (max-width: 420px) {
-      .landscape { right: -60px; width: 570px; top: -14px; opacity: .58; }
+      .landscape { right: -30px; width: 570px; top: -10px; opacity: .58; }
       h1 { font-size: clamp(48px, 16.2vw, 68px); }
       .chat-head { flex-wrap: wrap; }
       .chat-title { font-size: 18px; }
@@ -776,16 +777,19 @@
               <g transform="translate(511 87)" fill="#d8bf97">
                 <text opacity=".38">3</text>
                 <text y="18" font-size="11" opacity=".64">創造</text>
+                <text class="moon-cycle-en" lang="en" y="34">Creation</text>
                 <path d="M0-45v-12m-6 6h12m-9-3 6 6m0-6-6 6" fill="none" stroke="#d8bf97" stroke-opacity=".53" stroke-width=".8"/>
               </g>
               <g transform="translate(610 54)" fill="#a8bb95">
                 <text font-size="38" opacity=".40">6</text>
-                <text x="30" y="-7" font-size="11" opacity=".64">維持</text>
+                <text x="55" y="-7" font-size="11" opacity=".64">維持</text>
+                <text class="moon-cycle-en" lang="en" x="55" y="8">Preservation</text>
                 <circle cx="30" cy="-24" r="4.5" fill="none" stroke="#a8bb95" stroke-opacity=".52" stroke-width=".8"/>
               </g>
               <g transform="translate(710 87)" fill="#c3978f">
                 <text opacity=".42">9</text>
-                <text y="18" font-size="11" opacity=".64">破壊</text>
+                <text x="24" y="18" font-size="11" opacity=".64">破壊</text>
+                <text class="moon-cycle-en" lang="en" x="24" y="34">Destruction</text>
                 <path d="m-1-48 2-4 2 3-2 3Zm6-8 1-2 1 2-1 1Zm-9-2 1-2 1 1-1 2Z" opacity=".55"/>
               </g>
             </g>
