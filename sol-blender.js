@@ -37,9 +37,11 @@
     };
   });
   let t = 0, ax = 0, ay = 0, wantX = 0, wantY = 0;
-  let last, frame, visible = false, size, sun, atlases;
+  let last, frame, visible = false, size, atlases;
+  const capsuleSize = .17;
   const capsule = document.createElement('span');
   capsule.className = 'sol-capsule';
+  capsule.style.setProperty('--capsule-size', (100*capsuleSize)+'%');
   capsule.append(resident.cloneNode(true));
   sky.className = 'sol-sky';
   canvas.className = 'sol-orbits';
@@ -175,7 +177,7 @@
     c.rotate(atan2(y+d*dy,x+d*dx));
     c.scale(Math.max(.1,z+d*dz),1);
     c.globalAlpha = Math.min(.42,disc*2)/(1+d*1.4);
-    const r = (i===2 ? .14 : .11)+.055*d;
+    const r = (i===2 ? capsuleSize : .11)+.055*d;
     const g = c.createRadialGradient(0,0,0,0,0,r);
     g.addColorStop(0,'#2e1103');g.addColorStop(1,'rgba(53,20,2,0)');
     c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r);
@@ -186,17 +188,15 @@
     if (!size) return;
     const system = bodies.map(place);
     const [cx,cy,cz] = system[2].pos;
-    capsule.style.transform = 'translate3d('+((cx/.14-1)*50)+'%,'+((-cy/.14-1)*50)+'%,0) scale('+(1+.075*cz)+')';
-    capsule.style.zIndex = cz>=0 ? '1' : '-1';
+    capsule.style.transform = 'translate3d('+((cx/capsuleSize-1)*50)+'%,'+((-cy/capsuleSize-1)*50)+'%,0) scale('+(1+.075*cz)+')';
+    capsule.style.zIndex = cz>=0 ? '1' : '-2';
     c.clearRect(-2,-2,4,4);
     for (const front of [false,true]) {
       if (front) {
-        c.save();c.scale(1,-1);c.drawImage(sun,-1,-1,2,2);c.restore();
+        // Reveal the CSS disc, hiding the far tracks and craft exactly at its limb.
         c.save();
-        c.beginPath();c.arc(0,0,.998,0,TAU);c.clip();
-        // Soft light moving on top of the glaze, independent of the orbital paths.
-        c.globalAlpha=.3;
-        flare(-.415+ax*.31+.028*sin(t*.4),.427+ay*.2,.184,'#fff5d17d');
+        c.globalCompositeOperation='destination-out';
+        c.beginPath(); c.arc(0,0,1,0,TAU); c.fill();
         c.restore();
         system.forEach(shadow);
       }
@@ -227,7 +227,7 @@
     if (motion.matches) {ax=ay=t=0;draw();}
   }
   function start(images) {
-    [sun,...atlases]=images;
+    atlases=images;
     resize();
     core.prepend(canvas,capsule);
     host.prepend(sky);
@@ -245,7 +245,7 @@
     },{passive:true});
     document.documentElement.addEventListener('pointerleave',()=>{wantX=wantY=0;});
   }
-  Promise.all(['amber','relic-0','relic-1'].map(load)).then(start).catch(()=>{
+  Promise.all(['relic-0','relic-1'].map(load)).then(start).catch(()=>{
     // Leave the original CSS solar system visible on failed image loads.
     core.classList.remove('sol-ready');
     canvas.remove(); capsule.remove(); sky.remove();

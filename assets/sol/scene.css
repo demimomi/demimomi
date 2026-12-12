@@ -70,11 +70,17 @@
 .solar-core {width:var(--diameter)}
 .solar-core.sol-ready {
   background:none;
-  box-shadow:0 0 18px #ffba5c1f,0 0 60px #ed9c4624,0 0 140px #cc7c361c;
+  box-shadow:none;
   transform-style:flat;
   isolation:isolate;
 }
-.sol-ready::before,.sol-ready::after,.sol-ready .orbit {display:none}
+.sol-ready::before {
+  inset:0;
+  z-index:-1;
+  border:0;
+  transform:none;
+}
+.sol-ready::after,.sol-ready .orbit {display:none}
 .sol-ready .sol-orbits {
   position:absolute;
   inset:-50%;
@@ -123,7 +129,7 @@
 .sol-capsule {
   position:absolute;
   left:50%;top:50%;
-  width:14%;
+  width:var(--capsule-size);
   aspect-ratio:1;
   border-radius:50%;
   overflow:hidden;

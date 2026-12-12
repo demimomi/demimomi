@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c1210">
+  <meta name="theme-color" content="#0c1211">
   <meta name="color-scheme" content="dark">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1210'/%3E%3Cpath d='M20 5a11 11 0 1 1-10 19A12 12 0 0 0 20 5' fill='%23d6ceb3'/%3E%3C/svg%3E">
   <meta name="description" content="demimomi — AI, mobility, deep learning, patents, and a tiny bit of moon.">
@@ -11,13 +11,13 @@
   <!--
     Ura-Izumo edition / standalone, dependency-free.
     Existing copy, placeholder, links and GAS endpoint are retained.
-    The landscape is inline SVG; the three cats use local GIF and PNG sprites.
+    The SVG overlays a local ink landscape. The cats use local GIF and PNG sprites.
     No webfonts, libraries, canvas, or tracking.
   -->
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0c1210;
+      --bg: #0c1211;
       --panel: #111a16;
       --ink: #0b110e;
       --text: #e9e5d6;
@@ -44,7 +44,7 @@
       color: var(--text);
       background:
         radial-gradient(ellipse at 75% 12%, #1b281e 0, transparent 39rem),
-        linear-gradient(180deg, #0d1410 0, #0c1210 52%, #0a100d 100%);
+        linear-gradient(180deg, #0d1410 0, #0c1211 52%, #0a100d 100%);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
     }
@@ -721,6 +721,175 @@
       .hero { min-height: 0; }
       h1 .soft, .intro, .orbit-title, .nav a, .hint, .signal-note, .signal-row, .signal-row strong, .eyebrow, .status, .prompt-label, footer { color: black; }
     }
+    /* An ink nightscape. The torii and the crow share SVG coordinates with the shoreline. */
+    :root {
+      --bg:#0c1211;
+      --panel:#101816;
+      --ink:#0b1211;
+      --line:#36403a;
+      --line-soft:#26312d;
+      --text:#eee7d7;
+      --muted:#b0b5aa;
+      --quiet:#9da49b;
+      --moon:#e7d8b4;
+      --gold:#c2a976;
+    }
+    body {
+      background:radial-gradient(ellipse 56% 525px at 69% 325px,#21312d63,transparent),
+        linear-gradient(180deg,#0c1211,#0d1412 58%,#0b1110);
+    }
+    body::before {background:linear-gradient(90deg,transparent,#ac6c4b80,transparent)}
+    .topbar {min-height:84px;border-color:#92927e31}
+    .brand {letter-spacing:.045em}
+    .nav {gap:2px clamp(20px,2.4vw,38px)}
+    .nav a {font-family:var(--serif);font-size:14px;letter-spacing:.035em}
+    .hero {
+      --land-width:min(85vw,1040px);
+      grid-template-columns:minmax(0,1fr);
+      grid-template-rows:auto auto;
+      justify-items:start;
+      align-content:center;
+      gap:clamp(24px,3.1vw,48px);
+      min-height:max(515px,calc(var(--land-width)*.55 + 14px));
+      padding:56px 0 69px;
+    }
+    .hero-copy {align-self:start}
+    .eyebrow {color:#c3b599;font-size:10px;letter-spacing:.18em}
+    .eyebrow::before {width:30px;background:linear-gradient(90deg,#984d38,#c79266)}
+    h1 {margin:27px 0 26px;letter-spacing:-.05em;line-height:.93}
+    .title-prefix {margin:0 0 .08em;font-size:.54em;color:#d6d7c9}
+    h1 .soft {color:#ebe0c6;letter-spacing:-.046em}
+    .intro {font-size:15px;line-height:2.07;letter-spacing:.16em;color:#cad0c2}
+    .signal-card {
+      width:min(275px,100%);justify-self:start;border:0;padding:0;margin:0;
+    }
+    .signal-card::before {display:none}
+    .signal-row {font-size:10px;color:#acb8aa}
+    .signal-row strong {font-size:21px;letter-spacing:.02em}
+    .meter {height:1px;background:#38443b;margin:9px 0 11px}
+    .meter > span {position:relative;background:linear-gradient(90deg,#974e37,#c5a87b)}
+    .meter > span::after {
+      content:"";position:absolute;top:-1.5px;right:0;width:4px;height:4px;
+      transform:rotate(45deg);background:#dfc48c;
+    }
+    .signal-note {color:#aaaf9f;letter-spacing:.07em}
+    .scene {inset:0 -36px 0 0}
+    .landscape {
+      width:var(--land-width);right:0;top:50%;transform:translateY(-51%);opacity:1;
+      mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 99%);
+      -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 99%);
+    }
+    .moon-caption {
+      top:38px;right:40px;padding:6px 4px 5px;
+      border:1px solid #b56f568c;border-radius:3px 1px 2px 1px;
+      font:10px/1.1 var(--serif);letter-spacing:.15em;
+      writing-mode:vertical-rl;text-orientation:upright;color:#c4866d;
+      transform:rotate(2deg);
+    }
+    .moon-cycle-en {font-size:12.5px;letter-spacing:.055em}
+    .moon-cycle-en .cycle-rest {fill-opacity:.96}
+    .moon-cycle > g > text:first-child {opacity:.66}
+    .moon-cycle > g > text:nth-child(2) {opacity:.83}
+    .moon-cat-walk {right:0;bottom:9px;width:min(64%,672px);height:35px}
+    .moon-cat-toggle {padding:4px;letter-spacing:.075em;color:#b6bcaf;min-height:40px}
+    .moon-cat-toggle::before {content:"Ⅱ";color:var(--gold);margin-right:6px;font-size:11px}
+    .moon-cat-walk:not(.is-walking) .moon-cat-toggle::before {content:"▷"}
+    @media (prefers-reduced-motion:no-preference) {
+      .mist-drift {animation:mist-drift 38s ease-in-out infinite alternate}
+      .mist-drift.far {animation-duration:51s;animation-direction:alternate-reverse}
+      .lake-light {animation:lake-light 64s ease-in-out both}
+      .water-thread {animation:water-thread 6s ease-in-out infinite alternate}
+      .water-thread:nth-child(2) {animation-delay:-3.7s;animation-duration:8s}
+      .water-thread:nth-child(3) {animation-delay:-6.1s;animation-duration:9.5s}
+      .hero.is-still :is(.moon-cycle>g,.mist-drift,.lake-light,.water-thread,.moon-phase-glow,.moon-yatagarasu,.moon-yatagarasu *) {animation-play-state:paused}
+    }
+    @keyframes mist-drift {
+      from {transform:translate(-20px,1px);opacity:.56}
+      to {transform:translate(20px,-2px);opacity:.97}
+    }
+    @keyframes lake-light {from {opacity:.35} to {opacity:.92}}
+    @keyframes water-thread {
+      from {transform:translate(-3px,0);opacity:.28}
+      to {transform:translate(2px,.6px);opacity:.75}
+    }
+    .chat-card {
+      border:1px solid #8b967e40;border-top-color:#ab9b6f99;
+      background:linear-gradient(120deg,#b5b79807,transparent 55%),var(--panel);
+      border-radius:1px;
+    }
+    .chat-head {padding:22px clamp(18px,2.8vw,36px)}
+    .chat-title {font-size:22px;letter-spacing:.025em}
+    .chat-title > span {font-size:11px;color:#c9aa74}
+    .chat-body {padding:24px clamp(18px,2.8vw,36px) 28px}
+    .prompt-label {color:#c0bbab;letter-spacing:.16em}
+    textarea {
+      line-height:2;letter-spacing:.06em;min-height:190px;
+      padding:20px 23px;border-color:#818e754d;border-radius:1px;
+      background:linear-gradient(100deg,#cedba906,transparent 42%),var(--ink);
+    }
+    textarea:focus {outline:1px solid #9a8d68;outline-offset:3px;border-color:#a393664a}
+    textarea::placeholder {color:#a4ad9f}
+    .hint {color:#a1a99d;font-size:12px}
+    .send {background:#864a38;border:1px solid #bf8063;color:#fff4dc}
+    .send:disabled {opacity:.74}
+    #response {background:#c6bd9009;font-family:var(--serif);line-height:2}
+    .orbit-grid {margin-top:34px}
+    .orbit-title {color:#dbd8c8;letter-spacing:.01em}
+    .orbit-kicker {color:#abb3a3}
+    @media (min-width:761px) and (max-width:1000px) {
+      .hero {--land-width:88vw;min-height:490px}
+      .scene {right:-30px}
+      .landscape {right:-14px;top:46%}
+      .moon-caption {right:22px}
+      .signal-card {width:240px}
+      .eyebrow {letter-spacing:.1em}
+      .intro {font-size:14px;letter-spacing:.09em}
+    }
+    @media (max-width:760px) {
+      .topbar {gap:5px;min-height:102px;padding:17px 0 7px}
+      .nav {gap:0 10px}
+      .nav a {font-size:12px}
+      .hero {
+        --land-width:clamp(500px,122vw,750px);
+        padding:31px 0 53px;min-height:0;gap:0;
+        grid-template-rows:auto auto calc(var(--land-width)*.54) auto auto;
+      }
+      .hero-copy {display:contents}
+      .eyebrow {grid-row:1;font-size:9px;letter-spacing:.115em}
+      h1 {grid-row:2;margin:15px 0 0;font-size:clamp(51px,11.7vw,78px);line-height:1.14;white-space:nowrap}
+      h1 .title-prefix {display:inline;font-size:.78em}
+      h1 .soft {display:inline}
+      .scene {
+        position:relative;grid-row:3;inset:auto;align-self:stretch;
+        width:calc(100% + 40px);margin-inline:-20px;
+      }
+      .landscape {right:calc(46% - var(--land-width)*.275);top:0;transform:none}
+      .moon-caption {top:16px;right:22px;font-size:8px;opacity:.9}
+      .moon-cycle-en {font-size:15px}
+      .moon-cycle > g > text:nth-child(2) {font-size:13px}
+      .intro {grid-row:4;margin-top:-6px;font-size:14px;line-height:2}
+      .signal-card {grid-row:5;width:100%;max-width:none;margin:20px 0 12px}
+      .signal-note {font-size:11px}
+      .moon-cat-walk {width:100%;bottom:5px}
+      .moon-cat-track {--cat-width:clamp(34px,10vw,46px)}
+      .moon-cat-toggle {font-size:10px;letter-spacing:0}
+      .chat-head {padding:20px 16px}
+      .chat-title {font-size:19px}
+      .chat-body {padding:20px 16px}
+      textarea {padding:16px 14px}
+      .hint {font-size:11px}
+      .orbit-title {font-size:19px}
+    }
+    @media (max-width:360px) {
+      .nav {gap:0 8px}
+      .nav a {font-size:11px}
+      .moon-cat-track:nth-child(n) {--cat-width:34px}
+      .moon-caption {display:none}
+    }
+    @media (forced-colors:active),print {
+      .hero {grid-template-rows:auto;min-height:0}
+      .scene,.moon-cat-walk {display:none}
+    }
   </style>
 </head>
 <body>
@@ -749,28 +918,32 @@
                 <stop offset=".58" stop-color="#667b4e" stop-opacity=".055"/>
                 <stop offset="1" stop-color="#667b4e" stop-opacity="0"/>
               </radialGradient>
-              <radialGradient id="moonFace" cx=".74" cy=".3" r=".83">
-                <stop stop-color="#ebe4c9"/>
-                <stop offset=".5" stop-color="#bdbb9e"/>
-                <stop offset="1" stop-color="#62745d"/>
+              <radialGradient id="moonFace" cx=".76" cy=".29" r=".84">
+                <stop stop-color="#fff5d8"/>
+                <stop offset=".55" stop-color="#ebd9ad"/>
+                <stop offset="1" stop-color="#b5aa8d"/>
               </radialGradient>
-              <linearGradient id="distantRidge" x1="480" y1="205" x2="480" y2="426" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#41533b" stop-opacity=".59"/>
-                <stop offset="1" stop-color="#14251b" stop-opacity="0"/>
+              <linearGradient id="nightSide" x2=".8" y2=".7">
+                <stop stop-color="#202e2d"/><stop offset="1" stop-color="#36423c"/>
               </linearGradient>
-              <linearGradient id="middleRidge" x1="450" y1="282" x2="450" y2="427" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#283b28" stop-opacity=".65"/>
-                <stop offset="1" stop-color="#18251a" stop-opacity="0"/>
+              <linearGradient id="cedar" x2="0" y2="1">
+                <stop stop-color="#332a23"/><stop offset=".39" stop-color="#693d2e"/>
+                <stop offset="1" stop-color="#231e19"/>
               </linearGradient>
-              <linearGradient id="nearRidge" x1="470" y1="287" x2="470" y2="448" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#1b3021"/>
-                <stop offset="1" stop-color="#0c1210" stop-opacity="0"/>
+              <radialGradient id="mist">
+                <stop stop-color="#e4e0c8" stop-opacity=".43"/>
+                <stop offset=".69" stop-color="#c3cfb8" stop-opacity=".15"/>
+                <stop offset="1" stop-color="#cbceb7" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="skyBlend" x2="0" y2="1">
+                <stop stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".21" stop-color="white"/>
               </linearGradient>
-              <linearGradient id="mist" x1="220" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9baf88" stop-opacity="0"/>
-                <stop offset=".56" stop-color="#9baf88" stop-opacity=".19"/>
-                <stop offset="1" stop-color="#9baf88" stop-opacity="0"/>
-              </linearGradient>
+              <mask id="skyEdge"><rect width="840" height="460" fill="url(#skyBlend)"/></mask>
+              <filter id="vellum" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency=".05 .08" numOctaves="4" seed="6"/>
+                <feColorMatrix type="saturate" values="0"/>
+              </filter>
               <clipPath id="moonClip"><circle cx="610" cy="139" r="85"/></clipPath>
               <radialGradient id="fullMoonGlow">
                 <stop offset=".43" stop-color="#efe0af" stop-opacity=".18"/>
@@ -782,8 +955,8 @@
               </filter>
               <linearGradient id="edgeFade">
                 <stop stop-color="white" stop-opacity="0"/>
-                <stop offset=".16" stop-color="white"/>
-                <stop offset=".88" stop-color="white"/>
+                <stop offset=".32" stop-color="white"/>
+                <stop offset=".94" stop-color="white"/>
                 <stop offset="1" stop-color="white" stop-opacity="0"/>
               </linearGradient>
               <mask id="sceneEdge" x="0" y="0" width="840" height="460" maskUnits="userSpaceOnUse">
@@ -792,33 +965,34 @@
             </defs>
 
             <g mask="url(#sceneEdge)">
+            <image href="assets/moon/shore.webp" width="840" height="460" mask="url(#skyEdge)"/>
             <circle cx="610" cy="145" r="220" fill="url(#halo)"/>
             <circle class="moon-phase-glow" cx="610" cy="139" r="180" fill="url(#fullMoonGlow)"/>
             <g class="moon-cycle" text-anchor="middle" font-family="Georgia, serif" font-size="42">
               <g transform="translate(511 87)" fill="#d8bf97">
                 <text opacity=".38">3</text>
                 <text y="18" font-size="11" opacity=".64">創造</text>
-                <text class="moon-cycle-en" lang="en" x="-17" y="34"><tspan class="cycle-initial">G</tspan><tspan class="cycle-rest">enerator</tspan></text>
+                <text class="moon-cycle-en" lang="en" x="-30" y="34"><tspan class="cycle-initial">G</tspan><tspan class="cycle-rest">enerator</tspan></text>
                 <path d="M0-45v-12m-6 6h12m-9-3 6 6m0-6-6 6" fill="none" stroke="#d8bf97" stroke-opacity=".53" stroke-width=".8"/>
               </g>
-              <g transform="translate(610 54)" fill="#a8bb95">
+              <g transform="translate(610 49)" fill="#a8bb95">
                 <text font-size="38" opacity=".40">6</text>
-                <text x="55" y="-7" font-size="11" opacity=".64">維持</text>
-                <text class="moon-cycle-en" lang="en" x="55" y="8"><tspan class="cycle-initial">O</tspan><tspan class="cycle-rest">perator</tspan></text>
+                <text x="64" y="-9" font-size="11" opacity=".64">維持</text>
+                <text class="moon-cycle-en" lang="en" x="64" y="7"><tspan class="cycle-initial">O</tspan><tspan class="cycle-rest">perator</tspan></text>
                 <circle cx="30" cy="-24" r="4.5" fill="none" stroke="#a8bb95" stroke-opacity=".52" stroke-width=".8"/>
               </g>
               <g transform="translate(710 87)" fill="#c3978f">
                 <text opacity=".42">9</text>
                 <text x="24" y="18" font-size="11" opacity=".64">破壊</text>
-                <text class="moon-cycle-en" lang="en" x="24" y="34"><tspan class="cycle-initial">D</tspan><tspan class="cycle-rest">isruptor</tspan></text>
+                <text class="moon-cycle-en" lang="en" x="33" y="34"><tspan class="cycle-initial">D</tspan><tspan class="cycle-rest">isruptor</tspan></text>
                 <path d="m-1-48 2-4 2 3-2 3Zm6-8 1-2 1 2-1 1Zm-9-2 1-2 1 1-1 2Z" opacity=".55"/>
               </g>
             </g>
             <circle cx="610" cy="139" r="114" stroke="#a9b08a" stroke-opacity=".16" stroke-width=".7"/>
             <circle cx="610" cy="139" r="124" stroke="#a9b08a" stroke-opacity=".22" stroke-width="1" stroke-dasharray="1 15"/>
-            <circle cx="610" cy="139" r="85" fill="url(#moonFace)" opacity=".91"/>
+            <circle cx="610" cy="139" r="85" fill="url(#moonFace)" opacity=".97"/>
             <g clip-path="url(#moonClip)">
-              <g fill="#18291b" opacity=".94" filter="url(#softMoonShadow)">
+              <g fill="url(#nightSide)" opacity=".99" filter="url(#softMoonShadow)">
                 <path class="moon-phase-still" d="M610 53 C704 69 700 182 610 225 H500 V53 Z"/>
                 <path class="moon-phase-moving" d="M610 53 C704 69 700 182 610 225 H500 V53 Z">
                   <animate attributeName="d" dur="64s" fill="freeze" calcMode="spline"
@@ -826,10 +1000,9 @@
                     values="M610 53 C704 69 700 182 610 225 H500 V53 Z;M610 53 C610 78 610 201 610 225 H500 V53 Z;M594 53 C517 80 517 199 594 225 H500 V53 Z;M515 53 C515 78 515 201 515 225 H500 V53 Z"/>
                 </path>
               </g>
-              <path d="M656 167c18 7 19 17 7 29-11 9-21 8-27 17m25-97c15-4 23 2 24 12" stroke="#747d5e" stroke-opacity=".19" stroke-width="9"/>
-              <path d="M536 181c40-15 94 34 159-3v51H536Z" fill="#263922" opacity=".32"/>
+              <rect x="524" y="53" width="172" height="172" filter="url(#vellum)" opacity=".105"/>
             </g>
-            <circle cx="610" cy="139" r="85" stroke="#c5c7a2" stroke-opacity=".19" stroke-width=".7"/>
+            <circle cx="610" cy="139" r="85" stroke="#c5c7a2" stroke-opacity=".28" stroke-width=".7"/>
 
             <g stroke="#bcc39a" stroke-opacity=".5" stroke-width=".8">
               <path d="M454 90h6m-3-3v6M745 189h5m-2.5-2.5v5M378 154h4m-2-2v4"/>
@@ -842,27 +1015,35 @@
               <circle cx="484" cy="211" r=".9" opacity=".35"/>
             </g>
 
-            <!-- Low, still cloud strata; no blur or displacement filter. -->
-            <path d="M348 155c68-7 88 7 148 0s94-12 152-4 117 5 171-4" stroke="url(#mist)" stroke-width="1"/>
-            <path d="M372 162c73-5 117 1 160-4s90-4 140 1 116 0 167-3" stroke="url(#mist)" stroke-width="3"/>
-            <path d="M271 217c72-5 132 8 217-1s184-7 313 6" stroke="url(#mist)" stroke-width="1"/>
-
-            <!-- Folded ridgelines, deliberately abstract rather than a map. -->
-            <path d="M90 344c43-5 73-23 105-32 24-7 40 1 61-6 20-6 38-24 57-25l24 5c25-7 40-30 66-37l34 8c17-7 27-22 43-29 17 2 22 12 35 15 16-1 20-11 34-11 16 4 20 17 33 22 19-2 30-24 47-29 16 2 22 16 36 19 16-5 25-20 40-23 15 3 23 17 38 23 17 0 28-16 46-19 18 1 34 16 51 21V460H90Z" fill="url(#distantRidge)"/>
-            <path d="M148 368c63-4 94-35 150-48 17-4 25 9 39 7 20-9 28-25 48-35 16 1 26 13 40 15 17-8 24-20 44-29 17 5 28 17 43 20 18-2 28-13 44-16 20 4 28 19 45 23 19-2 32-21 49-25 13 1 23 15 36 17 15-6 23-21 39-24 14 5 25 22 40 26 19-4 29-16 46-21 12 1 21 9 29 15V460H148Z" fill="url(#middleRidge)"/>
-            <path d="M136 396c95-17 123-38 195-35 66 3 72-29 129-28 63 1 63 29 133 15 72-15 98-33 144-16 37 14 69 6 103-10v138H136Z" fill="url(#nearRidge)"/>
-
-            <!-- A distant torii and shide, barely emerging from the ridge. -->
-            <g transform="translate(647 280)" fill="#887153" opacity=".8">
+            <!-- Two veils of mist move at slightly different speeds. -->
+            <g class="mist-drift far" fill="url(#mist)">
+              <ellipse cx="548" cy="193" rx="124" ry="5"/>
+              <ellipse cx="663" cy="198" rx="106" ry="8"/>
+              <ellipse cx="721" cy="192" rx="122" ry="3"/>
+              <ellipse cx="578" cy="203" rx="94" ry="2.6"/>
+            </g>
+            <g class="mist-drift" fill="url(#mist)">
+              <ellipse cx="533" cy="284" rx="170" ry="9"/>
+              <ellipse cx="408" cy="276" rx="126" ry="4"/>
+              <ellipse cx="713" cy="268" rx="135" ry="7"/>
+              <ellipse cx="479" cy="301" rx="93" ry="3"/>
+            </g>
+            <g class="lake-light" fill="none" stroke="#fce4ae" stroke-linecap="round">
+              <path class="water-thread" stroke-width=".85" d="M597 321h12m-3 4h8m-20 5h15m-5 7h12m-34 15h23m3 19h12m-53 12h24m6 28h22"/>
+              <path class="water-thread" stroke-width=".6" d="M603 324h7m-15 4h9m-4 6h7m-17 7h17m5 5h9m-17 9h12m-29 9h13m-8 12h25m-46 19h22m26-1h11"/>
+              <path class="water-thread" stroke-width=".5" d="M590 343h6m-22 20h19m11-23h12m-19 27h15m-23 4h6m33 2h9m-47 19h26m-3 15h27"/>
+            </g>
+            <!-- The three-legged crow lands on the left end of the lintel. -->
+            <g transform="translate(647 280)" fill="url(#cedar)">
               <path d="M0 0c17 5 45 5 65 0l-2 6c-19 3-42 3-61 0Z"/>
-              <path d="M7 14h50v4H7zM13 6h5l-1 51h-6ZM47 6h5l3 51h-6Z"/>
+              <path d="M7 14h50v4H7zM13 6h5l-1 53h-6ZM47 6h5l3 53h-6Z"/>
               <path d="M31 7h3v9h-3z"/>
+              <path d="M0 0q32 7 65 0" stroke="#191e19" stroke-width="2.1" fill="none"/>
+              <path d="M0-1q32 7 65 0M13 8l-2 44m36-44 2 44" stroke="#c29163" stroke-width=".68" fill="none"/>
               <path d="M17 22q16 6 31 0" stroke="#b7ab84" stroke-width=".9" fill="none"/>
               <path d="m25 24-3 5 3 1-3 5 6-5-3-1 3-4ZM39 24l-3 5 3 1-3 5 6-5-3-1 3-4Z" fill="#c4bda0"/>
+              <path d="M8 58l2-5h8l1 5m29 0 1-5h7l2 5" fill="#19201c"/>
             </g>
-            <path d="m637 339 77-1 11 5h-104Z" fill="#526047" opacity=".55"/>
-            <path d="M365 368c95-8 178 1 236-4s155-11 239-3M280 381c95 4 169-7 259-3s207 6 301-2" stroke="url(#mist)" stroke-width="1"/>
-            <path d="M506 394c57 2 83-4 115-3m36 0h58m-122 10h72" stroke="#8f9c73" stroke-opacity=".12" stroke-width=".7"/>
 
             <!-- The torii's cap lies at y=281.5 here. At half scale the toes reach it. -->
             <g id="moonYatagarasu" class="moon-yatagarasu" transform="translate(655 268.5)"
@@ -1177,14 +1358,22 @@ AIで言えば、
       const sources = walk.querySelectorAll("source");
       const motionMedia = "(prefers-reduced-motion: no-preference) and (forced-colors: none)";
 
+      const hero = walk.closest(".hero");
+      const landscape = hero.querySelector(".landscape");
+
       function setWalking(walking) {
+        hero.classList.toggle("is-still", !walking);
+        if (walking) landscape.unpauseAnimations?.();
+        else landscape.pauseAnimations?.();
         walk.classList.toggle("is-walking", walking);
         sources.forEach(source => { source.media = walking ? motionMedia : "not all"; });
         toggle.textContent = walking ? "動きを止める" : "動きを再開";
       }
 
       toggle.addEventListener("click", () => setWalking(!walk.classList.contains("is-walking")));
-      setWalking(true);
+      const allowed = matchMedia(motionMedia);
+      allowed.addEventListener("change", () => setWalking(allowed.matches));
+      setWalking(allowed.matches);
       toggle.hidden = false;
     })();
   </script>
