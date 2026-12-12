@@ -4,18 +4,18 @@ random.seed(369)
 b.ops.wm.read_factory_settings(use_empty=True)
 s=b.context.scene
 s.render.engine='CYCLES'
-s.cycles.samples=12
+s.cycles.samples=24
 s.cycles.use_denoising=False
-s.render.resolution_x=s.render.resolution_y=384
+s.render.resolution_x=s.render.resolution_y=216
 s.render.resolution_percentage=100
 s.render.film_transparent=True
 s.world=b.data.worlds.new('void')
-s.world.color=(.3,.34,.39)
+s.world.color=(.16,.19,.24)
 b.ops.object.camera_add(location=(0,0,20))
 s.camera=b.context.object
 s.camera.data.type='ORTHO'
-s.camera.data.ortho_scale=10
-for pos,w,c in [((-4,7,6),1500,(1,.81,.58)),((5,-3,-3),1850,(1,.6,.32)),((2,-6,4),480,(.58,.78,1))]:
+s.camera.data.ortho_scale=10.1
+for pos,w,c in [((-4,7,6),1720,(1,.81,.58)),((5,-3,-3),2450,(1,.6,.32)),((2,-6,4),530,(.58,.78,1))]:
  b.ops.object.light_add(type='AREA',location=pos)
  a=b.context.object
  a.rotation_euler=(-a.location).to_track_quat('-Z','Y').to_euler()
@@ -23,7 +23,7 @@ for pos,w,c in [((-4,7,6),1500,(1,.81,.58)),((5,-3,-3),1850,(1,.6,.32)),((2,-6,4
 def metal(name,c,d):
  m=b.data.materials.new(name);m.use_nodes=True
  n=m.node_tree.nodes;l=m.node_tree.links.new
- p=n.get('Principled BSDF');p.inputs['Metallic'].default_value=.68;p.inputs['Roughness'].default_value=.46
+ p=n.get('Principled BSDF');p.inputs['Metallic'].default_value=.68;p.inputs['Roughness'].default_value=.405
  q=n.new('ShaderNodeTexNoise');q.inputs['Scale'].default_value=5;q.inputs['Detail'].default_value=7
  r=n.new('ShaderNodeValToRGB')
  for e,v,t in zip(r.color_ramp.elements,[c,d],[.37,.61]):e.color=(*v,1);e.position=t
@@ -34,7 +34,7 @@ def metal(name,c,d):
 bronze=metal('verdigris',(.025,.14,.12),(.88,.41,.1))
 iron=metal('pitted iron',(.055,.035,.023),(.61,.54,.41))
 dark=metal('basalt',(.004,.006,.009),(.065,.06,.07))
-blue=metal('cracked cells',(.009,.018,.045),(.06,.18,.26))
+blue=metal('cracked cells',(.009,.018,.045),(.055,.205,.355))
 def finish(m):
  o=b.context.object;o.parent=root;o.data.materials.append(m);return o
 def box(p,size,m):
@@ -90,6 +90,31 @@ for i in range(2):
   for x in [-.7,.7]:
    rod((x,0,-1),(x*1.7,-2.55,-2),.05,iron)
    cyl((x*1.7,-2.55,-2),.13,.29,bronze)
- s.render.filepath=os.path.abspath('relic%d.png'%i)
- b.ops.render.render(write_still=True)
+ # Aged antenna feed, brass housing rims, bent aerials, narrow panel buses.
+ if i:
+  ring((0,0,1.988),2.12,.036,bronze)
+  for sign in [-1,1]:
+   for j in range(3):
+    x=sign*(3.25+j*.43)
+    cyl((x,0,0),.166,.38,iron)
+   rod((sign*3.7,-1.6,-.45),(sign*3.98,-1.9,-1.5),.036,bronze)
+   rod((sign*.83,0,-.72),(sign*1.52,1.44,-2.85),.04,iron)
+   cyl((sign*1.52,1.44,-2.85),.11,.36,dark)
+ else:
+  ring((0,0,1.71),.33,.047,bronze)
+  for sign in [-1,1]:
+   rod((sign*1.46,0,0),(sign*2.22,0,-.56),.04,bronze)
+   rod((sign*1.16,0,0),(sign*1.8,.95,0),.045,iron)
+   for y in [-.5,0,.5]:
+    rod((sign*1.45,y,.077),(sign*4.44,y,.077),.016,iron)
+   for j in range(4):
+    rod((sign*.95,-.95,-1+j*.36),(sign*.95,.95,-1+j*.36),.042,bronze)
+ os.makedirs('frames',exist_ok=True)
+ s.render.use_persistent_data=True
+ for j in range(64):
+  # Continuous attitude cycle. Keep the optics readable as the arrays bank.
+  f=2*pi*j/64
+  root.rotation_euler=((-0.76 if i else -.49)+.46*sin(f),(.49 if i else .57)*cos(f)+.09*sin(2*f),.095*sin(2*f))
+  s.render.filepath=os.path.abspath('frames/%d-%02d.png'%(i,j))
+  b.ops.render.render(write_still=True)
  for o in list(root.children):b.data.objects.remove(o,do_unlink=True)

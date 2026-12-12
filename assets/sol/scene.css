@@ -1,0 +1,200 @@
+/* SOL / HUMAN · a small orrery. Keep the original CSS planet as fallback. */
+.hero {
+  --diameter: min(24vw, 36svh, 326px);
+  --sky-span: calc(4 * var(--diameter));
+  grid-template-columns: minmax(0,1fr) minmax(0,1.06fr);
+  gap: clamp(24px, 3vw, 52px);
+  width: min(calc(100% - 8vw),var(--max));
+  padding-block: max(calc(var(--header-h) + 28px),12svh) max(112px,15svh);
+  isolation: isolate;
+  clip-path:inset(0 -100vw);
+  background: radial-gradient(ellipse 57% 52% at 76% 49%,#c6974e0a,transparent 82%);
+}
+.hero-copy {min-width:0}
+.earth-wordmark {
+  display:flex;
+  margin-bottom:clamp(1.15rem,3.2svh,2rem);
+}
+.earth-glyph {
+  width:clamp(42px,5vw,64px);
+  background: url("./terra.webp") center/contain no-repeat, radial-gradient(circle at 34% 36%,#6593a9,#0b161d 70%);
+  border:0;
+  box-shadow: 0 0 20px #5ec3ff20,0 0 56px #457b9d15;
+}
+.earth-glyph::after {
+  inset:-19%;
+  border-color:#a4dff994 #a4dff95c transparent transparent;
+  transform:rotate(56deg) scaleY(.4);
+}
+.earth-name {font-size:clamp(2.35rem, min(5.5vw,8.5svh),4.9rem);letter-spacing:-.06em}
+.earth-initial {color:#64d6eb;text-shadow:0 0 27px #65cde62b}
+.hero .eyebrow {display:flex; margin-bottom:clamp(1rem,2.25svh,1.65rem);letter-spacing:.2em}
+.hero .eyebrow::before {width:40px;background:linear-gradient(90deg,#dfc486,currentColor)}
+#hero-title {
+  font-size:clamp(4rem,min(7.4vw,11.8svh),7rem);
+  line-height:1.09;
+  letter-spacing:-.045em;
+  margin-bottom:clamp(1rem,2.85svh,1.85rem);
+}
+.hero-accent {letter-spacing:.012em}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  .hero-accent {
+    background:linear-gradient(115deg,#f8e5b8 3%,#ebcc8e 38%,#c69859 72%,#f1d59b);
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+  }
+}
+.hero-lead {
+  color:#c7c9c2;
+  font-size:clamp(.92rem,min(1.34vw,2.18svh),1.125rem);
+  margin-bottom:clamp(1.3rem,3.4svh,2.15rem);
+  line-height:1.9;
+  letter-spacing:.015em;
+  text-wrap:pretty;
+}
+.hero-lead strong {letter-spacing:.045em}
+.hero-actions .button {font-size:.86rem}
+.hero-actions .primary {
+  background:linear-gradient(114deg,#f6e2b7,#e4c582 75%,#dfb978);
+  border-color:#f3d8a3;
+}
+.hero-actions .secondary {border-color:#eee2ca42}
+.hero-system {
+  margin:0;
+  min-height:calc(var(--diameter) * 2.02);
+  opacity:1;
+  pointer-events:none;
+}
+.solar-precession {position:relative;z-index:1}
+.solar-core {width:var(--diameter)}
+.solar-core.sol-ready {
+  background:none;
+  box-shadow:0 0 18px #ffba5c1f,0 0 60px #ed9c4624,0 0 140px #cc7c361c;
+  transform-style:flat;
+  isolation:isolate;
+}
+.sol-ready::before,.sol-ready::after,.sol-ready .orbit {display:none}
+.sol-ready .sol-orbits {
+  position:absolute;
+  inset:-50%;
+  width:200%;
+  height:200%;
+  pointer-events:none;
+  z-index:0;
+}
+.sol-ready .solar-static {z-index:2}
+.system-halo {
+  width:calc(var(--diameter) * 2.66);
+  background:radial-gradient(closest-side,#efb35d18 30%,#e79a4012 46%,#ce905108 70%,transparent 100%);
+}
+.sol-sky {
+  position:absolute;
+  left:50%;top:50%;
+  width:var(--sky-span);height:var(--sky-span);
+  max-width:none;
+  transform:translate(calc(-50% - var(--px,0) * 8px),calc(-50% - var(--py,0) * 8px));
+  transition:transform .75s ease-out;
+  mask-image:linear-gradient(transparent 4%,#000 30% 70%,transparent 96%);
+}
+.hero-note,.hero-coordinate {z-index:2}
+.hero-note {
+  right:0;
+  bottom:-.4rem;
+  max-width:260px;
+  padding:.28rem .3rem .28rem 1rem;
+  color:#bebcb3;
+  letter-spacing:.015em;
+  border-color:#d7b97270;
+  backdrop-filter:none;
+  text-shadow:0 1px 4px #080b0a;
+}
+.hero-note::before {
+  content:"";
+  position:absolute;
+  top:0;left:-2.5px;
+  width:4px;height:4px;
+  border-radius:50%;
+  background:#f7d597;
+  box-shadow:0 0 9px #f5ba6f;
+}
+.hero-note strong {color:#edd6a5;font-size:.8rem;letter-spacing:.042em}
+.hero-coordinate {color:#bbbfb7a8;bottom:0;letter-spacing:.16em;font-size:.6rem}
+.sol-capsule {
+  position:absolute;
+  left:50%;top:50%;
+  width:14%;
+  aspect-ratio:1;
+  border-radius:50%;
+  overflow:hidden;
+  background:radial-gradient(circle at 38% 30%,#e2fff7,#9594c2 52%,#332254 78%,#160d23);
+  box-shadow:0 0 4px #bcfffa,0 0 12px #5eebf566,0 0 22px 4px #873fff61;
+}
+.sol-capsule img {position:absolute; width:126%;max-width:none;height:auto;left:-13%;bottom:5%}
+.sol-capsule::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:radial-gradient(ellipse 12% 6% at 34% 14%,white,transparent),
+    radial-gradient(circle at 46% 44%,transparent 47%,#452b8566 56%,#80eef7ac 66%,#eadfff 73%);
+  box-shadow:inset 0 0 0 1px #f0feffb5,inset -2px -3px 4px #70f3ff70;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sol-active .sol-capsule {animation:sol-pulse 6.9s ease-in-out infinite}
+  @keyframes sol-pulse {
+    0%,100% {box-shadow:0 0 3px #bdffffcd,0 0 8px #5eebf546,0 0 15px 2px #873fff40}
+    54% {box-shadow:0 0 5px #d4ffff,0 0 15px #5eebf58a,0 0 28px 6px #8f5cff7d}
+  }
+  .news-list a {transition:background .25s,color .25s}
+  .news-arrow {transition:transform .25s}
+  .news-list a:is(:hover,:focus-visible) .news-arrow {transform:translateX(4px)}
+  .cat-walk-layer .resident-cat {transition:opacity .28s}
+}
+.cat-walk-layer .resident-cat {width:clamp(115px,min(18svh,17vw),220px)}
+.cat-walk-layer .resident-cat.is-over-copy {opacity:.1}
+:where(main,header,footer) :is(a,button,summary):focus-visible {
+  outline:2px solid #f4d18a;
+  outline-offset:4px;
+}
+main :is(.section[id], [id]:target) {scroll-margin-top:calc(var(--header-h) + 12px)}
+@media (max-width:1100px) and (min-width:761px) {
+  .hero {width:92%;gap:1rem}
+  .hero-lead br:first-child {display:none}
+  .hero-actions {gap:.6rem}
+  .hero-actions .button {padding-inline:.85rem;font-size:.79rem}
+  .hero-note {bottom:-2rem}
+  .hero-coordinate {display:none}
+}
+@media (max-width:760px) {
+  .hero {
+    --diameter:min(46vw,264px);
+    --sky-span:calc(3.4 * var(--diameter));
+    width:calc(100% - 2.5rem);
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"name" "intro" "title" "scene" "lead" "actions";
+    grid-template-rows:auto;
+    gap:0;
+    padding-block:calc(var(--header-h) + 1.6rem) 4rem;
+    min-height:auto;
+    background:none;
+  }
+  .hero-copy {display:contents}
+  .hero-copy > * {position:relative;z-index:3}
+  .hero .earth-wordmark {grid-area:name; margin-bottom:1.05rem}
+  .hero .eyebrow {grid-area:intro;font-size:.61rem;letter-spacing:.14em;margin-bottom:1rem}
+  .earth-name {font-size:clamp(2.15rem,11.6vw,3.9rem)}
+  .earth-glyph {width:clamp(35px,10.6vw,54px)}
+  #hero-title {grid-area:title; font-size:clamp(2.25rem,13vw,4.8rem);margin:0;line-height:1.24}
+  #hero-title br {display:none}
+  .hero-system {grid-area:scene; min-height:calc(var(--diameter) * 1.68 + 100px);padding-bottom:70px}
+  .hero-note {bottom:10px;max-width:236px;font-size:.7rem;line-height:1.6}
+  .hero-note strong {font-size:.74rem}
+  .hero-coordinate {display:none}
+  .hero-lead {grid-area:lead;font-size:.94rem;margin:1.2rem 0 1.5rem;line-height:1.85}
+  .hero-actions {grid-area:actions;gap:.6rem}
+  .hero-actions .button {font-size:.76rem;padding:.7rem .85rem}
+  .cat-walk-layer .resident-cat {width:clamp(105px,29vw,146px);left:0}
+  .sol-sky,.system-halo {top:calc(50% - 35px)}
+}
+@media (forced-colors:active) {.hero-accent {color:CanvasText}}
