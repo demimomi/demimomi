@@ -69,6 +69,16 @@
     tbody th { width: 44%; font-weight: 650; line-height: 1.45; }
     td { width: 28%; }
     td strong { color: var(--accent); }
+    .update { padding-block: 25px clamp(38px, 6vw, 70px); }
+    .update-date { margin-bottom: 9px; color: var(--accent); font-size: .88rem; font-weight: 700; }
+    .update-grid { display: grid; grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr); align-items: start; gap: 25px clamp(26px, 5vw, 72px); }
+    .update-grid h3 { margin-bottom: 8px; font-size: 1.08rem; }
+    .update-grid p + p { margin-top: 12px; }
+    .paired-results tbody th { width: 42%; }
+    .paired-results td { width: 29%; }
+    .holdout { margin-top: 26px; }
+    .holdout h3 { margin-bottom: 8px; font-size: 1.08rem; }
+    .updated-video { width: min(800px, 100%); margin-top: 24px; }
     .bar { display: block; width: 100%; max-width: 100px; height: 4px; margin-top: 5px; background: #3e5148; border-radius: 4px; }
     .bar::before { content: ""; display: block; width: var(--value); height: 100%; background: var(--accent); border-radius: inherit; }
     .result-note { margin-top: 13px; color: var(--muted); font-size: .83rem; }
@@ -83,7 +93,7 @@
     footer { border-top: 1px solid var(--line); }
     footer .shell { display: flex; gap: 12px 35px; flex-wrap: wrap; justify-content: space-between; padding-block: 23px 29px; font-size: .83rem; color: var(--muted); }
     @media (max-width: 860px) {
-      .hero-grid, .sections { grid-template-columns: 1fr; }
+      .hero-grid, .sections, .update-grid { grid-template-columns: 1fr; }
       h1 { max-width: 13em; }
       .video { max-width: 710px; }
       .sections { padding-bottom: 35px; }
@@ -102,7 +112,7 @@
     <div class="shell">
       <a class="back" href="https://demimomi.github.io/demimomi/"><span aria-hidden="true">←</span> ホームへ戻る</a>
       <nav aria-label="ページ内の目次">
-        <a href="#demo">デモ</a><a href="#experiment">比較結果</a><a href="#method">実装</a><a href="#next">次の検証</a>
+        <a href="#update-2026-12-12">12/12の更新</a><a href="#demo">初版デモ</a><a href="#experiment">初版の比較</a><a href="#method">実装</a><a href="#next">提出準備</a>
       </nav>
     </div>
   </header>
@@ -114,7 +124,7 @@
           <h1 id="title">位置ずれに対応する<br>部品のはめ込み</h1>
           <p class="intro">Pandaアームがカメラで治具を見つけ、角形部品を差し込みます。数ミリの誤差で縁に当たったら、部品を引き上げて位置を修正し、差し直します。</p>
           <div class="actions">
-            <a class="button" href="#experiment">20配置の比較を見る</a>
+            <a class="button" href="#update-2026-12-12">12月12日の結果を見る</a>
             <a href="https://weblab.t.u-tokyo.ac.jp/lecture/course-list/physical-ai/advanced2/" target="_blank" rel="noopener noreferrer" aria-label="松尾・岩澤研究室の講座案内（別タブで開く）">松尾・岩澤研究室の講座案内 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -123,18 +133,64 @@
             <source src="preview.mp4" type="video/mp4">
             <a href="preview.mp4">試作動画（MP4）を開く</a>
           </video>
-          <figcaption id="demo-caption">27秒の試作動画。左は縁との接触で停止。右は部品を持ち上げて横へずらし、差し直したあと手を離します。<a href="preview.mp4">MP4を開く</a></figcaption>
+          <figcaption id="demo-caption">12月5日の試作（27秒）。左は縁との接触で停止。右は部品を持ち上げて横へずらし、差し直したあと手を離します。<a href="preview.mp4">MP4を開く</a></figcaption>
         </figure>
       </div>
-      <div class="summary" aria-label="試作の概要">
-        <div><strong>9 / 10</strong><span>カメラずれありでの着座成功<br>再試行あり</span></div>
+      <div class="summary" aria-label="12月5日の試作の概要">
+        <div><strong>9 / 10</strong><span>初版の着座成功数<br>カメラずれあり・再試行あり</span></div>
         <div><strong>20配置</strong><span>3方式を同じ条件で比較</span></div>
         <div><strong>MuJoCo</strong><span>Pandaアームによるシミュレーション</span></div>
       </div>
     </section>
+    <section class="update" id="update-2026-12-12" aria-labelledby="update-title">
+      <p class="update-date"><time datetime="2026-12-12">2026年12月12日</time> 更新</p>
+      <h2 id="update-title">接触した側を手がかりに差し直す</h2>
+      <p>初版で着座できなかった試行18を調べると、後半の再試行ほど部品が低い位置から下降を始め、すぐに縁へ接触していました。そこで、部品を高く引き上げてから横に移動し、縁の接触点と治具の設計寸法を使って、当たった軸だけを修正するようにしました。</p>
+      <div class="update-grid">
+        <div>
+          <h3>前回と同じずれ条件での再評価</h3>
+          <div class="results paired-results">
+            <table aria-label="カメラずれありの同一配置で、従来版と改良版を比較した結果">
+              <thead><tr><th scope="col">方式</th><th scope="col">着座成功</th><th scope="col">共通9件の平均</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">従来の再試行</th><td>9 / 10</td><td>25.13秒</td></tr>
+                <tr><th scope="row">改良した再試行</th><td><strong>10 / 10</strong></td><td><strong>17.66秒</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="result-note">カメラずれありの開発用10配置で比較。時間は両方式で成功した同じ9件について、シミュレーション開始から着座確認までの平均です。</p>
+        </div>
+        <div>
+          <h3>試行18で変わったこと</h3>
+          <p>従来版は9回差し込んでも着座せず停止しました。改良版は同じ条件で4回目に着座し、開始から判定まで19.47秒でした。</p>
+          <p>開発用10配置で各試行のピーク接触力を平均すると、4.31&nbsp;Nから5.23&nbsp;Nに上がりました。成功率と時間に加え、接触の強さも引き続き評価します。</p>
+        </div>
+      </div>
+      <div class="holdout">
+        <h3>調整に使っていない36配置で確認</h3>
+        <div class="results paired-results">
+          <table aria-label="別に生成した36配置での着座数と、両方式が成功した配置の平均時間">
+            <thead><tr><th scope="col">カメラのずれ（前後・左右それぞれ）</th><th scope="col">着座数（従来 → 改良）</th><th scope="col">共通成功例の平均時間</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ずれなし</th><td>8 / 8 → 8 / 8</td><td>11.92 → 11.92秒</td></tr>
+              <tr><th scope="row">2.2〜3.2 mm</th><td>16 / 16 → 16 / 16</td><td><strong>23.07 → 16.63秒</strong></td></tr>
+              <tr><th scope="row">3.2〜4.5 mm</th><td><strong>7 / 12 → 12 / 12</strong></td><td>24.48 → 19.07秒</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="result-note">2.2〜3.2 mm条件のピーク接触力の最大値は、6.18&nbsp;Nから10.73&nbsp;Nに増加しました。0.8&nbsp;Nは下降を打ち切る判定値です。次は縁の直前の下降を遅くし、ピーク接触力、着座数、時間を同時に測ります。</p>
+      </div>
+      <figure class="updated-video">
+        <video controls playsinline preload="metadata" poster="dec12-comparison.webp" aria-label="試行18の従来版と改良版を並べた提出動画の下書き、1分12秒" aria-describedby="dec12-video-caption">
+          <source src="dec12-comparison.mp4" type="video/mp4">
+          <a href="dec12-comparison.mp4">比較動画（MP4）を開く</a>
+        </video>
+        <figcaption id="dec12-video-caption">提出動画の下書き（1分12秒、動作部分は等速）。試行18で従来版が停止し、改良版が着座するまでを左右で比較します。<a href="dec12-comparison.mp4">MP4を開く</a></figcaption>
+      </figure>
+    </section>
     <div class="sections">
       <section id="experiment" aria-labelledby="experiment-title">
-        <h2 id="experiment-title">同じ条件での比較</h2>
+        <h2 id="experiment-title">初版の比較（12月5日）</h2>
         <p>治具の配置と照明を変え、3方式を同じ条件で比較しました。20配置のうち10配置では、カメラの設置位置を前後・左右にそれぞれ2.2〜3.2&nbsp;mmずらしています。</p>
         <div class="results">
           <table aria-label="カメラの取り付け条件ごとの着座成功数">
@@ -158,16 +214,16 @@
       </section>
     </div>
     <section class="next" id="next" aria-labelledby="next-title">
-      <h2 id="next-title">次の検証</h2>
+      <h2 id="next-title">提出に向けた準備</h2>
       <div>
-        <p><strong>再試行の時間を短縮する。</strong> カメラずれありの成功9件は、平均25.13秒かかりました。着座できなかった1件の接触ログを調べ、差し直す方向の選び方を見直します。</p>
-        <p>提出用の動画では、同じ位置ずれから始めて、縁との接触、引き上げ、差し直し、着座確認までを左右で見せます。</p>
+        <p><strong>締切は2027年1月7日 17:00（日本時間）。</strong> 説明資料と動画の下書きをもとに、接触力を抑える検証の結果を反映します。</p>
+        <p>提出時は、PDFの説明資料、公開GitHubのコード、YouTubeの動画を、OmniCampusの指定フォームに登録します。</p>
       </div>
     </section>
   </main>
   <footer>
     <div class="shell">
-      <p><time datetime="2026-12-05">2026年12月5日</time>時点の進捗</p>
+      <p>最終更新 <time datetime="2026-12-12">2026年12月12日</time></p>
       <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/526cc497b73413ecd990200b926be9357c6e6b26/franka_emika_panda" target="_blank" rel="noopener noreferrer" aria-label="使用モデル：MuJoCo Menagerie の Panda（別タブで開く）">使用モデル：MuJoCo Menagerie の Panda <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
