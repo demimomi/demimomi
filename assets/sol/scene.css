@@ -204,3 +204,30 @@ main :is(.section[id], [id]:target) {scroll-margin-top:calc(var(--header-h) + 12
   .sol-sky,.system-halo {top:calc(50% - 35px)}
 }
 @media (forced-colors:active) {.hero-accent {color:CanvasText}}
+/* The same two windows as solar-static. Start both clocks on the initial
+   layout, even when loading the orbital assets takes a few seconds. */
+@media (prefers-reduced-motion:no-preference) {
+  .solar-core {
+    animation:solar-jitter 15s steps(1,end) infinite, sol-capture 15s steps(1,end) infinite;
+  }
+  @keyframes sol-capture {
+    0%, 18.4%, 76.3%, 100% {--capture:0}
+    16.1%, 74.5% {--capture:1}
+  }
+  .sol-ready::before {opacity:calc(1 - var(--capture,0))}
+  .solar-core.sol-ready::after {
+    display:block;
+    inset:0;
+    transform:none;
+    z-index:-1;
+    border:0;
+    opacity:var(--capture,0);
+    background:
+      radial-gradient(ellipse 12% 6% at 34% 14%,white,transparent),
+      radial-gradient(circle at 46% 44%,transparent 47%,#452b8566 56%,#80eef7ac 66%,#eadfff 73%),
+      url('../cats/real-cat-site.webp') center 63% / 126% auto no-repeat,
+      radial-gradient(circle at 38% 30%,#e2fff7,#9594c2 52%,#332254 78%,#160d23);
+    box-shadow:inset 0 0 0 1px #dbfeffca,inset -6px -8px 14px #96f6ff72,
+               0 0 28px #76e5ff66,0 0 80px #8854f750;
+  }
+}

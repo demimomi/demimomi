@@ -12,7 +12,7 @@
     Ura-Izumo edition / standalone, dependency-free.
     Existing copy, placeholder, links and GAS endpoint are retained.
     The SVG overlays a local ink landscape. The cats use local GIF and PNG sprites.
-    No webfonts, libraries, canvas, or tracking.
+    Blender views and lunar relief are composited in local canvases with an SVG fallback.
   -->
   <style>
     :root {
@@ -890,7 +890,22 @@
       .hero {grid-template-rows:auto;min-height:0}
       .scene,.moon-cat-walk {display:none}
     }
+    .depth-view {aspect-ratio:840 / 460;overflow:hidden;pointer-events:none}
+    .has-depth :is(.flat-disc,.flat-shrine,.moon-yatagarasu,.mist-drift.far) {display:none}
+    .has-depth .moon-phase-glow {animation:none;opacity:.5}
+    .high-mist {
+      position:absolute;left:48%;top:40%;width:50%;height:6%;
+      background:radial-gradient(ellipse 32% 17% at 34% 31%,#ede9cf42,transparent),
+        radial-gradient(ellipse 40% 27% at 63% 52%,#e4e6c936,transparent),
+        radial-gradient(ellipse 24% 11% at 33% 68%,#efebcf32,transparent);
+      opacity:.7;
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .high-mist {animation:mist-drift 51s ease-in-out infinite alternate-reverse}
+      .hero.is-still .high-mist {animation-play-state:paused}
+    }
   </style>
+  <script src="assets/moon/depth.js?v=perch1" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -990,6 +1005,7 @@
             </g>
             <circle cx="610" cy="139" r="114" stroke="#a9b08a" stroke-opacity=".16" stroke-width=".7"/>
             <circle cx="610" cy="139" r="124" stroke="#a9b08a" stroke-opacity=".22" stroke-width="1" stroke-dasharray="1 15"/>
+            <g class="flat-disc">
             <circle cx="610" cy="139" r="85" fill="url(#moonFace)" opacity=".97"/>
             <g clip-path="url(#moonClip)">
               <g fill="url(#nightSide)" opacity=".99" filter="url(#softMoonShadow)">
@@ -1004,6 +1020,7 @@
             </g>
             <circle cx="610" cy="139" r="85" stroke="#c5c7a2" stroke-opacity=".28" stroke-width=".7"/>
 
+            </g>
             <g stroke="#bcc39a" stroke-opacity=".5" stroke-width=".8">
               <path d="M454 90h6m-3-3v6M745 189h5m-2.5-2.5v5M378 154h4m-2-2v4"/>
               <path d="M611 7v10M611 261v10M482 139h10M728 139h10" stroke-opacity=".23"/>
@@ -1034,7 +1051,7 @@
               <path class="water-thread" stroke-width=".5" d="M590 343h6m-22 20h19m11-23h12m-19 27h15m-23 4h6m33 2h9m-47 19h26m-3 15h27"/>
             </g>
             <!-- The three-legged crow lands on the left end of the lintel. -->
-            <g transform="translate(647 280)" fill="url(#cedar)">
+            <g class="flat-shrine" transform="translate(647 280)" fill="url(#cedar)">
               <path d="M0 0c17 5 45 5 65 0l-2 6c-19 3-42 3-61 0Z"/>
               <path d="M7 14h50v4H7zM13 6h5l-1 53h-6ZM47 6h5l3 53h-6Z"/>
               <path d="M31 7h3v9h-3z"/>
