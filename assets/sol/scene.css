@@ -77,6 +77,8 @@
 .sol-ready::before {
   inset:0;
   z-index:-1;
+  /* Keep the sky behind the translucent edge of the original gold disc. */
+  background-color:#211b15;
   border:0;
   transform:none;
 }
@@ -99,9 +101,13 @@
   left:50%;top:50%;
   width:var(--sky-span);height:var(--sky-span);
   max-width:none;
-  transform:translate(calc(-50% - var(--px,0) * 8px),calc(-50% - var(--py,0) * 8px));
-  transition:transform .75s ease-out;
-  mask-image:linear-gradient(transparent 4%,#000 30% 70%,transparent 96%);
+  transform:translate(-50%,-50%);
+  background:url('./stardust.webp') center / contain no-repeat;
+  --caption-shade:radial-gradient(ellipse 20% 9% at 62% 73%,#0002 37%,#000 100%);
+  mask-image:radial-gradient(closest-side,#000 52%,transparent 99%),
+             linear-gradient(transparent 4%,#000 30% 70%,transparent 96%),
+             var(--caption-shade);
+  mask-composite:intersect;
 }
 .hero-note,.hero-coordinate {z-index:2}
 .hero-note {
@@ -147,6 +153,10 @@
   box-shadow:inset 0 0 0 1px #f0feffb5,inset -2px -3px 4px #70f3ff70;
 }
 @media (prefers-reduced-motion:no-preference) {
+  .sol-sky {
+    transform:translate(calc(-50% - var(--px,0) * 3px),calc(-50% - var(--py,0) * 3px));
+    transition:transform .75s ease-out;
+  }
   .sol-active .sol-capsule {animation:sol-pulse 6.9s ease-in-out infinite}
   @keyframes sol-pulse {
     0%,100% {box-shadow:0 0 3px #bdffffcd,0 0 8px #5eebf546,0 0 15px 2px #873fff40}
@@ -202,6 +212,7 @@ main :is(.section[id], [id]:target) {scroll-margin-top:calc(var(--header-h) + 12
   .hero-actions .button {font-size:.76rem;padding:.7rem .85rem}
   .cat-walk-layer .resident-cat {width:clamp(105px,29vw,146px);left:0}
   .sol-sky,.system-halo {top:calc(50% - 35px)}
+  .sol-sky {--caption-shade:radial-gradient(ellipse 31% 11% at 60% 81%,#0002 43%,#000 100%)}
 }
 @media (forced-colors:active) {.hero-accent {color:CanvasText}}
 /* The same two windows as solar-static. Start both clocks on the initial

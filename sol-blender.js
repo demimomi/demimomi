@@ -46,35 +46,71 @@
   sky.className = 'sol-sky';
   canvas.className = 'sol-orbits';
 
-  // Deterministic star field, painted only at layout changes. A soft diagonal
-  // band of dust stays behind the system as the viewing angle changes.
-  function paintSky() {
-    const g = skyCtx, w = sky.width;
-    let seed = 369;
-    function rand() {
-      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
-      return seed / 4294967296;
-    }
-    g.setTransform(w/1000, 0, 0, w/1000, 500*w/1000, 500*w/1000);
-    for (let j=0; j<1850; j++) {
-      const x = 1000*(rand()-.5);
-      const y = j<1024 ? 1000*(rand()-.5) : -.51*x+(rand()+rand()+rand()-1.5)*114;
-      const d = hypot(x,y);
-      const alpha = Math.min(1, (493-d)/175);
-      if (alpha<=0 || d<107) continue;
-      const mag = rand()**6;
-      const r = .33+mag*1.08;
-      g.globalAlpha = alpha * (.17+mag*.62) * (j<1024 ? 1 : .53);
-      g.fillStyle = rand() < .5 ? '#ffd69a' : '#c3e3ed';
-      g.beginPath(); g.arc(x,y,r,0,TAU); g.fill();
-      if (mag > .955 && j<1024) {
-        g.globalAlpha *= .62;
-        g.fillRect(x-5,y-.4,10,.8);g.fillRect(x-.4,y-5,.8,10);
-        g.globalAlpha *= .16;
-        g.beginPath();g.arc(x,y,4,0,TAU);g.fill();
+  // The faintest stars and the dust are one Cycles exposure (scene.css).
+  // The nearer stars retain their positions and physical radii from Blender.
+  let stars, lastSky = -1;
+  function starSprite(color, bright) {
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = bright ? 96 : 16;
+    const g = tile.getContext('2d'), r = tile.width/2;
+    const glow = g.createRadialGradient(r,r,0,r,r,r);
+    glow.addColorStop(0,bright ? '#fffdf4' : color);
+    glow.addColorStop(bright ? .058 : .36,color);
+    glow.addColorStop(bright ? .14 : .7,color+'55');
+    if (bright) glow.addColorStop(.38,color+'16');
+    glow.addColorStop(1,color+'00');
+    g.fillStyle=glow;
+    g.fillRect(0,0,2*r,2*r);
+    if (bright) {
+      g.translate(r,r);
+      for (let k=0;k<4;k++) {
+        const beam=g.createLinearGradient(0,0,0,-r*.76);
+        beam.addColorStop(0,'#fffef4');
+        beam.addColorStop(1,color+'00');
+        g.fillStyle=beam;
+        g.beginPath();g.moveTo(-2.6,0);g.lineTo(0,-r*.76);g.lineTo(2.6,0);g.fill();
+        g.rotate(PI/2);
       }
     }
-    g.globalAlpha = 1;
+    return tile;
+  }
+
+  async function loadStars() {
+    const res = await fetch(new URL('stars.bin',assetRoot));
+    if (!res.ok) return;
+    const data = new Float32Array(await res.arrayBuffer());
+    if (data.length%5) return;
+    const sprites = ['#ffd69a','#bce3ff','#fff2d2'].map(color=>
+      [starSprite(color,false),starSprite(color,true)]);
+    const points = [];
+    for (let i=0;i<data.length;i+=5) {
+      const x=data[i], y=data[i+1], d=6-data[i+2], r=data[i+3];
+      const radius = r*750/d;
+      const bright = radius>1.43;
+      points.push({x,y,d,r,bright, sprite:sprites[data[i+4]][+bright],
+        light:Math.min(.96,.17+.47*radius+1.55/d), phase:i*.37});
+    }
+    stars=points;
+    if (size) paintSky();
+  }
+
+  function paintSky() {
+    if (!stars) return;
+    lastSky=t;
+    const g=skyCtx;
+    g.clearRect(-500,-500,1000,1000);
+    // Same 27 mm camera and 36 mm gate as art/sol-stars.py. The small
+    // dolly and lateral drift continue on touch screens without gestures.
+    const eyeX=2.8*ax+.05*sin(t*.46), eyeY=-2.1*ay, push=.48*sin(t*.21);
+    for (const p of stars) {
+      const lens=750/(p.d-push);
+      const x=(p.x-eyeX)*lens, y=(eyeY-p.y)*lens;
+      const radius=Math.max(.47,p.r*lens);
+      const span=radius*(p.bright ? 8.4 : 1.65);
+      g.globalAlpha=p.light*(p.bright ? .89+.11*cos(p.phase+t*.8) : 1);
+      g.drawImage(p.sprite,x-span,y-span,2*span,2*span);
+    }
+    g.globalAlpha=1;
   }
 
   function resize() {
@@ -83,7 +119,9 @@
     const next = Math.min(1440, Math.ceil(width*2*Math.max(1.5,devicePixelRatio)));
     if (next === size) return;
     canvas.width = canvas.height = size = next;
-    sky.width = sky.height = Math.min(size*2, 2000);
+    sky.width = sky.height = Math.min(size*2, 1600);
+    const k=sky.width/1000;
+    skyCtx.setTransform(k,0,0,k,500*k,500*k);
     paintSky();
     c.setTransform(size/4,0,0,-size/4,size/2,size/2);
     c.imageSmoothingQuality = 'high';
@@ -214,6 +252,7 @@
       const damping = 1-Math.exp(-6*dt);
       ax += (wantX+.058*sin(t*.23)-ax)*damping;
       ay += (wantY+.086*sin(t*.16)-ay)*damping;
+      if (t-lastSky>=.032) paintSky();
       draw();
     }
     frame=requestAnimationFrame(tick);
@@ -224,7 +263,7 @@
     const running=visible && !document.hidden && !motion.matches;
     host.classList.toggle('sol-active',running);
     if (running) frame=requestAnimationFrame(tick);
-    if (motion.matches) {ax=ay=t=0;draw();}
+    if (motion.matches) {ax=ay=t=wantX=wantY=0;paintSky();draw();}
   }
   function start(images) {
     atlases=images;
@@ -245,6 +284,8 @@
     },{passive:true});
     document.documentElement.addEventListener('pointerleave',()=>{wantX=wantY=0;});
   }
+  // The baked sky is still visible if the interactive catalogue is unavailable.
+  loadStars().catch(()=>{});
   Promise.all(['relic-0','relic-1'].map(load)).then(start).catch(()=>{
     // Leave the original CSS solar system visible on failed image loads.
     core.classList.remove('sol-ready');
