@@ -83,7 +83,7 @@
   transform:none;
 }
 .sol-ready::after,.sol-ready .orbit {display:none}
-.sol-ready .sol-orbits {
+.sol-ready .sol-orbits, .sol-ready .sol-corona {
   position:absolute;
   inset:-50%;
   width:200%;
@@ -91,6 +91,8 @@
   pointer-events:none;
   z-index:0;
 }
+/* Behind the disc, both satellites and the capsule, even on its far orbit. */
+.sol-ready .sol-corona {z-index:-3}
 .sol-ready .solar-static {z-index:2}
 .system-halo {
   width:calc(var(--diameter) * 2.66);
@@ -153,6 +155,8 @@
   box-shadow:inset 0 0 0 1px #f0feffb5,inset -2px -3px 4px #70f3ff70;
 }
 @media (prefers-reduced-motion:no-preference) {
+  .sol-ready .sol-corona {animation:sol-dawn .7s ease-out}
+  @keyframes sol-dawn {from {opacity:0} to {opacity:1}}
   .sol-sky {
     transform:translate(calc(-50% - var(--px,0) * 3px),calc(-50% - var(--py,0) * 3px));
     transition:transform .75s ease-out;

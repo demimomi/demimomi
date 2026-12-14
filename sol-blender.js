@@ -46,6 +46,67 @@
   sky.className = 'sol-sky';
   canvas.className = 'sol-orbits';
 
+  // The C++ renderer only supplies light outside the CSS disc. Its canvas
+  // shares the orrery's clock, visibility, reduced-motion and resize handling.
+  let paintCorona;
+  async function loadCorona() {
+    if (typeof WebAssembly === 'undefined') return;
+    const res = await fetch(new URL('corona.wasm?v=19',assetRoot));
+    if (!res.ok) return;
+    const {instance} = await WebAssembly.instantiate(await res.arrayBuffer(), {env:{sin}});
+    const fx = instance.exports;
+    const layer = document.createElement('canvas');
+    const ctx = layer.getContext('2d');
+    if (!ctx) return;
+    layer.className = 'sol-corona';
+    const style = getComputedStyle(core);
+    let image, prev=-1, captured=false, flash=-10, tap=-10;
+    let px=0, py=0, tx=0, ty=0;
+    function aim(e) {
+      if (!visible || motion.matches || (e.type==='pointermove' && e.pointerType==='touch')) return;
+      const rect = core.getBoundingClientRect(), r = rect.width/2;
+      if (!r) return;
+      const x = (e.clientX-rect.left)/r-1, y = (e.clientY-rect.top)/r-1;
+      const d = hypot(x,y);
+      if (e.type==='pointerdown' && e.button===0 && d<1.45) tap=t;
+      if (e.pointerType==='touch') return;
+      const gain = Math.min(1,Math.max(0,(1.8-d)*1.7))/Math.max(.5,d);
+      tx=x*gain; ty=y*gain;
+    }
+    paintCorona = (force=false) => {
+      const dt = t-prev;
+      if (!force && dt<.032) return;
+      prev=t;
+      // Read the actual CSS capture switch, including when assets load late.
+      const active = !motion.matches && style.getPropertyValue('--capture').trim()==='1';
+      if (active && !captured) flash=t;
+      captured=active;
+      if (motion.matches) {
+        px=py=tx=ty=0;
+        tap=flash=-10;
+      }
+      const ease = 1-Math.exp(-6*Math.max(0,dt));
+      px+=(tx-px)*ease; py+=(ty-py)*ease;
+      // Four radii across. Keep the ImageData backed by the fixed Wasm
+      // buffer and cap the work on high-density displays.
+      const width = Math.min(600,4*Math.ceil(size/4));
+      if (image?.width!==width) {
+        const addr = fx.resize(width);
+        if (!addr) throw new Error('Invalid corona size');
+        layer.width=layer.height=width;
+        image = new ImageData(new Uint8ClampedArray(fx.memory.buffer,addr,4*width*width),width,width);
+      }
+      const cool = active ? 1 : Math.min(1,Math.max(0,1-(t-flash-.24)/.68));
+      fx.paint(t,px,py,t-Math.max(flash,tap),cool);
+      ctx.putImageData(image,0,0);
+    };
+    paintCorona(true);
+    core.prepend(layer);
+    window.addEventListener('pointermove',aim,{passive:true});
+    window.addEventListener('pointerdown',aim,{passive:true});
+    document.documentElement.addEventListener('pointerleave',()=>{tx=ty=0;});
+  }
+
   // The faintest stars and the dust are one Cycles exposure (scene.css).
   // The nearer stars retain their positions and physical radii from Blender.
   let stars, lastSky = -1;
@@ -125,6 +186,7 @@
     paintSky();
     c.setTransform(size/4,0,0,-size/4,size/2,size/2);
     c.imageSmoothingQuality = 'high';
+    paintCorona?.(true);
     draw();
   }
 
@@ -252,6 +314,7 @@
       const damping = 1-Math.exp(-6*dt);
       ax += (wantX+.058*sin(t*.23)-ax)*damping;
       ay += (wantY+.086*sin(t*.16)-ay)*damping;
+      paintCorona?.();
       if (t-lastSky>=.032) paintSky();
       draw();
     }
@@ -263,7 +326,7 @@
     const running=visible && !document.hidden && !motion.matches;
     host.classList.toggle('sol-active',running);
     if (running) frame=requestAnimationFrame(tick);
-    if (motion.matches) {ax=ay=t=wantX=wantY=0;paintSky();draw();}
+    if (motion.matches) {ax=ay=t=wantX=wantY=0;paintCorona?.(true);paintSky();draw();}
   }
   function start(images) {
     atlases=images;
@@ -271,6 +334,8 @@
     core.prepend(canvas,capsule);
     host.prepend(sky);
     core.classList.add('sol-ready');
+    // Independent of the atlases. Keep the existing sky and orbits on failure.
+    loadCorona().catch(()=>{paintCorona=undefined;});
     new ResizeObserver(resize).observe(core);
     new IntersectionObserver(([entry])=>{
       visible=entry.isIntersecting;sync();
