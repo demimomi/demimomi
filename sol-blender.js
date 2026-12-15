@@ -4,8 +4,8 @@
   'use strict';
   const host = document.querySelector('#heroSystem');
   const core = host?.querySelector('.solar-core');
-  const resident = document.querySelector('.resident-cat picture');
-  if (!core || !resident) return;
+  const capsule = core?.querySelector('.sol-capsule');
+  if (!capsule) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const {PI, cos, sin, hypot, atan2, sqrt} = Math;
   const TAU = 2 * PI;
@@ -39,10 +39,7 @@
   let t = 0, ax = 0, ay = 0, wantX = 0, wantY = 0;
   let last, frame, visible = false, size, atlases;
   const capsuleSize = .17;
-  const capsule = document.createElement('span');
-  capsule.className = 'sol-capsule';
   capsule.style.setProperty('--capsule-size', (100*capsuleSize)+'%');
-  capsule.append(resident.cloneNode(true));
   sky.className = 'sol-sky';
   canvas.className = 'sol-orbits';
 
@@ -331,7 +328,7 @@
   function start(images) {
     atlases=images;
     resize();
-    core.prepend(canvas,capsule);
+    core.prepend(canvas);
     host.prepend(sky);
     core.classList.add('sol-ready');
     // Independent of the atlases. Keep the existing sky and orbits on failure.
@@ -354,6 +351,6 @@
   Promise.all(['relic-0','relic-1'].map(load)).then(start).catch(()=>{
     // Leave the original CSS solar system visible on failed image loads.
     core.classList.remove('sol-ready');
-    canvas.remove(); capsule.remove(); sky.remove();
+    canvas.remove(); sky.remove();
   });
 })();
