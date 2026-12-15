@@ -1,4 +1,4 @@
-// Blender renders and relief normals for the moon page. No runtime 3D library.
+// Blender models and C++/Wasm lunar light and perspective lake. No runtime 3D library.
 (() => {
   'use strict';
   const scene = document.querySelector('.scene');
@@ -32,9 +32,44 @@
     });
   }
 
+  async function loadKernel() {
+    if (typeof WebAssembly !== 'object') return null;
+    try {
+      const res=await fetch(new URL('depth-kernel.wasm?v=lake1',base), {
+        signal: typeof AbortSignal.timeout==='function' ? AbortSignal.timeout(2400) : undefined
+      });
+      if(!res.ok) return null;
+      const {instance}=await WebAssembly.instantiate(await res.arrayBuffer(),{env:{sin,cos}});
+      const api=instance.exports;
+      if(!api.memory || typeof api.shadeMoon!=='function' || typeof api.lakeStreaks!=='function')return null;
+      return api;
+    } catch {return null;}
+  }
+
+  function makeLake(kernel,offset) {
+    const ctx=surface(425,322,370,138,1.5);
+    ctx.scale(1.5,1.5);
+    const count=72;
+    const points=new Float32Array(kernel.memory.buffer,offset,count*4);
+    return (elapsed,view,pitch)=>{
+      kernel.lakeStreaks(offset,count,elapsed%604800,view,pitch,clamp(elapsed/64));
+      ctx.clearRect(0,0,370,138);
+      ctx.fillStyle='#ded8a9';
+      for(let j=0;j<points.length;j+=4) {
+        const [x,y,w,a]=[points[j]-425,points[j+1]-322,points[j+2],points[j+3]];
+        ctx.globalAlpha=a;
+        ctx.beginPath();
+        // Flattened highlights, with their sizes taken from world-space depth.
+        ctx.ellipse(x,y,w,.43+w*.045,0,0,2*PI);
+        ctx.fill();
+      }
+      ctx.globalAlpha=1;
+    };
+  }
+
   // The RGB channels encode the XYZ normal of the model in Blender, including
   // shallow basins. Blend relief toward a sphere at the limb to preserve the ink outline.
-  function makeMoon(source) {
+  function makeMoon(source,kernel,offset) {
     const n=source.width, half=n/2, ctx=surface(525,54,170,170,n/170);
     ctx.drawImage(source,0,0);
     const result=ctx.getImageData(0,0,n,n), buf=result.data;
@@ -50,11 +85,32 @@
       nz[j]=lerp(z,1-buf[k+1]/127.5,a);
       edge[j]=(1-z)**4;
     }
-    let lastPhase=-1;
-    return elapsed=>{
+    let pixels=0,rendered=null;
+    if(kernel) {
+      const count=n*n;
+      pixels=offset+16*count;
+      const needed=pixels+4*count+72*16;
+      const extra=needed-kernel.memory.buffer.byteLength;
+      if(extra>0)kernel.memory.grow(Math.ceil(extra/65536));
+      const field=new Float32Array(kernel.memory.buffer,offset,count*4);
+      for(let j=0,k=0;j<count;j++,k+=4) {
+        field[k]=nx[j];field[k+1]=ny[j];field[k+2]=nz[j];field[k+3]=edge[j];
+      }
+      rendered=new Uint8Array(kernel.memory.buffer,pixels,count*4);
+      rendered.set(buf);
+    }
+    let lastPhase=-1,lastView=0;
+    return {end:pixels+buf.byteLength,draw:(elapsed,view)=>{
       const u=clamp(elapsed/64);
-      if (u<1 && u-lastPhase<1/960 || u===lastPhase) return;
-      lastPhase=u;
+      if(Math.abs(view-lastView)<.035 && u>=lastPhase &&
+         ((u<1 && u-lastPhase<1/960) || u===lastPhase))return;
+      lastPhase=u;lastView=view;
+      if(kernel) {
+        kernel.shadeMoon(offset,pixels,n*n,u,view);
+        buf.set(rendered);
+        ctx.putImageData(result,0,0);
+        return;
+      }
       // From a slender crescent to the full disc. The dark portion keeps faint earthshine.
       const angle=2.51*(1-u*u*(3-2*u));
       const a=sin(angle), b=cos(angle);
@@ -69,7 +125,7 @@
         buf[k+2]=51+shade*.95+115*lit;
       }
       ctx.putImageData(result,0,0);
-    };
+    }};
   }
 
   function makeIsland(sheet) {
@@ -163,18 +219,22 @@
       ctx.restore();
     };
   }
-  function start([normals,gate,wings]) {
-    const moon=makeMoon(normals);
+  function start([normals,gate,wings,kernel]) {
+    const offset=kernel?Number(kernel.__heap_base.value):0;
+    const moon=makeMoon(normals,kernel,offset);
     const veil=document.createElement('div');
     veil.className='high-mist';
     layer.append(veil);
+    const lake=kernel?makeLake(kernel,moon.end):null;
     const island=makeIsland(gate),crow=makeCrow(wings);
     let elapsed=0,last=null,frame=0,visible=false,x=0,y=0,tx=0,ty=0;
     function draw() {
       const still=reduced.matches;
       const view=still?0:.58*x+.4*sin(.146*elapsed);
-      const foot=island(elapsed,view,still?0:y);
-      moon(elapsed);
+      const pitch=still?0:y;
+      lake?.(elapsed,view,pitch);
+      const foot=island(elapsed,view,pitch);
+      moon.draw(elapsed,view);
       crow(elapsed,foot,view);
     }
     function tick(now) {
@@ -209,9 +269,10 @@
     draw();
     scene.querySelector('svg').after(layer);
     scene.classList.add('has-depth');
+    if(kernel)scene.dataset.depthEngine='cpp-wasm';
   }
   // Keep the original SVG scene fully operational if any asset is unavailable.
-  Promise.all(['relief','gate-atlas','crow-atlas'].map(load)).then(start).catch(()=>{
+  Promise.all([...['relief','gate-atlas','crow-atlas'].map(load),loadKernel()]).then(start).catch(()=>{
     layer.remove();scene.classList.remove('has-depth');
   });
 })();
