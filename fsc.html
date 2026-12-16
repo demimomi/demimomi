@@ -24,16 +24,16 @@ sets the number of light marks. These choices are artistic mappings,
 NOT a scientific explanation of Maitreya, Monet or sacred geometry.
 The fine-structure constant is NOT the golden angle.
 
-The garden illustration, CSS and JavaScript are embedded. The cats reuse
-the site's local WebP images. Local system fonts are used intentionally.
-Deploy as index.html in the existing demimomi GitHub Pages directory.
+The pond and fallback drawing are embedded. Three.js, the Blender model
+and the C++ wave solver are local to assets/fsc/. Authoring scripts are in art/.
+Deploy fsc.html with assets/fsc/ and assets/cats/ in the existing Pages site.
 A local-file-only click handler resolves ./llm.html against the source URL
 without modifying the anchor's href attribute.
 -->
 <style>
 /* SOL / HUMAN : a luminous, geometric water garden.
    All original editorial text and anchor href values are retained.
-   No external stylesheet, font, image or JavaScript dependency. */
+   All fonts and runtime assets are local. */
 :root {
   color-scheme: light;
   --paper: #f6f4eb; --paper-deep: #eeecdf; --ink: #263d35;
@@ -409,8 +409,53 @@ footer { width: min(calc(100% - var(--gutter)*2),var(--max)); min-height: 99px; 
 [hidden] { display: none !important; }
 #philosophy { isolation: isolate; }
 
+.study-layer { transition: transform .66s var(--ease); }
+.motion-off .study-layer { transition: none; }
+.motion-off .principle:hover .principle-symbol,
+.motion-off .project-card:hover .project-visual svg { transform: none; }
+.garden-print { object-fit: cover; pointer-events: none; }
+.garden-ready .garden-print { display: none; }
+.garden-static .miroku-figure { visibility: hidden; }
+/* The original painting stays in place until the first good WebGL frame. */
+.fsc-garden { pointer-events: none; visibility: hidden; }
+.garden-ready .fsc-garden { visibility: visible; }
+.garden-ready .miroku-figure { visibility: hidden; }
+.garden-ready { cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; }
+.garden-ready.turning { cursor: grabbing; }
+.garden-static ~ .geometry-orbit, .garden-ready ~ .geometry-orbit {
+  -webkit-mask-image: radial-gradient(ellipse 19% 48% at 50% 52%, transparent 32%, #000 99%);
+  mask-image: radial-gradient(ellipse 19% 48% at 50% 52%, transparent 32%, #000 99%);
+}
+.hero-note { left: 50px; bottom: 0; max-width: calc(100% - 57px); }
+.motion-control { left: 1px; right: auto; bottom: 10px; }
+.garden-hint { display: none; }
+.garden-ready ~ .garden-hint {
+  display: flex; align-items: center; gap: 8px; position: absolute;
+  top: calc(100% - 45px); left: 236px; color: #68725f; font-size: 10px;
+  line-height: 14px; letter-spacing: .09em; pointer-events: none;
+}
+.garden-hint svg { width: 29px; height: 14px; }
+@media(max-width: 1199px) {
+  .garden-hint span { display: none; }
+}
+@media(max-width: 900px) {
+  .hero-note { padding-left: 11px; left: 43px; max-width: calc(100% - 51px); }
+  .garden-ready ~ .garden-hint { left: 219px; top: calc(100% - 43px); }
+}
+@media (min-width: 641px) and (max-width: 791px), (max-width: 345px) {
+  .hero-note { font-size: 9px; line-height: 1.7; }
+  .hero-note strong { font-size: 15px; }
+  .garden-ready ~ .garden-hint { display: none; }
+}
+@media print, (forced-colors: active) {
+  .garden-ready .miroku-figure { visibility: visible; }
+  .garden-static .garden-print { display: block; }
+  .garden-ready .fsc-garden,.garden-ready ~ .garden-hint { display: none; }
+}
+
+
 </style>
-<script src="assets/fsc/depth.js?v=miroku1" defer></script>
+
 </head>
 <body>
 <div aria-hidden="true" class="scroll-progress" id="scrollProgress"></div>
@@ -515,7 +560,7 @@ footer { width: min(calc(100% - var(--gutter)*2),var(--max)); min-height: 99px; 
 <path d="M410 901Q448 866 526 869Q503 889 410 901Z"></path>
 </g>
 <ellipse cx="411" cy="908" fill="none" opacity=".7" rx="153" ry="11" stroke="#ede7c7" stroke-width="1"></ellipse>
-</svg><canvas class="pond-canvas" id="photonCanvas"></canvas></div><div aria-hidden="true" class="geometry-orbit"><svg fill="none" focusable="false" stroke="currentColor" stroke-width=".8" viewbox="0 0 800 1000"><g transform="translate(400 447)">
+</svg><img class="pond-canvas garden-print" alt="" hidden decoding="async" src="assets/fsc/garden.webp"><canvas class="pond-canvas" id="photonCanvas"></canvas></div><div aria-hidden="true" class="geometry-orbit"><svg fill="none" focusable="false" stroke="currentColor" stroke-width=".8" viewbox="0 0 800 1000"><g transform="translate(400 447)">
 <g opacity=".55"><circle cx="0.000" cy="0.000" r="370.000"></circle><circle cx="0.000" cy="0.000" r="350.000"></circle><circle cx="0.000" cy="0.000" r="306.000"></circle></g>
 <g class="slow-orbit" opacity=".55" style="transform-origin:0px 0px"><path d="M358.000 0.000L370.000 0.000"></path><path d="M364.616 16.734L369.611 16.963"></path><path d="M363.466 33.433L368.445 33.891"></path><path d="M361.551 50.061L366.503 50.747"></path><path d="M358.875 66.585L363.791 67.497"></path><path d="M355.445 82.968L360.314 84.104"></path><path d="M351.268 99.176L356.080 100.535"></path><path d="M346.351 115.177L351.096 116.754"></path><path d="M340.707 130.935L345.374 132.728"></path><path d="M327.934 143.609L338.926 148.423"></path><path d="M327.281 161.592L331.765 163.805"></path><path d="M319.529 176.427L323.906 178.843"></path><path d="M311.104 190.890L315.366 193.505"></path><path d="M302.025 204.953L306.163 207.760"></path><path d="M292.312 218.584L296.316 221.578"></path><path d="M281.983 231.756L285.846 234.930"></path><path d="M271.061 244.440L274.774 247.788"></path><path d="M259.569 256.610L263.125 260.125"></path><path d="M242.785 263.096L250.923 271.915"></path><path d="M234.973 279.307L238.192 283.133"></path><path d="M221.921 289.786L224.961 293.756"></path><path d="M208.402 299.656L211.257 303.761"></path><path d="M194.445 308.895L197.108 313.127"></path><path d="M180.078 317.485L182.545 321.834"></path><path d="M165.334 325.407L167.598 329.865"></path><path d="M150.241 332.645L152.299 337.202"></path><path d="M134.832 339.183L136.679 343.830"></path><path d="M116.855 338.392L120.772 349.734"></path><path d="M103.197 350.108L104.611 354.904"></path><path d="M87.038 354.471L88.230 359.326"></path><path d="M70.695 358.088L71.663 362.994"></path><path d="M54.203 360.953L54.946 365.897"></path><path d="M37.598 363.058L38.113 368.032"></path><path d="M20.913 364.400L21.200 369.392"></path><path d="M4.185 364.976L4.242 369.976"></path><path d="M-12.552 364.784L-12.724 369.781"></path><path d="M-28.702 356.848L-29.664 368.809"></path><path d="M-45.913 362.101L-46.542 367.061"></path><path d="M-62.466 359.615L-63.321 364.541"></path><path d="M-78.887 356.373L-79.968 361.255"></path><path d="M-95.143 352.382L-96.446 357.209"></path><path d="M-111.198 347.649L-112.721 352.412"></path><path d="M-127.020 342.186L-128.760 346.873"></path><path d="M-142.574 336.002L-144.527 340.605"></path><path d="M-157.829 329.113L-159.991 333.621"></path><path d="M-169.438 315.364L-175.118 325.935"></path><path d="M-187.311 313.272L-189.877 317.564"></path><path d="M-201.476 304.355L-204.236 308.525"></path><path d="M-215.218 294.798L-218.166 298.837"></path><path d="M-228.507 284.621L-231.638 288.520"></path><path d="M-241.316 273.846L-244.622 277.597"></path><path d="M-253.617 262.494L-257.091 266.090"></path><path d="M-265.385 250.591L-269.020 254.024"></path><path d="M-276.595 238.160L-280.384 241.423"></path><path d="M-281.714 220.910L-291.157 228.314"></path><path d="M-297.247 211.824L-301.319 214.726"></path><path d="M-306.645 197.974L-310.846 200.686"></path><path d="M-315.399 183.707L-319.720 186.223"></path><path d="M-323.490 169.054L-327.922 171.369"></path><path d="M-330.901 154.045L-335.433 156.155"></path><path d="M-337.615 138.712L-342.240 140.612"></path><path d="M-343.620 123.088L-348.327 124.774"></path><path d="M-348.901 107.205L-353.681 108.673"></path><path d="M-346.671 89.349L-358.291 92.344"></path><path d="M-357.254 74.796L-362.148 75.820"></path><path d="M-360.308 58.338L-365.243 59.137"></path><path d="M-362.603 41.758L-367.571 42.330"></path><path d="M-364.137 25.090L-369.125 25.434"></path><path d="M-364.904 8.369L-369.903 8.484"></path><path d="M-364.904 -8.369L-369.903 -8.484"></path><path d="M-364.137 -25.090L-369.125 -25.434"></path><path d="M-362.603 -41.758L-367.571 -42.330"></path><path d="M-353.398 -57.219L-365.243 -59.137"></path><path d="M-357.254 -74.796L-362.148 -75.820"></path><path d="M-353.449 -91.096L-358.291 -92.344"></path><path d="M-348.901 -107.205L-353.681 -108.673"></path><path d="M-343.620 -123.088L-348.327 -124.774"></path><path d="M-337.615 -138.712L-342.240 -140.612"></path><path d="M-330.901 -154.045L-335.433 -156.155"></path><path d="M-323.490 -169.054L-327.922 -171.369"></path><path d="M-315.399 -183.707L-319.720 -186.223"></path><path d="M-300.765 -194.177L-310.846 -200.686"></path><path d="M-297.247 -211.824L-301.319 -214.726"></path><path d="M-287.223 -225.229L-291.157 -228.314"></path><path d="M-276.595 -238.160L-280.384 -241.423"></path><path d="M-265.385 -250.591L-269.020 -254.024"></path><path d="M-253.617 -262.494L-257.091 -266.090"></path><path d="M-241.316 -273.846L-244.622 -277.597"></path><path d="M-228.507 -284.621L-231.638 -288.520"></path><path d="M-215.218 -294.798L-218.166 -298.837"></path><path d="M-197.612 -298.519L-204.236 -308.525"></path><path d="M-187.311 -313.272L-189.877 -317.564"></path><path d="M-172.751 -321.531L-175.118 -325.935"></path><path d="M-157.829 -329.113L-159.991 -333.621"></path><path d="M-142.574 -336.002L-144.527 -340.605"></path><path d="M-127.020 -342.186L-128.760 -346.873"></path><path d="M-111.198 -347.649L-112.721 -352.412"></path><path d="M-95.143 -352.382L-96.446 -357.209"></path><path d="M-78.887 -356.373L-79.968 -361.255"></path><path d="M-61.268 -352.718L-63.321 -364.541"></path><path d="M-45.913 -362.101L-46.542 -367.061"></path><path d="M-29.263 -363.825L-29.664 -368.809"></path><path d="M-12.552 -364.784L-12.724 -369.781"></path><path d="M4.185 -364.976L4.242 -369.976"></path><path d="M20.913 -364.400L21.200 -369.392"></path><path d="M37.598 -363.058L38.113 -368.032"></path><path d="M54.203 -360.953L54.946 -365.897"></path><path d="M70.695 -358.088L71.663 -362.994"></path><path d="M85.368 -347.673L88.230 -359.326"></path><path d="M103.197 -350.108L104.611 -354.904"></path><path d="M119.140 -345.008L120.772 -349.734"></path><path d="M134.832 -339.183L136.679 -343.830"></path><path d="M150.241 -332.645L152.299 -337.202"></path><path d="M165.334 -325.407L167.598 -329.865"></path><path d="M180.078 -317.485L182.545 -321.834"></path><path d="M194.445 -308.895L197.108 -313.127"></path><path d="M208.402 -299.656L211.257 -303.761"></path><path d="M217.665 -284.229L224.961 -293.756"></path><path d="M234.973 -279.307L238.192 -283.133"></path><path d="M247.532 -268.241L250.923 -271.915"></path><path d="M259.569 -256.610L263.125 -260.125"></path><path d="M271.061 -244.440L274.774 -247.788"></path><path d="M281.983 -231.756L285.846 -234.930"></path><path d="M292.312 -218.584L296.316 -221.578"></path><path d="M302.025 -204.953L306.163 -207.760"></path><path d="M311.104 -190.890L315.366 -193.505"></path><path d="M313.401 -173.043L323.906 -178.843"></path><path d="M327.281 -161.592L331.765 -163.805"></path><path d="M334.346 -146.417L338.926 -148.423"></path><path d="M340.707 -130.935L345.374 -132.728"></path><path d="M346.351 -115.177L351.096 -116.754"></path><path d="M351.268 -99.176L356.080 -100.535"></path><path d="M355.445 -82.968L360.314 -84.104"></path><path d="M358.875 -66.585L363.791 -67.497"></path><path d="M361.551 -50.061L366.503 -50.747"></path><path d="M356.495 -32.792L368.445 -33.891"></path><path d="M364.616 -16.734L369.611 -16.963"></path></g>
 <g opacity=".31"><circle cx="-206.000" cy="0.000" r="103.000"></circle><circle cx="-154.500" cy="89.201" r="103.000"></circle><circle cx="-103.000" cy="178.401" r="103.000"></circle><circle cx="-154.500" cy="-89.201" r="103.000"></circle><circle cx="-103.000" cy="0.000" r="103.000"></circle><circle cx="-51.500" cy="89.201" r="103.000"></circle><circle cx="0.000" cy="178.401" r="103.000"></circle><circle cx="-103.000" cy="-178.401" r="103.000"></circle><circle cx="-51.500" cy="-89.201" r="103.000"></circle><circle cx="0.000" cy="0.000" r="103.000"></circle><circle cx="51.500" cy="89.201" r="103.000"></circle><circle cx="103.000" cy="178.401" r="103.000"></circle><circle cx="0.000" cy="-178.401" r="103.000"></circle><circle cx="51.500" cy="-89.201" r="103.000"></circle><circle cx="103.000" cy="0.000" r="103.000"></circle><circle cx="154.500" cy="89.201" r="103.000"></circle><circle cx="103.000" cy="-178.401" r="103.000"></circle><circle cx="154.500" cy="-89.201" r="103.000"></circle><circle cx="206.000" cy="0.000" r="103.000"></circle></g>
@@ -525,6 +570,7 @@ footer { width: min(calc(100% - var(--gutter)*2),var(--max)); min-height: 99px; 
 
 
 <div class="hero-note"><strong>SOL = Source of Life</strong>太陽っぽいけど、卵黄でもあるというフラクタルWorld。</div>
+<div aria-hidden="true" class="garden-hint"><svg viewBox="0 0 34 14" stroke="currentColor" stroke-width="1" fill="none"><path d="M6 2L1 7l5 5M1 7h10m12 0h10L28 2m5 5-5 5"/><circle cx="17" cy="7" r="3"/></svg><span>左右にドラッグ</span></div>
 <div class="hero-coordinate">TOKYO / EARTH / HUMAN</div>
 <button aria-label="アニメーションを一時停止" aria-pressed="false" class="motion-control" hidden="" id="motionControl" title="アニメーションを一時停止" type="button"><svg aria-hidden="true" viewbox="0 0 16 16"><g class="pause-shape" fill="currentColor"><path d="M4 2h2v12H4zm6 0h2v12h-2z"></path></g><path class="play-shape" d="M4 2l10 6-10 6z" fill="currentColor"></path></svg></button></div>
 </section>
@@ -968,7 +1014,7 @@ model = AutoModel.<span class="tok-fn">from_pretrained</span>(
     c.fillStyle = glow; c.fillRect(0, 0, 800, 1000);
   }
 
-  // A single lightweight animation canvas: 137 light particles and touch ripples.
+  // One animation clock for the sculpture, 137 light particles and ripples.
   const hero = document.getElementById('heroSystem');
   const photon = document.getElementById('photonCanvas');
   const pause = document.getElementById('motionControl');
@@ -983,8 +1029,123 @@ model = AutoModel.<span class="tok-fn">from_pretrained</span>(
   }));
   const ripples = [];
   let pointer = { x: 400, y: 450, active: false };
+  // Project the original line drawings from separate depths, in their
+  // own SVG coordinates. Only visible studies respond, and only on input.
+  function paperStudies() {
+    const layers=[];
+    const observe='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+      for(const entry of entries) {
+        const layer=layers.find(item=>item.host===entry.target);
+        if (layer) layer.visible=entry.isIntersecting;
+      }
+      refresh();
+    }) : null;
+    let queued=false;
+    function refresh(){
+      if (paused || document.hidden || queued) return;
+      queued=true;
+      requestAnimationFrame(()=>{
+        queued=false;
+        if (paused || document.hidden) return;
+        for(const layer of layers){
+          if(!layer.visible) continue;
+          const {top,height}=layer.svg.getBoundingClientRect();
+          const scroll=1-2*(top+height*.5)/innerHeight;
+          if(Math.abs(scroll)>1.65) continue;
+          const yaw=layer.x*.37+.1*scroll;
+          const pitch=.22*layer.y-.23*scroll;
+          for(const {g,z,tilt} of layer.groups){
+            const cy=Math.cos(yaw*tilt),sy=Math.sin(yaw*tilt);
+            const cx=Math.cos(pitch*tilt),sx=Math.sin(pitch*tilt);
+            g.style.transform='matrix('+[cy,0,sy*sx,cx,sy*cx*z,-sx*z].join(',')+')';
+          }
+        }
+      });
+    }
+    function study(svg,host,planes,centered=true){
+      if(!svg||!host||!planes) return;
+      const parent=centered?svg:svg.firstElementChild;
+      const source=Array.from(parent.children);
+      const layer={svg,host,x:0,y:0,visible:!observe,groups:[]};
+      // End indices keep the dots around each ring together as one layer.
+      let index=0;
+      for(const [i,[end,z,tilt=1]] of planes.entries()){
+        const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+        g.setAttribute('class','study-layer');
+        if(centered) g.style.transformOrigin='50% 50%';
+        const stop = i === planes.length-1 ? source.length : end;
+        g.append(...source.slice(index,stop));
+        parent.append(g);
+        layer.groups.push({g,z,tilt});
+        index=end;
+      }
+      layers.push(layer);
+      observe?.observe(host);
+      const focus=(x,y)=>{layer.x=x;layer.y=y;refresh();};
+      host.addEventListener('pointermove',e=>{
+        if(e.pointerType!=='mouse'||paused) return;
+        const r=host.getBoundingClientRect();
+        focus((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1);
+      },{passive:true});
+      host.addEventListener('pointerleave',()=>focus(0,0));
+      host.addEventListener('focusin',()=>focus(.7,-.46));
+      host.addEventListener('focusout',()=>focus(0,0));
+    }
+    const folios=[
+      [[7,32],[8,-20],[9,-48,.66],[15,48]],
+      [[2,0],[3,58],[4,32],[5,5],[6,-24],[7,-50],[144,-19,.55]],
+      [[1,0,.32],[3,23],[5,-19],[6,0],[7,-42,.69],[8,54,1.2]],
+      [[2,-22],[4,19],[5,43],[6,-32,.72]]
+    ];
+    document.querySelectorAll('.project-card').forEach((card,i)=>{
+      study(card.querySelector('.project-visual svg'),card,folios[i],false);
+    });
+    const principles=[[[7,18],[8,-18]],[[1,-16],[2,16],[3,31]],[[1,-18],[2,24]]];
+    document.querySelectorAll('.principle').forEach((card,i)=>{
+      study(card.querySelector('.principle-symbol'),card,principles[i]);
+    });
+    study(document.querySelector('.learning-seal'),document.querySelector('.learning-summary'),
+      [[2,-24],[3,29],[12,-24]]);
+    study(document.querySelector('.closing-geometry'),document.querySelector('.closing'),
+      [[2,-52,.65],[3,87],[140,-52,.65]]);
+    window.addEventListener('scroll',refresh,{passive:true});
+    window.addEventListener('resize',refresh,{passive:true});
+    refresh();
+    return refresh;
+  }
+
+  const refreshStudies = paperStudies();
   const shouldRun = () => !paused && inView && !document.hidden;
+  const art = hero.querySelector('.art-frame');
+  const proof = art.querySelector('.garden-print');
+  const printable = new Promise(resolve => {
+    if (proof.complete) resolve(proof.naturalWidth > 0);
+    else {
+      proof.addEventListener('load', () => resolve(true), { once: true });
+      proof.addEventListener('error', () => resolve(false), { once: true });
+    }
+  }).then(loaded => {
+    if (!loaded) return false;
+    proof.hidden = false;
+    art.classList.add('garden-static');
+    return true;
+  });
+  let garden = null, fallback = false;
+  async function useStill() {
+    if (fallback) return;
+    fallback = true;
+    garden?.destroy();
+    garden = null;
+    if (await printable) return;
+    const script = document.createElement('script');
+    script.src = 'assets/fsc/depth.js?v=miroku1';
+    document.head.append(script);
+  }
   function paintLight() {
+    if (garden) {
+      try { garden.update(simTime, pointer, paused); }
+      catch { useStill(); }
+    }
     window.fscReliefFrame?.(simTime, pointer.x, pointer.y, pointer.active && !paused);
     if (!ctx) return;
     ctx.clearRect(0, 0, 800, 1000);
@@ -1024,6 +1185,8 @@ model = AutoModel.<span class="tok-fn">from_pretrained</span>(
   }
   function syncAnimation() {
     root.classList.toggle('motion-off', paused || document.hidden);
+    if (garden && !document.hidden) paintLight();
+    refreshStudies();
     const catSource = paused ? catPoster : cat.dataset.animatedSrc;
     if (cat.getAttribute('src') !== catSource) cat.src = catSource;
     pause.setAttribute('aria-pressed', String(paused));
@@ -1049,27 +1212,29 @@ model = AutoModel.<span class="tok-fn">from_pretrained</span>(
     const rect = photon.getBoundingClientRect();
     return { x: (event.clientX - rect.left) / rect.width * 800, y: (event.clientY - rect.top) / rect.height * 1000 };
   };
-  hero.querySelector('.art-frame').addEventListener('pointermove', event => {
+  art.addEventListener('pointermove', event => {
     if (event.pointerType === 'mouse' && !paused) pointer = { ...position(event), active: true };
   }, { passive: true });
-  hero.querySelector('.art-frame').addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
-  hero.querySelector('.art-frame').addEventListener('pointerdown', event => {
-    if (paused) return;
+  art.addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
+  art.addEventListener('pointerdown', event => {
+    if (paused || event.button !== 0 || !event.isPrimary) return;
     const point = position(event);
+    if (garden && point.y < 455) point.y = 850;
     if (ripples.length >= 6) ripples.shift();
     ripples.push({ ...point, start: simTime });
   }, { passive: true });
 
-  let lastWidth = 0, resizeTimer;
+  let lastSize = '', resizeTimer;
   function renderArt(force = false) {
-    const width = Math.round(hero.getBoundingClientRect().width);
-    if (!force && width === lastWidth) return;
-    lastWidth = width;
+    const size = [art.clientWidth, art.clientHeight, window.devicePixelRatio].join('/');
+    if (!force && size === lastSize) return;
+    lastSize = size;
     try {
       paintPond(document.getElementById('pondCanvas'), 137);
       paintPond(document.getElementById('closingCanvas'), 369, true);
       document.querySelectorAll('.folio-canvas').forEach(canvas => paintFolio(canvas, Number(canvas.dataset.palette)));
       ctx = prepareCanvas(photon);
+      if (garden) garden.resize();
       paintLight();
     } catch (error) {
       // Inline SVG and CSS washes remain as a complete, readable fallback.
@@ -1078,6 +1243,23 @@ model = AutoModel.<span class="tok-fn">from_pretrained</span>(
     syncAnimation();
   }
   renderArt(true);
+  async function startGarden() {
+    if (typeof WebGL2RenderingContext === 'undefined' || typeof WebAssembly !== 'object'
+        || typeof DecompressionStream !== 'function' || matchMedia('(forced-colors: active)').matches) {
+      useStill();
+      return;
+    }
+    try {
+      const context = document.createElement('canvas').getContext('webgl2', {
+        alpha: true, antialias: true, powerPreference: 'low-power'
+      });
+      if (!context) return useStill();
+      const { mount } = await import('./assets/fsc/garden.js?v=lotus1');
+      garden = await mount(art, useStill, context);
+      paintLight();
+    } catch { useStill(); }
+  }
+  startGarden();
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer); resizeTimer = setTimeout(() => renderArt(), 180);
   }, { passive: true });
