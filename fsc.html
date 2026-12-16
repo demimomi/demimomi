@@ -108,6 +108,9 @@ h1 { font-family: var(--serif); font-size: clamp(68px,7.8vw,112px); font-weight:
 .art-frame::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 65px #f0eac926,inset 0 0 0 1px #687b5b21; pointer-events: none; z-index: 6; }
 .pond-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .miroku-figure { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 8px 12px #76674918); }
+.fsc-depth { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media print { .fsc-depth { display: none; } }
+@media (forced-colors: active) { .fsc-depth { display: none; } }
 .geometry-orbit { position: absolute; inset: 6px -28px 81px -38px; pointer-events: none; z-index: 4; color: #ad9158; }
 .geometry-orbit > svg { width: 100%; height: 100%; overflow: visible; }
 .slow-orbit { transform-origin: 400px 400px; animation: orbit var(--alpha-period) linear infinite; }
@@ -407,6 +410,7 @@ footer { width: min(calc(100% - var(--gutter)*2),var(--max)); min-height: 99px; 
 #philosophy { isolation: isolate; }
 
 </style>
+<script src="assets/fsc/depth.js?v=miroku1" defer></script>
 </head>
 <body>
 <div aria-hidden="true" class="scroll-progress" id="scrollProgress"></div>
@@ -981,6 +985,7 @@ model = AutoModel.<span class="tok-fn">from_pretrained</span>(
   let pointer = { x: 400, y: 450, active: false };
   const shouldRun = () => !paused && inView && !document.hidden;
   function paintLight() {
+    window.fscReliefFrame?.(simTime, pointer.x, pointer.y, pointer.active && !paused);
     if (!ctx) return;
     ctx.clearRect(0, 0, 800, 1000);
     for (const mote of motes) {
