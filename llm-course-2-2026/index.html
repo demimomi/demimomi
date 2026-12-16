@@ -50,6 +50,12 @@
     tr.best { font-weight:700; color:var(--accent); }
     .note { color:var(--sub); font-size:.86rem; }
     .refs { padding-left:1.4rem; }
+    .certificate-card { display:grid; grid-template-columns:clamp(4.75rem, 14vw, 8.25rem) minmax(0,1fr); align-items:center; gap:clamp(.85rem, 3vw, 1.8rem); padding:clamp(.85rem, 3vw, 1.5rem); background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent); }
+    .certificate-card .preview { display:block; width:100%; height:auto; border:1px solid var(--line); box-shadow:0 4px 14px #1a29251a; }
+    .certificate-card p { margin:.2rem 0 .8rem; }
+    .certificate-card .pdf-link { display:inline-flex; flex-wrap:wrap; align-items:center; gap:.35rem .6rem; padding:.4rem .7rem; background:var(--soft); border:1px solid var(--line); font-size:.9rem; font-weight:700; }
+    .certificate-card .pdf-link small { color:var(--sub); font-weight:400; }
+    .meta a { font-weight:700; }
     footer { padding:1.8rem 0 2.4rem; color:var(--sub); font-size:.85rem; }
     @media (max-width:38rem) { .flow { grid-template-columns:1fr; } th,td { padding:.6rem; } .wrap { width:calc(100% - 2rem); } }
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
@@ -63,7 +69,7 @@
     </div>
   </div>
   <header class="hero wrap">
-    <div class="meta"><span class="status">コンペ参加中</span><time datetime="2026-11-15">2026年11月15日更新</time></div>
+    <div class="meta"><span class="status">講座修了</span><time datetime="2026-12-16">2026年12月16日更新</time><a href="#certificate">修了証を見る ↓</a></div>
     <h1>大規模言語モデル講座２<span class="year">｜2026</span></h1>
     <p class="lead">資料から根拠を探し、短い答えを返すには何が必要か。検索拡張生成（RAG）の仕組みを学び、検索と回答生成の改善を一つずつ検証した記録です。</p>
     <dl class="metrics" aria-label="コンペのスコア">
@@ -73,7 +79,7 @@
   </header>
   <main class="wrap">
     <nav class="contents" aria-label="目次">
-      <a href="#overview">01　課題と仕組み</a><a href="#experiments">02　実験の記録</a><a href="#evaluation">03　伸び悩んだ実験</a><a href="#next">04　追加学習と自己ベスト</a>
+      <a href="#overview">01　課題と仕組み</a><a href="#experiments">02　実験の記録</a><a href="#evaluation">03　伸び悩んだ実験</a><a href="#next">04　追加学習と自己ベスト</a><a href="#certificate">05　修了証</a>
     </nav>
     <section id="overview" aria-labelledby="overview-title">
       <div class="label">01 / OVERVIEW</div>
@@ -131,6 +137,18 @@
       </table>
       <p class="note">記事名と正解文字列の一致は、引用の妥当性を測る目安です。この比較の件数とは別に、コンペでは運営の採点でスコアが決まります。</p>
       <p>学習した重みを元のモデルに統合して公式採点に提出したところ、<strong>0.30730897009966773</strong>を記録しました。前の自己ベスト0.30233から約0.00498の改善です。公開評価の伸びに比べると公式スコアの差は小さく、両方を記録する意味がありました。</p>
+    </section>
+    <section id="certificate" aria-labelledby="certificate-title">
+      <div class="label">05 / CERTIFICATE</div>
+      <h2 id="certificate-title">大規模言語モデル講座２ 修了証</h2>
+      <div class="certificate-card">
+        <img class="preview" src="certificate-preview.webp" width="320" height="452" alt="修了証の縮小プレビュー" loading="lazy" decoding="async">
+        <div>
+          <p>東京大学 松尾・岩澤研究室の集中講義「大規模言語モデル２」を修了しました。</p>
+          <p class="note">修了証発行日：<time datetime="2026-12-16">2026年12月16日</time></p>
+          <a class="pdf-link" href="certificate-2026.pdf" type="application/pdf">修了証を開く <small>PDF・1.4 MB</small></a>
+        </div>
+      </div>
     </section>
     <section aria-labelledby="links-title">
       <div class="label">LINKS</div>
