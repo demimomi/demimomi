@@ -26,6 +26,30 @@ const scenes={morning:{label:'MORNING / 朝霧',top:'#d7dac2',mid:'#b1c6b6',bott
 let scene='morning',flowers=[],history=[],ripples=[],playing=false,audio=null,master=null,phase=0,time=0,last=0,lastPaint=0,period=12,keyboard=false,cursor={x:550,y:435},seed=137,loadingAudio=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const background=document.createElement('canvas');background.width=W;background.height=H;const bg=background.getContext('2d');
+// Optional depth pass; the original painted pond always remains playable.
+let renderWater, waterRequested=false, inView=true, viewWidth=canvas.clientWidth;
+function requestWater(){
+  if(waterRequested||reduced.matches||!inView)return;
+  waterRequested=true;
+  import('./assets/sound-garden/water.js?v=still-water-1').then(({createWater})=>{
+    renderWater=createWater(background,W/H);render();
+  }).catch(()=>{canvas.dataset.water='painted'});
+}
+function paintWater(forExport){
+  if(renderWater&&!reduced.matches&&(inView||forExport)){
+    try{
+      if(renderWater(ctx,scene,scenes[scene],time,playing?phase:-1,ripples,viewWidth)){
+        canvas.dataset.water='three';return;
+      }
+    }catch{renderWater=undefined}
+  }
+  canvas.dataset.water='painted';ctx.drawImage(background,0,0);
+}
+if('ResizeObserver' in window)new ResizeObserver(([span])=>{viewWidth=span.contentRect.width;render()}).observe(canvas);
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;requestWater();if(inView)render()}).observe(canvas);
+else requestWater();
+reduced.addEventListener('change',()=>{requestWater();render()});
+
 function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 function report(text){$('#status').textContent=text}
 function metrics(f){const dx=f.x-CX,dy=(f.y-CY)*1.12;return {r:Math.hypot(dx,dy),angle:Math.atan2(dy,dx)}}
@@ -38,7 +62,7 @@ bg.strokeStyle=s.wash+'26';bg.lineWidth=.7;for(let r=100;r<600;r+=100){bg.beginP
 }
 function pad(c,x,y,r,a,opacity=1){c.save();c.translate(x,y);c.rotate(a);c.scale(1,.53);c.fillStyle=scenes[scene].pad;c.globalAlpha=opacity;c.beginPath();c.moveTo(0,0);c.arc(0,0,r,.18,TAU-.18);c.closePath();c.fill();c.strokeStyle='#d8d7a54a';c.lineWidth=.7;for(let j=1;j<7;j++){let v=j*TAU/7;c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(v)*r*.84,Math.sin(v)*r*.84);c.stroke()}c.restore()}
 function bloom(f){const s=scenes[scene],age=time-f.hit,glow=age>=0&&age<2?1-age/2:0;ctx.save();ctx.translate(f.x,f.y);ctx.fillStyle='#213c3820';ctx.beginPath();ctx.ellipse(3,9,29,10,0,0,TAU);ctx.fill();pad(ctx,-5,7,28,f.turn,.9);ctx.shadowBlur=glow*23;ctx.shadowColor=s.wash;for(let ring=0;ring<2;ring++){for(let p=0;p<7;p++){ctx.save();ctx.rotate(p*TAU/7+f.turn+ring*.45);ctx.fillStyle=s.petals[f.color];ctx.globalAlpha=ring?.98:.78;ctx.beginPath();ctx.ellipse(0,-(ring?6:10),ring?4.5:5.7,ring?10:16,0,0,TAU);ctx.fill();ctx.restore()}}ctx.shadowBlur=0;ctx.fillStyle='#ba9556';ctx.beginPath();ctx.arc(0,0,3.4,0,TAU);ctx.fill();ctx.restore()}
-function render(){ctx.clearRect(0,0,W,H);ctx.drawImage(background,0,0);const s=scenes[scene];if(!reduced.matches){ctx.fillStyle=s.wash;for(let i=0;i<52;i++){const x=(i*173.71+Math.sin(time*.13+i)*16)%W,y=(i*97.13+time*(1+i%3)*1.7)%H;ctx.globalAlpha=.12+.25*(1+Math.sin(time+i))/2;ctx.beginPath();ctx.arc(x,y,i%5===0?1.9:1,0,TAU);ctx.fill()}ctx.globalAlpha=1}
+function render(forExport=false){ctx.clearRect(0,0,W,H);paintWater(forExport);const s=scenes[scene];if(!reduced.matches){ctx.fillStyle=s.wash;for(let i=0;i<52;i++){const x=(i*173.71+Math.sin(time*.13+i)*16)%W,y=(i*97.13+time*(1+i%3)*1.7)%H;ctx.globalAlpha=.12+.25*(1+Math.sin(time+i))/2;ctx.beginPath();ctx.arc(x,y,i%5===0?1.9:1,0,TAU);ctx.fill()}ctx.globalAlpha=1}
 if(playing){let r=phase*MAX;ctx.strokeStyle=s.wash+'ad';ctx.lineWidth=1.7;ctx.beginPath();ctx.ellipse(CX,CY,r,r/1.12,0,0,TAU);ctx.stroke();ctx.strokeStyle=s.wash+'26';ctx.lineWidth=7;ctx.stroke()}
 for(const q of ripples){let age=time-q.t;if(age>3)continue;ctx.strokeStyle=s.wash;ctx.globalAlpha=(1-age/3)*.65;ctx.lineWidth=1;for(let k=0;k<2;k++){ctx.beginPath();ctx.ellipse(q.x,q.y,13+age*40+k*11,5+age*19+k*5,0,0,TAU);ctx.stroke()}}ctx.globalAlpha=1;flowers.forEach(bloom);
 ctx.strokeStyle=s.wash+'a0';ctx.lineWidth=.9;ctx.beginPath();ctx.arc(CX,CY,7,0,TAU);ctx.moveTo(CX-14,CY);ctx.lineTo(CX+14,CY);ctx.moveTo(CX,CY-14);ctx.lineTo(CX,CY+14);ctx.stroke();if(keyboard){ctx.strokeStyle=scene==='night'?'#fff6d5':'#304c3c';ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(cursor.x,cursor.y,24,0,TAU);ctx.stroke();ctx.setLineDash([])}}
@@ -47,14 +71,14 @@ function hit(f){f.hit=time;ripples.push({x:f.x,y:f.y,t:time});if(ripples.length>
 function place(x,y){const nearest=flowers.findIndex(f=>Math.hypot(f.x-x,f.y-y)<29);if(nearest>=0){snapshot();flowers.splice(nearest,1);report('花をひとつ摘みました。旋律に、余白を。')}else{if(metrics({x,y}).r>MAX-18){report('光の輪が届く、もう少し内側に置いてみてください。');return}if(flowers.length>=32){report('庭の花は32個まで。花をタップすると摘めます。');return}snapshot();const f={x,y,turn:Math.random()*TAU,color:Math.floor(Math.random()*3),hit:-100};flowers.push(f);hit(f);report(playing?'花を置きました。次の光が届くと、また鳴ります。':'花を置きました。「音の庭をはじめる」で旋律を聴けます。')}update();render()}
 function randomGarden(initial=false){if(!initial)snapshot();flowers=[];for(let i=0;i<(initial?7:9);i++){const angle=i*2.39996+Math.random()*.4,r=110+Math.sqrt((i+.5)/9)*320;flowers.push({x:CX+Math.cos(angle)*r,y:CY+Math.sin(angle)*r/1.12,turn:angle,color:i%3,hit:-100})}update();render();if(!initial)report('新しい庭ができました。気になる場所に、花を足してみて。')}
 async function toggle(){if(loadingAudio)return;if(playing){playing=false;if(master&&audio)master.gain.setTargetAtTime(0,audio.currentTime,.04);$('#play').textContent='▷ 音の庭を再開';$('#play').setAttribute('aria-pressed','false');report('音と光の巡りを休めています。');render();return}loadingAudio=true;$('#play').disabled=true;try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('unsupported');if(!audio){audio=new Audio();master=audio.createGain();master.gain.value=0;const comp=audio.createDynamicsCompressor();master.connect(comp);comp.connect(audio.destination)}await audio.resume();if(audio.state!=='running')throw Error('suspended');master.gain.setTargetAtTime(.65,audio.currentTime,.05);playing=true;$('#play').textContent='Ⅱ 音と光をひと休み';$('#play').setAttribute('aria-pressed','true');report('光が花に届くと音が鳴ります。水面をタップして作曲しましょう。')}catch(e){report('音を開始できませんでした。ブラウザの音声設定を確認して、もう一度お試しください。')}finally{loadingAudio=false;$('#play').disabled=false}}
-function loop(now){const dt=last?Math.min((now-last)/1000,.1):0;last=now;if(!document.hidden){time+=dt;if(playing){const prev=phase;phase=(phase+dt/period)%1;for(const f of flowers){const p=metrics(f).r/MAX;if(phase>=prev?(p>prev&&p<=phase):(p>prev||p<=phase))hit(f)}}ripples=ripples.filter(q=>time-q.t<3);if(now-lastPaint>1000/30){render();lastPaint=now}}requestAnimationFrame(loop)}
+function loop(now){const dt=last?Math.min((now-last)/1000,.1):0;last=now;if(!document.hidden){time+=dt;if(playing){const prev=phase;phase=(phase+dt/period)%1;for(const f of flowers){const p=metrics(f).r/MAX;if(phase>=prev?(p>prev&&p<=phase):(p>prev||p<=phase))hit(f)}}ripples=ripples.filter(q=>time-q.t<3);if(inView&&now-lastPaint>1000/30){render();lastPaint=now}}requestAnimationFrame(loop)}
 canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;keyboard=false;const rect=canvas.getBoundingClientRect();place((e.clientX-rect.left)/rect.width*W,(e.clientY-rect.top)/rect.height*H)});
 canvas.addEventListener('keydown',e=>{const dirs={ArrowLeft:[-22,0],ArrowRight:[22,0],ArrowUp:[0,-22],ArrowDown:[0,22]};if(dirs[e.key]){e.preventDefault();keyboard=true;cursor.x=Math.max(30,Math.min(W-30,cursor.x+dirs[e.key][0]));cursor.y=Math.max(50,Math.min(H-50,cursor.y+dirs[e.key][1]));render()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();keyboard=true;place(cursor.x,cursor.y)}});
 canvas.addEventListener('focus',()=>{keyboard=true;render()});canvas.addEventListener('blur',()=>{keyboard=false;render()});
 $('#play').addEventListener('click',toggle);$('#speed').addEventListener('input',e=>{period=Number(e.target.value);$('#speedLabel').value=period+'秒 / 周'});
 document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',()=>{scene=b.dataset.scene;document.querySelectorAll('[data-scene]').forEach(v=>v.setAttribute('aria-pressed',String(v===b)));$('#sceneLabel').textContent=scenes[scene].label;base();render();report(b.textContent+'の庭に変わりました。光の色と音の高さが変化します。')}));
 $('#shuffle').addEventListener('click',()=>randomGarden());$('#undo').addEventListener('click',()=>{if(history.length){flowers=history.pop();ripples=[];update();render();report('ひとつ前の庭に戻しました。')}});$('#clear').addEventListener('click',()=>{if(!flowers.length)return;snapshot();flowers=[];ripples=[];update();render();report('静かな水面に戻りました。「戻す」で元の庭に戻せます。')});
-$('#save').addEventListener('click',()=>{const out=document.createElement('canvas');out.width=W;out.height=H+100;const c=out.getContext('2d');render();c.fillStyle='#f6f4eb';c.fillRect(0,0,W,H+100);c.drawImage(canvas,0,0);c.fillStyle='#263d35';c.font='24px serif';c.fillText('余白の音庭',42,H+46);c.font='12px sans-serif';c.fillStyle='#657167';c.fillText('SOL / HUMAN — '+scenes[scene].label+' · '+flowers.length+' flowers',42,H+73);out.toBlob(blob=>{if(!blob){report('画像を保存できませんでした。もう一度お試しください。');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sound-garden-'+scene+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);report('庭の画像を用意しました。ダウンロード先をご確認ください。')},'image/png')});
+$('#save').addEventListener('click',()=>{const out=document.createElement('canvas');out.width=W;out.height=H+100;const c=out.getContext('2d');render(true);c.fillStyle='#f6f4eb';c.fillRect(0,0,W,H+100);c.drawImage(canvas,0,0);c.fillStyle='#263d35';c.font='24px serif';c.fillText('余白の音庭',42,H+46);c.font='12px sans-serif';c.fillStyle='#657167';c.fillText('SOL / HUMAN — '+scenes[scene].label+' · '+flowers.length+' flowers',42,H+73);out.toBlob(blob=>{if(!blob){report('画像を保存できませんでした。もう一度お試しください。');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sound-garden-'+scene+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);report('庭の画像を用意しました。ダウンロード先をご確認ください。')},'image/png')});
 document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden&&playing){playing=false;if(master&&audio)master.gain.setTargetAtTime(0,audio.currentTime,.03);$('#play').textContent='▷ 音の庭を再開';$('#play').setAttribute('aria-pressed','false');report('ページを離れたので音を休めました。ボタンで再開できます。')}});
 base();randomGarden(true);requestAnimationFrame(loop);
 })();
