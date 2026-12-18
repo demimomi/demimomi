@@ -137,14 +137,14 @@
 .sol-capsule {
   /* Present from first layout so the shared beat survives a late atlas load. */
   visibility:hidden;
-  --capsule-size:17%;
+  --capsule-size:24.7%;
   position:absolute;
   left:50%;top:50%;
   width:var(--capsule-size);
   aspect-ratio:1;
   border-radius:50%;
   overflow:hidden;
-  background:radial-gradient(circle at 38% 30%,#e2fff7,#9594c2 52%,#332254 78%,#160d23);
+  background:radial-gradient(circle at 37% 27%,#3e3e57,#171326 60%,#34234f 79%,#160d23);
   box-shadow:0 0 4px #bcfffa,0 0 12px #5eebf566,0 0 22px 4px #873fff61;
 }
 .sol-ready .sol-capsule {visibility:visible}
@@ -158,7 +158,29 @@
   box-shadow:inset 0 0 0 1px #d9fffe, inset 0 0 7px 2px #96e5ec;
   background:radial-gradient(ellipse 16% 9% at 34% 15%,#faffff,transparent);
 }
-.sol-capsule img {position:absolute; width:126%;max-width:none;height:auto;left:-13%;bottom:5%}
+/* Fade the black matte into the globe, behind its original glass highlights. */
+.sol-capsule-film {
+  position:absolute;
+  inset:9% 9% 8%;
+  mask-image:radial-gradient(ellipse 70% 69% at 50% 49%,#000 59%,transparent 100%);
+  mix-blend-mode:screen;
+}
+.sol-capsule-film :is(img,video) {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+}
+.sol-dance-video {visibility:hidden}
+.sol-dance-playing .sol-dance-video {visibility:visible}
+.sol-dance-playing .sol-dance-poster {visibility:hidden}
+@media (prefers-reduced-motion:reduce) {
+  .sol-dance-playing .sol-dance-video {visibility:hidden}
+  .sol-dance-playing .sol-dance-poster {visibility:visible}
+}
 .sol-capsule::after {
   content:"";
   position:absolute;

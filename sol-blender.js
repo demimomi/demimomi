@@ -38,7 +38,21 @@
   });
   let t = 0, ax = 0, ay = 0, wantX = 0, wantY = 0;
   let last, frame, visible = false, size, atlases;
-  const capsuleSize = .17;
+  const dance = capsule.querySelector('.sol-dance-video');
+  const capsuleSize = .247;
+  if (dance) {
+    dance.muted = true;
+    dance.addEventListener('playing',()=>capsule.classList.add('sol-dance-playing'));
+    dance.addEventListener('error',()=>capsule.classList.remove('sol-dance-playing'));
+  }
+  function syncDance(running) {
+    if (!dance) return;
+    if (!running) {dance.pause();return;}
+    if (!dance.hasAttribute('src')) dance.src=dance.dataset.src;
+    dance.play().catch(error=>{
+      if (error.name!=='AbortError') capsule.classList.remove('sol-dance-playing');
+    });
+  }
   capsule.style.setProperty('--capsule-size', (100*capsuleSize)+'%');
   sky.className = 'sol-sky';
   canvas.className = 'sol-orbits';
@@ -322,6 +336,7 @@
     last=undefined;
     const running=visible && !document.hidden && !motion.matches;
     host.classList.toggle('sol-active',running);
+    syncDance(running);
     if (running) frame=requestAnimationFrame(tick);
     if (motion.matches) {ax=ay=t=wantX=wantY=0;paintCorona?.(true);paintSky();draw();}
   }
