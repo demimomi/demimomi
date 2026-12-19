@@ -1,0 +1,286 @@
+{
+  "force_threshold_n": 0.15,
+  "step_ms": 2.0,
+  "merge_quiet_gap_ms": 10,
+  "summary": {
+    "baseline": {
+      "notes": 210,
+      "detected_in_note_window": 210,
+      "extra_in_note_window": 0,
+      "outside_all_note_windows": 0,
+      "chords": 25,
+      "chord_skew_mean_ms": 0.0,
+      "chord_skew_max_ms": 0.0
+    },
+    "interpolation": {
+      "notes": 210,
+      "detected_in_note_window": 210,
+      "extra_in_note_window": 0,
+      "outside_all_note_windows": 0,
+      "chords": 25,
+      "chord_skew_mean_ms": 0.0,
+      "chord_skew_max_ms": 0.0
+    },
+    "learned": {
+      "notes": 210,
+      "detected_in_note_window": 210,
+      "extra_in_note_window": 0,
+      "outside_all_note_windows": 0,
+      "chords": 25,
+      "chord_skew_mean_ms": 0.0,
+      "chord_skew_max_ms": 0.0
+    }
+  },
+  "kits": [
+    {
+      "seed": 5903,
+      "methods": {
+        "baseline": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        },
+        "interpolation": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        },
+        "learned": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        }
+      }
+    },
+    {
+      "seed": 5909,
+      "methods": {
+        "baseline": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        },
+        "interpolation": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        },
+        "learned": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        }
+      }
+    },
+    {
+      "seed": 5923,
+      "methods": {
+        "baseline": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        },
+        "interpolation": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        },
+        "learned": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        }
+      }
+    },
+    {
+      "seed": 5939,
+      "methods": {
+        "baseline": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        },
+        "interpolation": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        },
+        "learned": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        }
+      }
+    },
+    {
+      "seed": 5953,
+      "methods": {
+        "baseline": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        },
+        "interpolation": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        },
+        "learned": {
+          "detected_in_note_window": 42,
+          "extra_in_note_window": 0,
+          "outside_all_note_windows": 0,
+          "outside_bouts": [],
+          "multiple_bout_notes": [],
+          "chord_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "saved_hit_rows_exact": 42
+        }
+      }
+    }
+  ]
+}
