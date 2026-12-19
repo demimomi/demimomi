@@ -656,6 +656,15 @@
       letter-spacing: .06em;
     }
     .news-arrow { color: var(--sage); }
+    .news-archive { margin-top: 1rem; }
+    .news-archive summary { display:flex; align-items:center; justify-content:space-between; gap:.8rem; min-height:44px; padding:.6rem 1rem; cursor:pointer; list-style:none; border:1px solid var(--line); border-radius:.6rem; color:var(--ink); font-size:.85rem; }
+    .news-archive summary::-webkit-details-marker { display:none; }
+    .news-archive summary:hover { border-color:var(--sage); }
+    .news-archive summary:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+    .news-archive summary small { margin-left:.55rem; color:var(--sage); }
+    .news-archive-icon { width:.52rem; height:.52rem; flex:none; border-right:1px solid var(--sage); border-bottom:1px solid var(--sage); transform:rotate(45deg) translateY(-2px); }
+    .news-archive[open] .news-archive-icon { transform:rotate(225deg) translate(-1px,-1px); }
+    .news-archive .news-list { margin-top:.45rem; }
     .news-list a:hover, .news-list a:focus-visible {
       color: var(--gold);
       background: var(--paper-2);
@@ -1221,6 +1230,13 @@
       </header>
       <ul class="news-list" role="list">
         <li>
+          <a href="./physical-ai-advanced2/#final-video">
+            <time datetime="2026-12-20">2026.12.20</time>
+            <span>Physical AI 応用編②「BEAT LAB」の最終課題動画をYouTubeで公開</span>
+            <span class="news-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
           <a href="llm.html#llm-ii">
             <time datetime="2026-12-19">2026.12.19</time>
             <span>大規模言語モデル講座②を修了。コンペ結果は1,250人中429位</span>
@@ -1248,35 +1264,33 @@
             <span class="news-arrow" aria-hidden="true">→</span>
           </a>
         </li>
-        <li>
-          <a href="./physical-ai-advanced2/">
-            <time datetime="2026-12-13">2026.12.13</time>
-            <span>Physical AI 応用編②「BEAT LAB」を公開。双腕ロボットが試し打ちで強弱を調整し、42打を演奏</span>
-            <span class="news-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a href="assets/physical-ai-advanced-1-certificate.pdf">
-            <time datetime="2026-11-30">2026.11.30</time>
-            <span>Physical AI 応用編①の修了証を公開（PDF）</span>
-            <span class="news-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a href="moon.html">
-            <time datetime="2026-11-22">2026.11.22</time>
-            <span>「Moon」の鳥居に八咫烏が舞い降りるようになりました</span>
-            <span class="news-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a href="llm-course-2-2026/">
-            <time datetime="2026-11-15">2026.11.15</time>
-            <span>大規模言語モデル講座②のRAG実験ノートに、追加学習の結果を追記</span>
-            <span class="news-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
       </ul>
+      <details class="news-archive">
+        <summary><span>過去のお知らせ <small>3件</small></span><span class="news-archive-icon" aria-hidden="true"></span></summary>
+        <ul class="news-list" role="list">
+          <li>
+            <a href="assets/physical-ai-advanced-1-certificate.pdf">
+              <time datetime="2026-11-30">2026.11.30</time>
+              <span>Physical AI 応用編①の修了証を公開（PDF）</span>
+              <span class="news-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="moon.html">
+              <time datetime="2026-11-22">2026.11.22</time>
+              <span>「Moon」の鳥居に八咫烏が舞い降りるようになりました</span>
+              <span class="news-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="llm-course-2-2026/">
+              <time datetime="2026-11-15">2026.11.15</time>
+              <span>大規模言語モデル講座②のRAG実験ノートに、追加学習の結果を追記</span>
+              <span class="news-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </details>
     </section>
 
     <section class="section" id="learning" aria-labelledby="learning-title">

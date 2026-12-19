@@ -48,6 +48,10 @@ h1{font:1000 clamp(52px,6.55vw,92px)/1.03 "Arial Black",Arial,sans-serif;letter-
 .cta svg{width:14px;fill:currentColor}
 .stage{position:relative;border:1px solid #405666;overflow:hidden;border-radius:16px;background:#132536}
 video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+.final-player{display:block;width:100%;aspect-ratio:16/9;border:0}
+.final-stage{max-width:850px}
+.final-links{margin:1rem 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.25rem}
+.final-links .cta{min-height:44px}
 .chapters{justify-content:space-between;gap:.5rem;margin-top:.85rem}
 .chapters button{gap:.56rem;color:var(--muted);padding:.25rem .1rem;border-bottom:2px solid transparent}
 .chapters button[aria-current=true],.chapters button:hover{color:var(--ink);border-color:var(--a)}
@@ -138,7 +142,7 @@ nav a,.top a{font-size:.81rem}
 <header>
   <div class="wrap top">
     <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Physical AI 応用編②</a>
-    <nav aria-label="ページ内"><a href="#score">演奏譜</a><a href="#journal">制作記</a><a href="#results">比較結果</a><a href="../#news">ホームへ</a></nav>
+    <nav aria-label="ページ内"><a href="#final-video">提出版</a><a href="#score">演奏譜</a><a href="#journal">制作記</a><a href="#results">比較結果</a><a href="../#news">ホームへ</a></nav>
   </div>
 </header>
 <main class="wrap" id="main">
@@ -162,6 +166,19 @@ nav a,.top a{font-size:.81rem}
       </div>
       <figcaption>1分18秒・等速 ｜ MuJoCoシミュレーション。接触時刻と強さから打音を合成。<a href="beatlab.mp4">MP4を開く</a></figcaption>
     </figure>
+  </section>
+  <section id="final-video" class="block" aria-labelledby="final-video-title">
+    <div class="heading">
+      <div>
+        <span class="index">FINAL VIDEO / <time datetime="2026-12-20">2026.12.20</time></span>
+        <h2 id="final-video-title">BEAT LABの最終課題動画</h2>
+        <p class="copy">双腕ロボットの同時打ちから、試し打ちによる調整、未知の打面での追加検証まで。1分40秒・等速。打音はシミュレーションの接触記録から合成しています。</p>
+      </div>
+    </div>
+    <div class="stage final-stage">
+      <iframe class="final-player" src="https://www.youtube-nocookie.com/embed/vGKCd2cFUjM" title="BEAT LABの最終課題動画（YouTube）" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="final-links"><a class="cta" href="https://youtu.be/vGKCd2cFUjM" target="_blank" rel="noopener noreferrer">YouTubeで見る ↗</a><a href="https://github.com/demimomi/demimomi/tree/4787e9a49224ada3f57227569bf1828b87942b05" target="_blank" rel="noopener noreferrer">提出用コード・検証ログ ↗</a></div>
   </section>
   <section id="score" class="block" aria-labelledby="score-title">
     <div class="heading">
