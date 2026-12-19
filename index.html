@@ -662,6 +662,8 @@
     .news-archive summary:hover { border-color:var(--sage); }
     .news-archive summary:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
     .news-archive summary small { margin-left:.55rem; color:var(--sage); }
+    .news-archive-hide, .news-archive[open] .news-archive-show { display:none; }
+    .news-archive[open] .news-archive-hide { display:inline; }
     .news-archive-icon { width:.52rem; height:.52rem; flex:none; border-right:1px solid var(--sage); border-bottom:1px solid var(--sage); transform:rotate(45deg) translateY(-2px); }
     .news-archive[open] .news-archive-icon { transform:rotate(225deg) translate(-1px,-1px); }
     .news-archive .news-list { margin-top:.45rem; }
@@ -1265,8 +1267,8 @@
           </a>
         </li>
       </ul>
-      <details class="news-archive" open>
-        <summary><span>過去のお知らせ <small>3件</small></span><span class="news-archive-icon" aria-hidden="true"></span></summary>
+      <details class="news-archive">
+        <summary><span><span class="news-archive-show">畳み込みを開放</span><span class="news-archive-hide">畳み込みを閉じる</span> <small>3件</small></span><span class="news-archive-icon" aria-hidden="true"></span></summary>
         <ul class="news-list" role="list">
           <li>
             <a href="assets/physical-ai-advanced-1-certificate.pdf">
