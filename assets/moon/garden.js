@@ -42,6 +42,8 @@ export function start(garden){
   let tx=0,ty=0,phase=0,phaseAt=-50,catAt=-50,launchAt=-50,answerAt=-50,
       splashAt=-50,waiting=false,sourceX,sourceY,letterHeight;
   const phases=[.27,1.19,2.38,-1.68];
+  let poster,atlas,cat;
+  const photo=scene.querySelector('img');
   const paused=()=>garden.classList.contains('still');
   const visible=()=>active&&!document.hidden;
   const updateMoon=()=>{
@@ -65,14 +67,66 @@ export function start(garden){
     frame=framing(scene.clientWidth,scene.clientHeight);
     state.xMoon=frame.mx;
     state.yMoon=frame.my;
+    if(!renderer) placePoster();
     setSize();
     draw();
   }
-  function fallback(){
+  // Each row contains the three alternate phases rendered with the same
+  // Blender geometry and camera as the corresponding poster. Coordinates
+  // refer to original pixels before object-fit:cover crops the edges.
+  function placePoster(){
+    const {w,h}=frame;
+    const source={
+      1600:[0,981,271,139],780:[1,531,349,137],920:[2,626,280,144]
+    }[photo.naturalWidth];
+    if(!source) return;
+    const [row,cx,cy,r]=source;
+    const scale=max(w/photo.naturalWidth,h/photo.naturalHeight);
+    const dx=(w-photo.naturalWidth*scale)*(document.body.classList.contains('viewing') ? .66 : .63);
+    const dy=(h-photo.naturalHeight*scale)*.5;
+    state.xMoon=(cx*scale+dx)/w;
+    state.yMoon=(cy*scale+dy)/h;
+    state.disc=r*scale/h;
+    poster={row,scale,
+      stepX:dx+photo.naturalWidth*scale*[.667,.717,.739][row],
+      stepY:dy+photo.naturalHeight*scale*(row===1 ? .784 :.797)
+    };
+    updateMoon();
+    moon.hidden=!atlas?.naturalWidth;
+  }
+  function fallback(error){
     renderer=null;
     scene.classList.remove('ready');
-    moon.hidden=true;
-    state.xMoon=frame.mx;state.yMoon=frame.my;
+    console.info('Talk to moon • illustrated garden',error?.message||'WebGL context lost');
+    placePoster();
+    atlas=new Image();
+    atlas.onload=()=>{placePoster();draw()};
+    atlas.src=asset('phases.webp');
+    cat=new Image();
+    cat.onload=()=>draw();
+    cat.src=asset('../moon-cats/silver-rest.png');
+    draw();
+  }
+  photo.addEventListener('load',()=>{if(!renderer){placePoster();draw()}});
+  function paintPoster(mx,my){
+    if(!poster)return;
+    const {w,h}=frame;
+    const {row,scale}=poster;
+    if(phase && atlas?.naturalWidth){
+      const size=332*scale;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(mx,my-3*scale,155*scale,0,2*PI);
+      ctx.clip();
+      ctx.drawImage(atlas,(phase-1)*332,row*332,332,332,mx-size/2,my-size/2,size,size);
+      ctx.restore();
+    }
+    if(cat?.naturalWidth && state.catShow>0){
+      const size=min(w*.107,h*.096);
+      ctx.globalAlpha=.87*state.catShow;
+      ctx.drawImage(cat,poster.stepX-size*.5,poster.stepY-size*.54,size,size*.54);
+      ctx.globalAlpha=1;
+    }
   }
 
   // Draw a luminous point without additive full-screen postprocessing.
@@ -181,14 +235,15 @@ export function start(garden){
     const {xMoon,yMoon,t,signal,breath}=state;
     const mx=xMoon*w,my=yMoon*h;
     ctx.clearRect(0,0,w,h);
+    if(!renderer) paintPoster(mx,my);
     ctx.globalCompositeOperation='lighter';
     if(renderer){
       for(const [i,pos] of state.lampsXY.entries()){
         glow(pos.x*w,pos.y*h,(i<2 ? .054 :.089)*h*(small ? .82 :1),
           (.52+.052*sin(t*2.7+i)+breath*.2+signal*.18),'255,120,33');
       }
-      dial(mx,my,(state.disc||radius)*h,t,signal);
     }
+    if(renderer||poster) dial(mx,my,(state.disc||radius)*h,t,signal);
     if(onDemand||!renderer){
       const power=breath+signal;
       if(power>0) glow(mx,my,radius*h*1.58,power*.31);
@@ -284,6 +339,7 @@ export function start(garden){
   }
   garden.addEventListener('motion',sync);
   garden.addEventListener('vista',()=>{
+    if(!renderer) placePoster();
     if (paused()) {
       state.walk=document.body.classList.contains('viewing')?1:0;
       draw();

@@ -54,6 +54,7 @@
     pulse('launch');
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(),45000);
+    let stage='connect';
     try {
       // Apps Script reads e.postData.contents. Keep the existing JSON body
       // but use a CORS-safelisted type so doPost does not require OPTIONS.
@@ -61,9 +62,15 @@
         method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'},
         body:JSON.stringify({input:message}), signal:controller.signal
       });
-      if (!res.ok) throw new Error('HTTP '+res.status);
+      stage='HTTP '+res.status;
+      if (!res.ok) throw new Error();
+      stage='format';
       const data = await res.json();
-      if (data?.error) throw new Error('Upstream error');
+      if (data?.error){
+        const code=Number(data.error.code);
+        stage='service'+(Number.isInteger(code)?' '+code:'');
+        throw new Error();
+      }
       const text = data?.candidates?.[0]?.content?.parts?.map(p=>p.text).filter(Boolean).join('\n')
         || data?.reply || data?.response || data?.text;
       if (typeof text !== 'string' || !text.trim()) {
@@ -74,9 +81,15 @@
         pulse('reply');
       }
     } catch {
-      status('地球回線を確認中',controller.signal.aborted?'時間切れ':'通信できませんでした',
-        (controller.signal.aborted?'45秒以内に返事が届きませんでした。':'月との通信に失敗しました。')+
-        '入力は残っています。少し待って、もう一度「月に投げる」を押してください。');
+      if(controller.signal.aborted) stage='timeout';
+      // Record only the failed stage, never a question or a server response.
+      console.info('Talk to moon • chat',stage);
+      const hint=stage==='timeout' ? '45秒以内に返事が届きませんでした。'
+        : stage==='format' ? '月から届いた返事を読み取れませんでした。'
+        : stage.startsWith('service') ? '応答サービスでエラーが起きました。'
+        : '月との通信に失敗しました。';
+      status('地球回線を確認中',stage==='timeout'?'時間切れ':'通信できませんでした',
+        hint+'入力は残っています。少し待って、もう一度「月に投げる」を押してください。');
       pulse('lost');
     } finally {
       clearTimeout(timeout);
@@ -202,7 +215,7 @@
   });
   // Keep the first paint, navigation and keyboard input independent of WebGL.
   if (!matchMedia('(forced-colors: active)').matches) {
-    import('./garden.js').then(m=>m.start(garden)).catch(()=>{});
+    import('./garden.js?v=2').then(m=>m.start(garden)).catch(()=>{});
   }
 })();
 
