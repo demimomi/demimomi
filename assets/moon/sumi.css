@@ -1,0 +1,83 @@
+/* Sumi-e edition: paper, warm charcoal and a restrained cinnabar mark. */
+:root {
+  color-scheme: light;
+  --night:#f4efe3;
+  --cream:#28251f;
+  --gold:#8d352b;
+  --line:#53483b48;
+  --quiet:#544b41;
+  --paper:#fbf6e9;
+}
+html {
+  background:radial-gradient(ellipse at 29% 9%,#fdf8ed,transparent 78%),var(--night);
+}
+::selection {color:#fff8e9;background:#85372e}
+.scene {background:var(--night)}
+/* Leave both the moon and river visible; reserve dry paper for the copy. */
+.scene:after {
+  background:
+    linear-gradient(0deg,var(--night),#f4efe3b8 7%,transparent 26%,transparent 86%,#f4efe380),
+    linear-gradient(90deg,#f4efe3 0%,#f4efe3f9 12%,#f4efe3dc 30%,#f4efe37a 43%,transparent 64%);
+}
+.garden::after {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='155' height='131'%3E%3Cfilter id='p' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72 .41' numOctaves='3' seed='36' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h155v131H0z' filter='url(%23p)' opacity='.21'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;opacity:.28;
+}
+.topbar {border-color:var(--line)}
+#audio {padding-inline:8px;background:#fbf6e9dc;border-radius:3px}
+.nav a,.copy,.intro,.viewing .lower,.secret {text-shadow:none}
+.brand .icon {color:var(--gold)}
+.eyebrow {color:#704137}
+.ray {background:linear-gradient(90deg,#483f3417,var(--gold))}
+.ray:after,.meter span:after {box-shadow:none}
+h1 em {color:#51463c}
+h1 .icon {filter:none;color:#984b3d}
+.intro {color:#363029}
+.copy {position:relative}
+.sumi-seal {
+  position:absolute;left:calc(100% + 2.2em);bottom:.24em;
+  padding:.37em .14em .24em; writing-mode:vertical-rl;
+  border:1px solid #913d31;outline:1px solid #913d3159;outline-offset:2px;
+  color:#893529;font:700 14px/1 var(--mincho);letter-spacing:.19em;
+  transform:rotate(-4deg);
+}
+#chatForm {
+  background:linear-gradient(109deg,#fdf8ebfa,#f1e8d9ed);
+  border:1px solid #72645370;border-radius:3px 6px 4px 7px;
+  box-shadow:0 12px 36px #3c302014,inset 0 0 23px #7f644e0b;
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+}
+#chatForm:focus-within {border-color:#8c4739}
+textarea::placeholder,.chat-caption,#inputHint,#moonNote,.signal-label,.orbit-kicker,footer {color:var(--quiet)}
+textarea[aria-invalid] {box-shadow:0 1px var(--gold)}
+.actions {border-color:var(--line)}
+.send,.send:disabled {
+  border-radius:3px 5px 3px 5px;
+  background:#86382e;color:#fff7e9;box-shadow:0 2px 8px #652e2820;
+}
+.send:hover {background:#69291f;box-shadow:none}
+.send:disabled {background:#725951}
+#response {scrollbar-color:#917d68 transparent}
+.meter {background:#4a403745}
+.meter span {background:#9a4a3a}
+.secret {background:#fdf7eae8;border-color:#8d352b57}
+.seal {color:#8d352b;border-color:#a6695b}
+details p {color:#413930}
+.viewing .scene:after {background:linear-gradient(0deg,#f4efe3c4,transparent 17%)}
+.viewing .controls {background:#f8efe1ea;border:1px solid var(--line);border-radius:4px}
+@media(max-width:930px) {
+  .nav {background:#fbf3e7fa;border-radius:4px}
+  .nav a+a {border-color:var(--line)}
+}
+@media(max-width:700px) {
+  .copy {position:absolute}
+  .sumi-seal {left:2px;bottom:auto;top:calc(100% + 15px);font-size:11px}
+  .scene:after {
+    background:
+      linear-gradient(0deg,var(--night),transparent 26%,transparent 82%,#f4efe3a6),
+      linear-gradient(90deg,#f4efe3eb,#f4efe3b8 29%,transparent 63%);
+  }
+  .lower {padding-top:14px}
+}
+@media (forced-colors:active) { .garden::after,.sumi-seal {display:none} }

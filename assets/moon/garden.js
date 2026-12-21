@@ -101,7 +101,7 @@ export function start(garden){
     placePoster();
     atlas=new Image();
     atlas.onload=()=>{placePoster();draw()};
-    atlas.src=asset('phases.webp');
+    atlas.src=asset('ink-phases.webp');
     cat=new Image();
     cat.onload=()=>draw();
     cat.src=asset('../moon-cats/silver-rest.png');
@@ -130,7 +130,7 @@ export function start(garden){
   }
 
   // Draw a luminous point without additive full-screen postprocessing.
-  function glow(x,y,r,a,colour='255,193,85'){
+  function glow(x,y,r,a,colour='95,77,61'){
     if(a<=0||r<.1) return;
     const gradient=ctx.createRadialGradient(x,y,0,x,y,r);
     gradient.addColorStop(0,'rgba('+colour+','+a+')');
@@ -140,7 +140,7 @@ export function start(garden){
     ctx.fillRect(x-r,y-r,r*2,r*2);
   }
   function spark(x,y,r,a){
-    ctx.fillStyle='rgba(255,236,171,'+a+')';
+    ctx.fillStyle='rgba(91,67,51,'+a+')';
     ctx.beginPath();
     ctx.arc(x,y,r,0,2*PI);
     ctx.fill();
@@ -151,7 +151,7 @@ export function start(garden){
     ctx.translate(x,y);
     ctx.rotate(.024*sin(t*.088));
     ctx.lineWidth=.72;
-    ctx.strokeStyle='rgba(255,226,163,'+(.45+light*.23)+')';
+    ctx.strokeStyle='rgba(91,70,59,'+(.22+light*.22)+')';
     const arc=(rad,start,end)=>{
       ctx.beginPath();ctx.arc(0,0,rad*r,start*PI,end*PI);ctx.stroke();
     };
@@ -163,7 +163,7 @@ export function start(garden){
       const x=cos(PI*a)*r*1.116,y=sin(PI*a)*r*1.116;
       const size=a===1.38?4.4:1.72;
       ctx.save();ctx.translate(x,y);ctx.rotate(PI/4);
-      ctx.fillStyle='#ffe3a4';
+      ctx.fillStyle='#9a4033';
       ctx.fillRect(-size/2,-size/2,size,size);
       ctx.restore();
     }
@@ -178,7 +178,7 @@ export function start(garden){
       const u=state.xMoon*w+h*((a[j]-610)*.00155+.016*depth);
       const v=(.69+depth*.274)*h;
       if(v<.687*h||v>.986*h) continue;
-      ctx.fillStyle='rgba(255,232,181,'+a[j+3]*(.9+state.breath)+')';
+      ctx.fillStyle='rgba(82,69,60,'+a[j+3]*(.44+state.breath*.48)+')';
       ctx.beginPath();
       ctx.ellipse(u,v,a[j+2]*(small ? .63 :1.1),.5+depth*.54,0,0,2*PI);
       ctx.fill();
@@ -208,7 +208,7 @@ export function start(garden){
       const u=p-j*.0036;
       if(u<=0) continue;
       const [px,py]=along(u);
-      pen.fillStyle='rgba(255,227,157,'+(1-j/50)*fade+')';
+      pen.fillStyle='rgba(132,50,43,'+(1-j/50)*fade+')';
       pen.beginPath();
       pen.arc(px+sin(j*72)*j*.12,py+cos(j*17)*j*.16,2.1*(1-j/51),0,2*PI);
       pen.fill();
@@ -221,13 +221,13 @@ export function start(garden){
     pen.globalAlpha=fade;
     const size=(1.05-.66*p)*(frame.small ? .82 :1);
     pen.scale(size,size);
-    pen.shadowColor='#ffbb42';pen.shadowBlur=16;
+    pen.shadowColor='#836257';pen.shadowBlur=5;
     const wing=(v,c)=>{
       pen.fillStyle=c;
       pen.beginPath();
       pen.moveTo(17,0);pen.lineTo(-12,v);pen.lineTo(-6,0);pen.fill();
     };
-    wing(10,'#ffe5a4');wing(-10,'#fff9db');
+    wing(10,'#9a4134');wing(-10,'#c28a71');
     pen.restore();
   }
   function effects(){
@@ -236,11 +236,11 @@ export function start(garden){
     const mx=xMoon*w,my=yMoon*h;
     ctx.clearRect(0,0,w,h);
     if(!renderer) paintPoster(mx,my);
-    ctx.globalCompositeOperation='lighter';
+    ctx.globalCompositeOperation='source-over';
     if(renderer){
       for(const [i,pos] of state.lampsXY.entries()){
         glow(pos.x*w,pos.y*h,(i<2 ? .054 :.089)*h*(small ? .82 :1),
-          (.52+.052*sin(t*2.7+i)+breath*.2+signal*.18),'255,120,33');
+          (.11+.022*sin(t*2.7+i)+breath*.10+signal*.12),'143,70,52');
       }
     }
     if(renderer||poster) dial(mx,my,(state.disc||radius)*h,t,signal);
@@ -252,7 +252,7 @@ export function start(garden){
         for(let j=0;j<3;j++){
           const u=(state.wave-.17*j)/2.65;
           if(u<0) continue;
-          ctx.strokeStyle='rgba(255,221,161,'+(.51*(1-u)*ease(u*12))+')';
+          ctx.strokeStyle='rgba(91,74,65,'+(.40*(1-u)*ease(u*12))+')';
           ctx.beginPath();
           ctx.ellipse(w*state.wx,h*state.wy,h*u*.26,h*u*.047,0,0,2*PI);
           ctx.stroke();
@@ -267,7 +267,7 @@ export function start(garden){
       const a=.12+.72*Math.pow(.5+.5*cos(i*8.314+t*.89),2);
       const size=.66+.83*sin(i*83)**2;
       glow(u*w,v*h,6.7*size,a*.48);
-      spark(u*w,v*h,size,a);
+      spark(u*w,v*h,size,a*.44);
     }
     lightPath(t-launchAt,mx,my);
     ctx.globalCompositeOperation='source-over';
@@ -399,7 +399,7 @@ export function start(garden){
   new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()}).observe(scene);
   $('motion').hidden=false;
   highlights().then(fn=>{crests=fn;draw()}).catch(()=>{});
-  import('./lake.js').then(m=>m.build(gl,fallback)).then(gpu=>{
+  import('./lake.js?v=sumi1').then(m=>m.build(gl,fallback)).then(gpu=>{
     renderer=gpu;
     resize();
     if(renderer){

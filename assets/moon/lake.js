@@ -1,7 +1,7 @@
 import {WebGLRenderer,WebGLRenderTarget,GLTFLoader,Mesh,PlaneGeometry,Scene,Group,
   ShaderMaterial,DoubleSide,Vector2,Vector3,DataTexture,CanvasTexture,LinearFilter}
   from '../fsc/three.module.js';
-import {panorama,moonlight,landscape} from './light.js';
+import {panorama,moonlight,landscape} from './light.js?v=sumi1';
 
 const V=(x,y,z)=>new Vector3(x,y,z);
 const at=name=>new URL(name,import.meta.url);
@@ -40,7 +40,7 @@ function noise(){
 export async function build(canvas,fail){
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'low-power'});
   if(!gl) throw Error('Use still garden');
-  const [model,hills,relief]=await Promise.all([readModel(),loadMap('izumo.webp'),loadMap('relief.webp')]);
+  const [model,hills,relief]=await Promise.all([readModel(),loadMap('ink-izumo.webp'),loadMap('relief.webp')]);
   const renderer=new WebGLRenderer({canvas,context:gl,alpha:false,antialias:true});
   canvas.addEventListener('webglcontextlost',fail,{once:true});
   renderer.debug.onShaderError=()=>{throw Error('Material unavailable')};

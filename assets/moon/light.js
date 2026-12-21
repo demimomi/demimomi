@@ -49,27 +49,24 @@ export const panorama = {
         plate+=rip*vec2(.29,.2);
       }
       vec3 col=texture2D(hills,vec2(plate.x,1.-plate.y)).rgb;
-      col=col*vec3(.86,.95,.96);
-      // Silver-blue atmospheric scattering, with a warmer inner ring.
+      // Unpainted moonlight lifts the wash instead of adding a colored glow.
+      vec3 paper=vec3(.972,.953,.916);
       float h=d/radius;
-      float clear=smoothstep(.051,.31,col.b);
-      col+=(vec3(.27,.36,.41)*exp(-.81*h*h*.41)+
-           vec3(.47,.39,.23)*exp(-3.9*abs(h-1.)))*light*(.16+.84*clear);
-      float haze=exp(-abs(q.y-.658)*25.);
-      if(haze>.013) col+=haze*(cloud(vec2(q.x*4.-time*.036,q.y*109.))*.21)*vec3(.7,.92,1.);
+      col=mix(col,paper,exp(-h*h*.51)*.17*light);
+      float haze=exp(-abs(q.y-.658)*27.);
+      col=mix(col,paper,haze*(.14+cloud(vec2(q.x*4.-time*.027,q.y*125.))*.31));
       if(depth>0.){
-        // Distort the reflection of the actual gate rather than the whole view.
         vec4 m=texture2D(mirror,vec2(q.x,1.-q.y)+rip*vec2(1./ratio,1.));
         float k=smoothstep(.0,.011,q.y-gateY+.008);
         float x=abs(toMoon.x+depth*.087+rip.x*1.64);
         float streak=exp(-x*x/(.0014+depth*.012));
-        float gold=smoothstep(-.09,.46,crest)*.87+.27;
-        col+=streak*vec3(.71,.61,.38)*gold*light*(.93-1.65*depth);
-        col+=exp(-x*9.)*vec3(.15,.16,.14)*light;
-        col=mix(col,m.rgb*.53+vec3(.014,.063,.101),m.a*k*(.77-depth*1.34));
-        col+=rings*vec3(.15,.135,.094);
-        col+=.42*breath*streak*vec3(.93,.78,.52);
+        float dry=smoothstep(-.14,.54,crest);
+        col=mix(col,paper,streak*(.11+.67*dry)*light*(.91-1.7*depth));
+        col=mix(col,m.rgb*.72+paper*.28,m.a*k*(.53-depth*.76));
+        col-=rings*vec3(.071,.066,.056);
       }
+      float fiber=noise(gl_FragCoord.xy*vec2(.46,.96))-.5;
+      col+=fiber*.027;
       gl_FragColor=vec4(col,1.);
     }
   `
@@ -101,19 +98,17 @@ export const landscape = {
       float ember=step(.979,base.r)*step(.76,base.g);
       float grainy=noise(p.xy*vec2(73.,16.)+p.z*28.);
       float weather=noise(p.xy*vec2(4.,11.)+p.z*5.);
-      float wear=.596+.42*weather+.31*grainy;
-      if (wp.z> -11.) wear*=.69+.52*noise(p.xz*58.1+p.y*43.7);
-      vec3 c=base*(vec3(.57,.54,.63)+vec3(.55,.78,.88)*moon)*wear;
-      c+=vec3(.09,.17,.22)*(moon*.56+rim*.48)*(.5+.7*grainy);
-      c+=vec3(.58,.63,.63)*rim*pow(moon,2.)*.54;
-      for(int i=0;i<4;i++){
-        vec3 dir=lights[i]-p;
-        float fall=1./(1.0+dot(dir,dir)*(i<2?3.6:11.));
-        float flame=.96+.04*sin(time*2.3+float(i))+.34*breath+.27*signal;
-        c+=(base+.15)*vec3(1.,.49,.12)*fall*flame*(.36+1.42*max(0.,dot(n,normalize(dir))));
-      }
-      c=mix(c,vec3(1.,.887,.557),ember);
-      c*=.68+.32*smoothstep(-.021,.49,p.y);
+      // Deep ink lives beneath the planes; drag marks follow the geometry.
+      float dry=smoothstep(.46,.92,grainy)*(.27+.73*weather);
+      float value=dot(base,vec3(.226,.706,.068));
+      float tone=.085+value*.31+moon*.19+dry*.20+rim*.072;
+      tone*=.78+.22*smoothstep(-.021,.49,p.y);
+      vec3 c=tone*vec3(1.055,1.,.93);
+      float vermilion=smoothstep(.12,.42,base.r-base.g)*(1.-ember);
+      c=mix(c,vec3(.42,.212,.168)*(.64+.57*moon)+dry*.13,vermilion*.73);
+      c=mix(c,vec3(.84,.66,.513),ember);
+      float wash=breath*.07+signal*.05;
+      c+=wash*vec3(1.,.8,.7);
       gl_FragColor=vec4(c,1.);
     }
   `
@@ -151,10 +146,11 @@ export const moonlight = {
       float diffuse=dot(n,vec3(-sin(phi),.13,cos(phi)));
       float daylight=smoothstep(-.095,.09,diffuse+.21);
       float v=.38+.53*max(.0,diffuse)-.76*maria+rock+reliefLight*.56;
-      vec3 lit=mix(vec3(.84,.715,.525),vec3(1.12,1.064,.908),v+.205);
-      vec3 dark=vec3(.14,.237,.32)+.058*(field+reliefLight);
+      float scumble=(cloud(pt*2.1)-.5)*.088+(noise(pt*108.)-.5)*.018;
+      vec3 lit=vec3(.957,.941,.898)+.105*v+scumble;
+      vec3 dark=vec3(.624,.612,.585)+.122*field+scumble*.82;
       vec3 paint=mix(dark,lit,daylight);
-      paint+=vec3(.163,.123,.08)*(edge+breath+signal*.65);
+      paint+=vec3(.076,.068,.06)*edge+.046*(breath+signal*.65);
       gl_FragColor=vec4(paint,1.);
     }
   `

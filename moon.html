@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07131f">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#f4efe3">
+  <meta name="color-scheme" content="light">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1210'/%3E%3Cpath d='M20 5a11 11 0 1 1-10 19A12 12 0 0 0 20 5' fill='%23d6ceb3'/%3E%3C/svg%3E">
   <title>Talk to moon — Demimomi</title>
-  <meta name="description" content="虚無、散歩、たまに猫。月と神社とヤタガラス。夜の湖から、月に言葉を投げてみる。">
+  <meta name="description" content="虚無、散歩、たまに猫。月と神社とヤタガラス。墨絵の湖から、月に言葉を投げてみる。">
   <link rel="preload" href="assets/moon/cormorant.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/moon/moon.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/moon/garden.css">
-  <script defer src="assets/moon/chat.js?v=2"></script>
+  <link rel="stylesheet" href="assets/moon/sumi.css?v=1">
+  <script defer src="assets/moon/chat.js?v=sumi1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -31,11 +32,11 @@
 </svg>
 <main>
   <section class="garden" id="garden" aria-labelledby="heroTitle">
-    <div class="scene" id="scene" role="img" aria-label="月明かりに染まる湖。朱の鳥居に三本足のヤタガラスがとまり、対岸の社と石灯籠に灯がともる。">
+    <div class="scene" id="scene" role="img" aria-label="墨で描かれた月夜の湖。かすれた鳥居に三本足のヤタガラスがとまり、対岸の社が霧に浮かぶ。">
       <picture>
-        <source media="(max-width: 700px)" srcset="assets/moon/dusk-small.webp">
-        <source media="(max-aspect-ratio: 5/4)" srcset="assets/moon/dusk-tablet.webp">
-        <img src="assets/moon/dusk.webp" width="1700" height="950" fetchpriority="high" alt="">
+        <source media="(max-width: 700px)" srcset="assets/moon/ink-dusk-small.webp">
+        <source media="(max-aspect-ratio: 5/4)" srcset="assets/moon/ink-dusk-tablet.webp">
+        <img src="assets/moon/ink-dusk.webp" width="1600" height="910" fetchpriority="high" alt="">
       </picture>
       <canvas id="lake"></canvas>
       <canvas id="fireflies"></canvas>
@@ -61,6 +62,7 @@
       <div class="copy">
         <div class="eyebrow"><span class="ray" aria-hidden="true"></span>Human × AI <span>× a little moon</span></div>
         <h1 id="heroTitle">Talk to <em>moon</em><svg class="icon" aria-hidden="true"><use href="#spark"/></svg></h1>
+        <span class="sumi-seal" aria-hidden="true">墨月</span>
         <p class="intro">虚無、散歩、たまに猫。<br>月の裏は観測者フラクタル。</p>
       </div>
 

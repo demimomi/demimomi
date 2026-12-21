@@ -215,7 +215,7 @@
   });
   // Keep the first paint, navigation and keyboard input independent of WebGL.
   if (!matchMedia('(forced-colors: active)').matches) {
-    import('./garden.js?v=2').then(m=>m.start(garden)).catch(()=>{});
+    import('./garden.js?v=sumi1').then(m=>m.start(garden)).catch(()=>{});
   }
 })();
 
