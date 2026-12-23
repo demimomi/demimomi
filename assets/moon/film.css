@@ -19,7 +19,10 @@
 .viewing .film-mode #biasFilm {object-fit:contain;object-position:center;transition:none}
 .viewing .film-mode .scene:after {background:none}
 .viewing .film-mode .controls {background:#f8efe1f2}
-.viewing .film-mode::after {display:none}
+/* The film already carries its own paper texture. Avoid compositing a full
+   screen SVG blend and re-blurring the moving pixels under the opaque form. */
+.garden.film-mode::after {display:none}
+.film-mode #chatForm {backdrop-filter:none;-webkit-backdrop-filter:none}
 
 /* Set the type against the complete 16:9 image, including on tall displays. */
 .viewing .film-mode .film-captions {
