@@ -44,7 +44,7 @@ export function start(garden){
   const phases=[.27,1.19,2.38,-1.68];
   let poster,atlas,cat;
   const photo=scene.querySelector('img');
-  const paused=()=>garden.classList.contains('still');
+  const paused=()=>garden.classList.contains('still')||garden.classList.contains('film-mode');
   const visible=()=>active&&!document.hidden;
   const updateMoon=()=>{
     const {w,h,radius}=frame;

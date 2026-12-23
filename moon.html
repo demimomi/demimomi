@@ -12,7 +12,9 @@
   <link rel="preload" href="assets/moon/moon.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/moon/garden.css">
   <link rel="stylesheet" href="assets/moon/sumi.css?v=1">
-  <script defer src="assets/moon/chat.js?v=sumi1"></script>
+  <link rel="stylesheet" href="assets/moon/film.css?v=1">
+  <script defer src="assets/moon/chat.js?v=bias1"></script>
+  <script defer src="assets/moon/film.js?v=1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -40,6 +42,7 @@
       </picture>
       <canvas id="lake"></canvas>
       <canvas id="fireflies"></canvas>
+      <video id="biasFilm" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     </div>
     <canvas id="letter" aria-hidden="true"></canvas>
     <button id="moon" aria-label="月の満ち欠けを変える" title="月の満ち欠けを変える" hidden>
@@ -94,6 +97,7 @@
         <span id="moonNote">十分です。これ以上は月になりすぎます。</span>
       </aside>
       <div class="controls">
+        <button id="filmMode" aria-pressed="false" aria-controls="scene" hidden><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span>映像を流す</span></button>
         <button id="motion" aria-controls="scene" hidden><svg class="icon" aria-hidden="true"><use href="#pause"/></svg><span>動きを止める</span></button>
         <button id="view" aria-controls="garden" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><span>景色だけ見る</span></button>
       </div>

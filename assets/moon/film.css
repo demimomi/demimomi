@@ -1,0 +1,30 @@
+#biasFilm {
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  object-fit:cover;object-position:60% 50%;pointer-events:none;
+  opacity:0;transition:opacity .7s ease;background:#141b1e;
+}
+.film-mode #biasFilm {opacity:1}
+.film-mode #moon {display:none!important}
+/* The film is distinct from the chat: a dry-paper veil keeps the live
+   title, controls and message box legible even during the dark city scenes. */
+.film-mode .scene:after {
+  background:
+    linear-gradient(0deg,#f4efe3 0%,#f4efe3dc 6%,transparent 23%,transparent 78%,#f4efe3e8 100%),
+    linear-gradient(90deg,#f4efe3 0%,#f4efe3f9 20%,#f4efe3ec 33%,#f4efe39c 46%,transparent 68%);
+}
+.controls #filmMode {color:#8d352b}
+.film-mode .nav a {text-shadow:0 0 8px #f4efe3}
+body.viewing:has(.film-mode) #biasFilm {object-fit:contain;object-position:center}
+body.viewing:has(.film-mode) .scene:after {background:none}
+body.viewing:has(.film-mode) .controls {background:#f8efe1f2}
+@media(max-width:950px){.controls {gap:14px}}
+@media(max-width:700px){
+  .film-mode .scene:after {
+    background:
+      linear-gradient(0deg,#f4efe3 0%,#f4efe3b0 17%,transparent 43%,transparent 82%,#f4efe3e8),
+      linear-gradient(90deg,#f4efe3ee 0%,#f4efe3b7 36%,#f4efe33d 62%,transparent 90%);
+  }
+  .controls {flex-wrap:wrap;gap:3px 14px}
+  .controls button {font-size:11px;gap:5px}
+}
+@media(prefers-reduced-motion:reduce){#biasFilm{transition:none}}
