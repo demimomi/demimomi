@@ -84,6 +84,30 @@
              window.MediaSource?.isTypeSupported?.(codec);
   let wanted = !reduce.matches, inView = true, failed = false;
 
+  // Prepare the film during the opening view. Count from the first visible
+  // paint, never from the end of video loading or the start of a new loop.
+  const introMs = 4400;
+  let intro = wanted, introElapsed = false;
+  function beginIntro(start) {
+    if (!intro) return;
+    setTimeout(() => {
+      if (!intro) return;
+      introElapsed = true;
+      sync();
+    }, Math.max(0, Math.ceil(start + introMs - performance.now())));
+  }
+  if (window.PerformanceObserver?.supportedEntryTypes?.includes('paint')) {
+    const paints = new PerformanceObserver(entries => {
+      const first = entries.getEntriesByName('first-contentful-paint')[0];
+      if (!first) return;
+      paints.disconnect();
+      beginIntro(first.startTime);
+    });
+    paints.observe({type:'paint', buffered:true});
+  } else {
+    requestAnimationFrame(() => requestAnimationFrame(beginIntro));
+  }
+
   // The first segment carries the AVC initialization box. A link to the
   // mammoth can then fetch segment 8 directly, without downloading 2–7.
   let stream, buffer, loading = false;
@@ -184,11 +208,13 @@
     const still = garden.classList.contains('still');
     if (!video.hasAttribute('src')) {
       video.muted = true;
-      if (still) video.preload = 'auto';
+      video.preload = 'auto';
       if (high) openStream();
       else video.src = hd;
     }
     bufferAhead();
+    if (intro && (!introElapsed || still)) return;
+    intro = false;
     if (still) {
       video.pause();
       if (video.readyState >= 2) show(true);
@@ -206,7 +232,7 @@
     if (wanted && inView && !document.hidden) show(true);
   });
   video.addEventListener('loadeddata', () => {
-    if (wanted && garden.classList.contains('still')) show(true);
+    if (!intro && wanted && garden.classList.contains('still')) show(true);
   });
   video.addEventListener('error', () => {
     if (high) return fallback();
@@ -216,7 +242,11 @@
     mode.hidden = true;
   });
   mode.hidden = false;
-  mode.addEventListener('click', () => { wanted = !wanted; sync(); });
+  mode.addEventListener('click', () => {
+    wanted = intro || !wanted;
+    intro = false;
+    sync();
+  });
   garden.addEventListener('motion', sync);
   document.addEventListener('visibilitychange', sync);
   reduce.addEventListener('change', () => { wanted = !reduce.matches; sync(); });
