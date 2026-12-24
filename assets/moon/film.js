@@ -1,5 +1,4 @@
-// The Bias of Possibility • 85 seconds. Keep editorial type off the cropped
-// background and typeset the original short when the whole frame is visible.
+// The Bias of Possibility • 85 seconds, bilingual titles synced to the picture.
 (() => {
   const garden = document.querySelector('#garden');
   const scene = document.querySelector('#scene');
@@ -9,92 +8,117 @@
   if (!video?.canPlayType('video/mp4') || matchMedia('(forced-colors: active)').matches) return;
 
   const chapters = [
-    [0, 'TALK TO MOON', '可能性の偏り', 'THE BIAS OF POSSIBILITY',
-      'SF短編　ある世界線の記録。', 'A SPECULATIVE SHORT FILM  /  BAAD'],
-    [8, 'POSSIBILITY FIELD', '', '方向  /  DIRECTION',
-      '出来事そのものではない。\n出来事が起きやすくなる方向。'],
-    [17, 'PROBABILITY DISTRIBUTION', '縁　　　相関　　　確率分布　　　まだ存在していない原因', '',
-      '運命より弱く、偶然より強い。'],
-    [26, 'DIMENSION ANCHOR', '', 'DARK MATTER  //  ANCHOR\nGRAVITATIONAL SPINDLE',
-      '暗黒物質は、時空を繋ぐ「ディメンションアンカー」。'],
-    [31, 'DIMENSION ANCHOR', '', 'DARK MATTER  //  ANCHOR\nGRAVITATIONAL SPINDLE',
-      '重力紡績機が、時間の幾何学を織り直す。'],
-    [36, 'PHASE-SYNCHRONIZED CITY', '', '',
-      '空を覆う、幾重にも重なる薄氷。\n「位相同期層」の都市へ。'],
-    [47, 'WORLDLINE TERMINAL', '世界線  B-12', 'NEXT TRANSFER  /  ANOTHER EARTH',
-      '歴史の分岐点へ、隣の地球へ。\n時間は、参照できる地図になる。'],
-    [57, 'ECOSYSTEM EXCHANGE', '', '',
-      'B-12から資源が届き、絶滅した生命が帰ってくる。\n生態系交換プログラム。'],
-    [66, 'CONTINUOUS THOUGHT', '言語圧縮（非離散）\n↓\nAttention\n↓\nContinuous Thought\n↓\nRecurrent Depth', '',
-      '知能が高度化すると、言語は思考そのものではなく、\nI/O形式になっていく。'],
-    [76, 'TALK TO MOON', 'たぶん地球上からは\n未だ届きません。。', '',
-      '原文：Talk to moon — WriteYourSelf', 'demimomi.github.io/demimomi/moon.html']
+    "TALK TO MOON",
+    "POSSIBILITY FIELD",
+    "PROBABILITY DISTRIBUTION",
+    "DIMENSION ANCHOR",
+    "PHASE-SYNCHRONIZED CITY",
+    "WORLDLINE B-12",
+    "ECOSYSTEM EXCHANGE",
+    "CONTINUOUS THOUGHT",
+    "TALK TO MOON"
+  ];
+  const cues = [
+    [0, 0, "可能性の偏り", "The Bias of Possibility"],
+    [4, 0, "あの夜、月に手紙を出した。", "That night, I sent a letter to the moon."],
+    [8, 1, "返事のかわりに、千通の明日が届いた。", "In reply, a thousand tomorrows arrived."],
+    [12.4, 1, "どの明日も、少しだけ同じ方へ傾いていた。", "Each leaned ever so slightly the same way."],
+    [17, 2, "運命より弱く、偶然より強い。", "Weaker than fate. Stronger than chance."],
+    [21.1, 2, "人は縁と呼び、AIは確率分布と呼ぶ。", "We call it a bond. AI calls it a probability distribution."],
+    [26, 3, "暗黒物質が、いくつもの時空をつないでいた。", "Dark matter held countless timelines together."],
+    [31, 3, "重力紡績機が、その糸で時間の地図を織った。", "The gravity loom wove those threads into a map of time."],
+    [36, 4, "街の上に、薄氷のような空が幾重にも重なった。", "Above the city, skies lay in layers like sheets of thin ice."],
+    [41.5, 4, "一枚ごとに、違う朝が来た。", "Each sky had a morning of its own."],
+    [47, 5, "駅で、隣の地球までの切符を買った。", "At the station, I bought a ticket to the next Earth."],
+    [52, 5, "行き先は、あの災害を免れた世界線B-12。", "My destination was B-12, the world the disaster spared."],
+    [57, 6, "湖の向こうから、絶滅したはずの足音がした。", "Across the lake came footsteps lost to extinction."],
+    [61.3, 6, "月をすくうように、マンモスが牙を上げた。", "A mammoth lifted its tusks as if to scoop up the moon."],
+    [66, 7, "言葉より先に、答えが届いた。", "The answer reached me before the words did."],
+    [70.6, 7, "言葉は、思考が外へ出るための窓だった。", "Words were the window through which thought slipped out."],
+    [76, 8, "あの手紙は、まだ地球を出ていない。", "My letter still hasn’t left Earth."],
+    [80.5, 8, "月は既読です。", "The moon has already read it."]
   ];
   const titles = scene.querySelector('.film-captions');
   const [number, name] = titles.querySelector('.film-chapter').children;
-  const notes = titles.querySelector('.film-notes');
   const lines = titles.querySelector('.film-lines');
+  const [jp, en] = lines.children;
   const originalLabel = scene.getAttribute('aria-label');
-  // A portrait viewport shows only the middle part of the film. Follow each
-  // composition (gate, convergence point, histogram, spindle …) at the cut.
-  const focus = [65, 78, 84, 57, 63, 65, 64, 54, 65];
-  let lastCue;
+  const focus = [65,78,84,57,63,65,67,54,65];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const highlight = location.hash === '#mammoth';
+  let lastCue, openHighlight = highlight;
+
   function caption() {
     const t = video.currentTime;
-    let i = chapters.length - 1;
-    while (i && chapters[i][0] > t) i--;
-    const cue = chapters[i];
+    let i = cues.length - 1;
+    while (i && cues[i][0] > t) i--;
+    const cue = cues[i];
     if (lastCue === cue) return;
     lastCue = cue;
-    const [time, chapter, heading, annotation, text, credit] = cue;
-    const id = i > 3 ? i - 1 : i;
-    video.style.setProperty('--focus', focus[id] + '%');
+    const [time, id, text, translation] = cue;
+    video.style.setProperty('--focus', (time === 61.3 ? 73 : focus[id]) + '%');
     titles.dataset.chapter = id;
-    titles.classList.toggle('negative', (time >= 26 && time < 57) || time === 66);
-    number.textContent = 'D E M I M O M I   /   0' + id;
-    name.textContent = chapter;
-    notes.textContent = heading;
-    notes.dataset.label = annotation;
-    lines.textContent = text;
-    lines.dataset.label = credit || '';
+    titles.classList.toggle('negative', [3,4,5,7].includes(id));
+    titles.classList.toggle('bookend', !i || i === cues.length - 1);
+    number.textContent = 'DEMIMOMI   /   0' + id;
+    name.textContent = chapters[id];
+    jp.textContent = text;
+    en.textContent = translation;
+    if (garden.classList.contains('film-mode')) {
+      scene.setAttribute('aria-label', '可能性の偏り。' + text + ' ' + translation);
+      if (!reduce.matches && !video.paused) lines.animate?.([{opacity:0},{opacity:1}], 300);
+    }
   }
   video.addEventListener('timeupdate', caption);
   video.addEventListener('seeked', caption);
+  if (highlight) video.addEventListener('loadedmetadata', () => {
+    video.currentTime = 57;
+  }, {once:true});
 
-  // Pick one rendition before starting. Never fetch both on resize or rotate.
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const link = navigator.connection;
   const modest = link?.saveData || /^(slow-2g|2g|3g)$/.test(link?.effectiveType);
-  const hd = 'assets/moon/bias-hd.mp4';
+  const hd = 'assets/moon/bias-hd.mp4?v=letter1';
   const codec = 'video/mp4; codecs="avc1.640032"';
   const pixels = Math.max(scene.clientWidth, scene.clientHeight * 16 / 9) * window.devicePixelRatio;
   let high = !modest && pixels > 1350 && scene.clientWidth > 700 &&
              window.MediaSource?.isTypeSupported?.(codec);
   let wanted = !reduce.matches, inView = true, failed = false;
 
-  // Fragmented AVC. The first eight seconds include the initialization box.
-  // Keep some headroom for the denser city and star scenes, and stop fetching
-  // if the visitor pauses, scrolls away or switches to the interactive garden.
-  let stream, buffer, loading = false, part = 1;
+  // The first segment carries the AVC initialization box. A link to the
+  // mammoth can then fetch segment 8 directly, without downloading 2–7.
+  let stream, buffer, loading = false;
+  const appended = new Set();
   async function bufferAhead() {
     if (!high || !buffer || loading || buffer.updating || stream.readyState !== 'open') return;
-    if (part > 11) {
+    if (appended.size === 11) {
       stream.endOfStream();
       return;
     }
     if (!wanted || document.hidden || !inView) return;
-    if (part > 1 && garden.classList.contains('still') && !video.seeking) return;
-    const ranges = buffer.buffered;
-    if (ranges.length && ranges.end(ranges.length - 1) - video.currentTime > 12) return;
+    const time = openHighlight ? 57 : video.currentTime;
+    const first = Math.min(11, 1 + Math.floor(time / 8));
+    let part = 1;
+    if (appended.has(1)) {
+      part = first;
+      if (garden.classList.contains('still') && appended.has(first)) return;
+      while (appended.has(part)) part++;
+      if (part > 11) {
+        // Fill earlier gaps only once the last scene is buffered, so the
+        // next lap starts without an interruption.
+        part = 2;
+        while (appended.has(part)) part++;
+      } else if ((part - 1) * 8 - time > 12) return;
+    }
     loading = true;
     try {
       const file = part === 1 ? 'opening.mp4' : part + '.m4s';
-      const response = await fetch('assets/moon/bias-qhd/' + file);
+      const version = part === 8 || part === 9 ? '?v=letter1' : '';
+      const response = await fetch('assets/moon/bias-qhd/' + file + version);
       if (!response.ok) throw new Error('Film segment unavailable');
       const bytes = await response.arrayBuffer();
       if (!high) return;
       buffer.appendBuffer(bytes);
-      part++;
+      appended.add(part);
     } catch {
       fallback();
     } finally {
@@ -122,7 +146,7 @@
   function fallback() {
     if (!high) return;
     high = false;
-    const time = video.currentTime;
+    const time = openHighlight ? 57 : video.currentTime;
     video.removeAttribute('src');
     if (time > 0) video.addEventListener('loadedmetadata', () => {
       video.currentTime = time;
@@ -141,7 +165,12 @@
     mode.querySelector('span').textContent = on ? '墨月に戻る' : '映像を流す';
     if (on) {
       motion.hidden = false;
+      lastCue = null;
       caption();
+      if (openHighlight) {
+        openHighlight = false;
+        if (!document.body.classList.contains('viewing')) document.querySelector('#view').click();
+      }
     }
     garden.dispatchEvent(new Event('motion'));
   }
