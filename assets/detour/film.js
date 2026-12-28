@@ -42,8 +42,8 @@
   }
   function controls() {
     const show = playing();
-    toggle.querySelector('span').textContent = show ? '自己紹介' : '短編を再生';
-    toggle.setAttribute('aria-label', show ? '自己紹介に戻る' : '短編「最短経路を外れました」を再生');
+    toggle.querySelector('span').textContent = show ? '次元' : '短編を再生';
+    toggle.setAttribute('aria-label', show ? '次元に戻る' : '短編「最短経路を外れました」を再生');
     pause.setAttribute('aria-label', held ? '短編を再開' : '短編を一時停止');
     pause.querySelector('path').setAttribute('d', held ?
       'M5 2.5 17 10 5 17.5z' : 'M5 3h3.4v14H5zm6.6 0H15v14h-3.4z');

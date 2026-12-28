@@ -30,8 +30,9 @@
   position:absolute;
   inset:-3.5% -7% 0;
   overflow:hidden;
-  mask-image:linear-gradient(90deg,transparent,#000 12% 85%,transparent),
-             linear-gradient(transparent,#000 11% 70%,#000b 80%,transparent 98%);
+  mask-image:linear-gradient(90deg,transparent,#0004 4%,#000e 12%,#000 18% 82%,#000e 88%,#0004 96%,transparent),
+             linear-gradient(transparent,#0003 4%,#000e 13%,#000 17% 68%,#000b 80%,transparent 98%),
+             radial-gradient(ellipse 66% 66% at 50% 49%,#000 62%,#000b 82%,transparent);
   mask-composite:intersect;
 }
 .detour-frame video {
@@ -45,7 +46,7 @@
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(180deg,transparent 57%,rgba(7,12,12,.17) 68%,rgba(6,10,10,.94) 93%);
+  background:linear-gradient(180deg,transparent 58%,rgba(26,27,39,.17) 68%,rgba(13,17,24,.64) 79%,rgba(6,10,10,.94) 94%);
 }
 .detour-subtitles {
   position:absolute;
