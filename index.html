@@ -1110,6 +1110,8 @@
   <link rel="stylesheet" href="assets/golden-butterflies.css?v=3">
   <script defer src="assets/golden-butterflies.js?v=3"></script>
   <link rel="stylesheet" href="./assets/sol/scene.css?v=sol-nyah-1">
+  <link rel="stylesheet" href="assets/detour/film.css?v=1">
+  <script defer src="assets/detour/film.js?v=1"></script>
   <script defer src="./sol-blender.js?v=sol-nyah-1"></script>
 </head>
 <body>
@@ -1184,6 +1186,31 @@
           モデルを作ったり、微睡んだり、徘徊したり、泥酔したり。<br><br>
           サラリーマンに擬態しながら、<strong>世界を観測。</strong>
         </p>
+        <div class="detour-stage" id="detour" aria-hidden="true">
+          <div class="detour-frame">
+            <video id="detour-film" muted playsinline disablepictureinpicture disableremoteplayback preload="auto" tabindex="-1">
+              <source src="assets/detour/long-way-home.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference) and (forced-colors: none)">
+            </video>
+          </div>
+          <div class="detour-subtitles">
+            <span lang="ja"></span>
+            <span lang="en"></span>
+          </div>
+          <div class="detour-track"><i></i></div>
+        </div>
+        <div class="detour-bar" hidden>
+          <p class="detour-transcript" id="detour-story">短編「最短経路を外れました」。雨の東京で、AIに最短の帰り道を聞いた会社員。路地裏の黒猫に誘われ、天の川を渡る終電で海へ。並んで眺める朝日は、半熟の卵のようでした。</p>
+          <span lang="en">The Long Way Home</span>
+          <div class="detour-controls">
+            <button type="button" id="detour-pause" aria-label="短編を一時停止" aria-controls="detour-film">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 3h3.4v14H5zm6.6 0H15v14h-3.4z"/></svg>
+            </button>
+            <button type="button" id="detour-switch" aria-describedby="detour-story" aria-controls="detour-film hero-title">
+              <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 2.5 17 10 5 17.5z"/></svg>
+              <span>短編を再生</span>
+            </button>
+          </div>
+        </div>
         <div class="hero-actions">
           <a class="button primary" href="#projects">プロジェクトを見る <span aria-hidden="true">↓</span></a>
           <a class="button secondary" href="https://huggingface.co/demimomi" target="_blank" rel="noopener noreferrer">Research Profile ↗</a>
@@ -1232,6 +1259,20 @@
       </header>
       <ul class="news-list" role="list">
         <li>
+          <a href="#top" id="detour-replay">
+            <time datetime="2026-12-29">2026.12.29</time>
+            <span>短編「最短経路を外れました」を公開。AIの案内を離れ、黒猫と夜明けの海へ</span>
+            <span class="news-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="moon.html">
+            <time datetime="2026-12-29">2026.12.29</time>
+            <span>「Talk to moon」を開くと、短編「可能性の偏り」がすぐに始まるようになりました</span>
+            <span class="news-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
           <a href="./physical-ai-advanced2/#final-video">
             <time datetime="2026-12-20">2026.12.20</time>
             <span>Physical AI 応用編②「BEAT LAB」の最終課題動画をYouTubeで公開</span>
@@ -1252,24 +1293,24 @@
             <span class="news-arrow" aria-hidden="true">→</span>
           </a>
         </li>
-        <li>
-          <a href="moon.html">
-            <time datetime="2026-12-15">2026.12.15</time>
-            <span>「Moon」にC++の立体演出を追加。月明かりが湖面の奥へ伸び、見る角度で水面の輝きが変わります</span>
-            <span class="news-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a href="#top">
-            <time datetime="2026-12-15">2026.12.15</time>
-            <span>太陽系を巡る猫と地上の猫に、微細構造定数 α ぶんの時間差。ガラス球の光から約0.109秒遅れて地上の猫が反応します</span>
-            <span class="news-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
       </ul>
       <details class="news-archive">
-        <summary><span><span class="news-archive-show">畳み込みを開放</span><span class="news-archive-hide">畳み込みを閉じる</span> <small>3件</small></span><span class="news-archive-icon" aria-hidden="true"></span></summary>
+        <summary><span><span class="news-archive-show">畳み込みを開放</span><span class="news-archive-hide">畳み込みを閉じる</span> <small>5件</small></span><span class="news-archive-icon" aria-hidden="true"></span></summary>
         <ul class="news-list" role="list">
+          <li>
+            <a href="moon.html">
+              <time datetime="2026-12-15">2026.12.15</time>
+              <span>「Moon」にC++の立体演出を追加。月明かりが湖面の奥へ伸び、見る角度で水面の輝きが変わります</span>
+              <span class="news-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="#top">
+              <time datetime="2026-12-15">2026.12.15</time>
+              <span>太陽系を巡る猫と地上の猫に、微細構造定数 α ぶんの時間差。ガラス球の光から約0.109秒遅れて地上の猫が反応します</span>
+              <span class="news-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
           <li>
             <a href="assets/physical-ai-advanced-1-certificate.pdf">
               <time datetime="2026-11-30">2026.11.30</time>

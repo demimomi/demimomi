@@ -1,0 +1,156 @@
+/* Keep the original type and links in flow. Only the title and the copy
+   share their grid cells with the film; the orrery has its own column. */
+@media (min-width:761px) {
+  .hero-copy {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"name" "intro" "title" "lead" "actions";
+  }
+  .hero-copy .earth-wordmark {grid-area:name}
+  .hero-copy .eyebrow {grid-area:intro}
+  #hero-title {grid-area:title}
+  .hero-copy .hero-lead {grid-area:lead}
+  .hero-copy .hero-actions {grid-area:actions}
+}
+.hero-copy .detour-stage {
+  grid-area:title-start / 1 / lead-end / 2;
+  align-self:stretch;
+  position:relative;
+  min-width:0;
+  min-height:0;
+  isolation:isolate;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .55s ease;
+}
+.hero-copy :where(#hero-title,.eyebrow,.hero-lead) {transition:opacity .4s ease}
+.hero-copy.show-detour :where(#hero-title,.eyebrow,.hero-lead) {opacity:0;user-select:none}
+.hero-copy.show-detour .detour-stage {opacity:1}
+.detour-frame {
+  position:absolute;
+  inset:-3.5% -7% 0;
+  overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 12% 85%,transparent),
+             linear-gradient(transparent,#000 11% 70%,#000b 80%,transparent 98%);
+  mask-composite:intersect;
+}
+.detour-frame video {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 48%;
+}
+.detour-frame::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 57%,rgba(7,12,12,.17) 68%,rgba(6,10,10,.94) 93%);
+}
+.detour-subtitles {
+  position:absolute;
+  inset:auto 0 clamp(2.05rem,4.6svh,3.15rem);
+  text-align:center;
+  text-wrap:balance;
+  line-height:1.55;
+  text-shadow:0 1px 6px #000,0 1px 18px #000;
+  font:500 clamp(1.02rem,1.63vw,1.5rem)/1.55 "Noto Serif JP",serif;
+  letter-spacing:.07em;
+  color:#fff7e5;
+}
+.detour-subtitles [lang="en"] {
+  display:block;
+  color:#e2d7c0;
+  margin-top:.25em;
+  font:500 clamp(.74rem,1vw,.92rem)/1.45 Manrope,Arial,sans-serif;
+  letter-spacing:.028em;
+}
+.detour-track {
+  position:absolute; bottom:clamp(.91rem,2.35svh,1.6rem);
+  inset-inline:5%;
+  height:1px;
+  background:#e4d5b32b;
+}
+.detour-track i {display:block;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#87b9c1,#ffda93)}
+.hero-copy .detour-bar {
+  grid-area:intro;
+  position:relative;
+  height:0;
+  align-self:start;
+  z-index:5;
+  color:var(--gold);
+}
+.detour-bar > span {
+  display:none;
+  align-items:center;
+  gap:.8rem;
+  font-size:.7rem;
+  line-height:1.15rem;
+  font-weight:600;
+  letter-spacing:.21em;
+  text-transform:uppercase;
+}
+.detour-bar > span::before {
+  content:"";
+  width:40px;
+  height:1px;
+  background:linear-gradient(to right,#87c4c8,#e7c477);
+}
+.detour-controls {
+  display:flex;
+  position:absolute;
+  top:.55rem;
+  right:0;
+  transform:translateY(-50%);
+  align-items:center;
+  gap:.24rem;
+}
+.detour-controls button {
+  background:none;
+  border:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  min-width:36px;
+  min-height:36px;
+  padding:0 .25rem;
+  color:#eae3d5;
+  font:500 .76rem/1.4 Manrope,Arial,sans-serif;
+  gap:.32rem;
+  letter-spacing:.055em;
+  border-radius:4px;
+}
+.detour-controls button:hover {color:#ffda96}
+.detour-controls svg {fill:currentColor}
+.detour-transcript {position:absolute!important;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.detour-controls #detour-switch svg {color:var(--gold)}
+.hero-copy:not(.show-detour) #detour-pause,.show-detour #detour-switch svg {display:none}
+.show-detour #detour-switch::before {content:"";width:1px;height:12px;margin-right:8px;background:#f2dfbd56}
+.show-detour .detour-bar > span {display:flex}
+@media (max-width:960px) {
+  .detour-bar > span {font-size:.62rem;letter-spacing:.16em;gap:.5rem}
+  .detour-bar > span::before {width:24px}
+  .hero-copy:not(.show-detour) #detour-switch span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media (max-width:760px) {
+  /* In the stacked layout put the film above the sun, leaving the bio below. */
+  .hero-copy .detour-stage {
+    grid-area:title;
+    transition:opacity .54s ease,min-height .62s var(--ease);
+  }
+  .hero-copy.show-detour .detour-stage {min-height:min(75vw,460px)}
+  .hero-copy.show-detour .hero-lead {opacity:1;user-select:auto}
+  .detour-frame {inset:-2% -5% 0}
+  .detour-subtitles {font-size:clamp(.89rem,4.1vw,1.27rem);bottom:1.7rem;letter-spacing:.035em}
+  .detour-subtitles [lang="en"] {font-size:clamp(.66rem,2.7vw,.79rem);letter-spacing:.015em}
+  .detour-track {bottom:.82rem}
+  .detour-controls {top:.48rem;right:-.22rem}
+  .detour-controls button {min-height:38px;font-size:.71rem}
+}
+@media (max-width:370px) {
+  .detour-bar > span::before {display:none}
+  .detour-bar > span {letter-spacing:.11em}
+  .hero-copy:not(.show-detour) .detour-controls {top:-2.2rem}
+  .detour-subtitles {letter-spacing:0;font-size:.86rem}
+}
