@@ -20,8 +20,8 @@
     [19.55, 22.68, '「目的地に到着しました」', '“You’ve reached your destination.”'],
     [23.05, 26.92, '太陽は、今日も半熟だった。', 'Another sunrise, sunny side up.']
   ];
-  let last, animation, timer, paintObserver;
-  let wanted = false, held = false, visible = false, eligible = true;
+  let last, animation;
+  let wanted = false, held = false, visible = false;
   const playing = () => copy.classList.contains('show-detour');
 
   function paint() {
@@ -49,13 +49,7 @@
       'M5 2.5 17 10 5 17.5z' : 'M5 3h3.4v14H5zm6.6 0H15v14h-3.4z');
     bar.hidden = false;
   }
-  function cancelIntro() {
-    eligible = false;
-    clearTimeout(timer);
-    paintObserver?.disconnect();
-  }
   function bio() {
-    cancelIntro();
     wanted = held = false;
     film.pause();
     cancelAnimationFrame(animation);
@@ -75,7 +69,6 @@
     });
   }
   function start() {
-    cancelIntro();
     if (!film.currentSrc || film.error) film.src = film.querySelector('source').src;
     if (film.currentTime) film.currentTime = 0;
     wanted = true;
@@ -100,7 +93,6 @@
   toggle.addEventListener('click', () => playing() ? bio() : start());
   replay.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    start();
     toggle.focus({preventScroll:true});
   });
   document.addEventListener('visibilitychange', sync);
@@ -116,26 +108,5 @@
     }).observe(stage);
   } else visible = true;
 
-  // Target the first visible paint + 440 ms, independently of video loading.
-  // Slow connections keep the original copy until a frame actually plays.
-  function schedule(origin) {
-    if (!eligible) return;
-    clearTimeout(timer);
-    timer = setTimeout(start, Math.max(0, Math.ceil(origin + 440 - performance.now())));
-  }
-  if (noMotion.matches || contrast.matches) {
-    bio();
-  } else {
-    if (window.PerformanceObserver?.supportedEntryTypes?.includes('paint')) {
-      paintObserver = new PerformanceObserver(list => {
-        const first = list.getEntriesByName('first-contentful-paint')[0];
-        if (first) {
-          paintObserver.disconnect();
-          schedule(first.startTime);
-        }
-      });
-      paintObserver.observe({type:'paint', buffered:true});
-    }
-    requestAnimationFrame(now => schedule(performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? now));
-  }
+  controls();
 })();

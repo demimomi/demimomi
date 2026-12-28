@@ -125,11 +125,21 @@
 .detour-controls button:hover {color:#ffda96}
 .detour-controls svg {fill:currentColor}
 .detour-transcript {position:absolute!important;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-.detour-controls #detour-switch svg {color:var(--gold)}
+.hero-copy:not(.show-detour) #detour-switch {min-height:44px;gap:.6rem;padding:0}
+#detour-switch svg {
+  width:58px;height:40px;padding:9px 18px;
+  background:#ff0033;color:white;border-radius:11px;
+  box-shadow:0 3px 14px #0004;
+  transition:transform .2s ease,background .2s ease;
+}
+#detour-switch:is(:hover,:focus-visible) svg {background:#f00;transform:scale(1.06)}
+@media(max-width:1100px){
+  #detour-switch svg {width:46px;height:32px;padding:6px 13px;border-radius:9px}
+}
 .hero-copy:not(.show-detour) #detour-pause,.show-detour #detour-switch svg {display:none}
 .show-detour #detour-switch::before {content:"";width:1px;height:12px;margin-right:8px;background:#f2dfbd56}
 .show-detour .detour-bar > span {display:flex}
-@media (max-width:960px) {
+@media (max-width:1100px) {
   .detour-bar > span {font-size:.62rem;letter-spacing:.16em;gap:.5rem}
   .detour-bar > span::before {width:24px}
   .hero-copy:not(.show-detour) #detour-switch span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -149,7 +159,7 @@
   .detour-controls {top:.48rem;right:-.22rem}
   .detour-controls button {min-height:38px;font-size:.71rem}
 }
-@media (max-width:370px) {
+@media (max-width:355px) {
   .detour-bar > span::before {display:none}
   .detour-bar > span {letter-spacing:.11em}
   .hero-copy:not(.show-detour) .detour-controls {top:-2.2rem}
