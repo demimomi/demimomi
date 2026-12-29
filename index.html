@@ -1110,8 +1110,8 @@
   <link rel="stylesheet" href="assets/golden-butterflies.css?v=3">
   <script defer src="assets/golden-butterflies.js?v=3"></script>
   <link rel="stylesheet" href="./assets/sol/scene.css?v=sol-nyah-1">
-  <link rel="stylesheet" href="assets/detour/film.css?v=manual1">
-  <script defer src="assets/detour/film.js?v=manual1"></script>
+  <link rel="stylesheet" href="assets/detour/film.css?v=play2">
+  <script defer src="assets/detour/film.js?v=play2"></script>
   <script defer src="./sol-blender.js?v=sol-nyah-1"></script>
 </head>
 <body>
@@ -1205,15 +1205,14 @@
             <button type="button" id="detour-pause" aria-label="短編を一時停止" aria-controls="detour-film">
               <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 3h3.4v14H5zm6.6 0H15v14h-3.4z"/></svg>
             </button>
-            <button type="button" id="detour-switch" aria-describedby="detour-story" aria-controls="detour-film hero-title">
-              <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 2.5 17 10 5 17.5z"/></svg>
-              <span>短編を再生</span>
-            </button>
           </div>
         </div>
         <div class="hero-actions">
           <a class="button primary" href="#projects">プロジェクトを見る <span aria-hidden="true">↓</span></a>
-          <a class="button secondary" href="https://huggingface.co/demimomi" target="_blank" rel="noopener noreferrer">Research Profile ↗</a>
+          <button type="button" id="detour-switch" aria-describedby="detour-story" aria-controls="detour-film hero-title">
+            <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 2.5 17 10 5 17.5z"/></svg>
+            <span>再生</span>
+          </button>
         </div>
       </div>
 

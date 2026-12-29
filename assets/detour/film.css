@@ -106,7 +106,7 @@
   align-items:center;
   gap:.24rem;
 }
-.detour-controls button {
+.detour-controls button, #detour-switch {
   background:none;
   border:none;
   display:inline-flex;
@@ -123,9 +123,9 @@
   border-radius:4px;
 }
 .detour-controls button:hover {color:#ffda96}
-.detour-controls svg {fill:currentColor}
+.detour-controls svg, #detour-switch svg {fill:currentColor}
 .detour-transcript {position:absolute!important;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-.hero-copy:not(.show-detour) #detour-switch {min-height:44px;gap:.6rem;padding:0}
+.hero-copy:not(.show-detour) #detour-switch {min-height:44px;gap:.6rem;padding:0 .3rem;color:rgba(234,227,213,.72)}
 #detour-switch svg {
   width:58px;height:40px;padding:9px 18px;
   background:#ff0033;color:white;border-radius:11px;
@@ -137,12 +137,13 @@
   #detour-switch svg {width:46px;height:32px;padding:6px 13px;border-radius:9px}
 }
 .hero-copy:not(.show-detour) #detour-pause,.show-detour #detour-switch svg {display:none}
-.show-detour #detour-switch::before {content:"";width:1px;height:12px;margin-right:8px;background:#f2dfbd56}
+.show-detour #detour-switch {border:1px solid var(--line-strong);border-radius:999px;padding:0 1.4rem}
+#detour-switch:hover span {color:#ffda96}
 .show-detour .detour-bar > span {display:flex}
 @media (max-width:1100px) {
   .detour-bar > span {font-size:.62rem;letter-spacing:.16em;gap:.5rem}
   .detour-bar > span::before {width:24px}
-  .hero-copy:not(.show-detour) #detour-switch span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+
 }
 @media (max-width:760px) {
   /* In the stacked layout put the film above the sun, leaving the bio below. */
@@ -162,6 +163,6 @@
 @media (max-width:355px) {
   .detour-bar > span::before {display:none}
   .detour-bar > span {letter-spacing:.11em}
-  .hero-copy:not(.show-detour) .detour-controls {top:-2.2rem}
+
   .detour-subtitles {letter-spacing:0;font-size:.86rem}
 }

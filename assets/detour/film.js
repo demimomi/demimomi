@@ -42,7 +42,7 @@
   }
   function controls() {
     const show = playing();
-    toggle.querySelector('span').textContent = show ? '次元' : '短編を再生';
+    toggle.querySelector('span').textContent = show ? '次元' : '再生';
     toggle.setAttribute('aria-label', show ? '次元に戻る' : '短編「最短経路を外れました」を再生');
     pause.setAttribute('aria-label', held ? '短編を再開' : '短編を一時停止');
     pause.querySelector('path').setAttribute('d', held ?
@@ -90,7 +90,13 @@
     controls();
     sync();
   });
-  toggle.addEventListener('click', () => playing() ? bio() : start());
+  toggle.addEventListener('click', () => {
+    if (playing()) return bio();
+    start();
+    if (matchMedia('(max-width: 760px)').matches) {
+      document.getElementById('top').scrollIntoView({block:'start'});
+    }
+  });
   replay.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     toggle.focus({preventScroll:true});
