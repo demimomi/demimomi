@@ -28,7 +28,11 @@
 .hero-copy.show-detour .detour-stage {opacity:1}
 .detour-frame {
   position:absolute;
-  inset:-3.5% -7% 0;
+  /* Preserve the two sides of the shore when the text column is tall. */
+  inset:-3.5% auto auto -7%;
+  width:114%;
+  aspect-ratio:4/3;
+  max-height:103.5%;
   overflow:hidden;
   mask-image:linear-gradient(90deg,transparent,#0004 4%,#000e 12%,#000 18% 82%,#000e 88%,#0004 96%,transparent),
              linear-gradient(transparent,#0003 4%,#000e 13%,#000 17% 68%,#000b 80%,transparent 98%),
@@ -153,7 +157,7 @@
   }
   .hero-copy.show-detour .detour-stage {min-height:min(75vw,460px)}
   .hero-copy.show-detour .hero-lead {opacity:1;user-select:auto}
-  .detour-frame {inset:-2% -5% 0}
+  .detour-frame {inset:-2% auto auto -5%;width:110%;max-height:102%}
   .detour-subtitles {font-size:clamp(.89rem,4.1vw,1.27rem);bottom:1.7rem;letter-spacing:.035em}
   .detour-subtitles [lang="en"] {font-size:clamp(.66rem,2.7vw,.79rem);letter-spacing:.015em}
   .detour-track {bottom:.82rem}

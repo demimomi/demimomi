@@ -18,7 +18,7 @@
     [6.4, 12.05, '路地裏の猫に、別案があった。', 'A cat in the alley had other plans.'],
     [12.7, 18.88, '終電が、天の川を渡っていく。', 'The last train crossed the Milky Way.'],
     [19.55, 22.68, '「目的地に到着しました」', '“You’ve reached your destination.”'],
-    [23.05, 26.92, '太陽は、今日も半熟だった。', 'Another sunrise, sunny side up.']
+    [23.05, 26.92, '太陽は、今日も半熟(Demi)だった。', 'Another sunrise, sunny side up.']
   ];
   let last, animation;
   let wanted = false, held = false, visible = false;
