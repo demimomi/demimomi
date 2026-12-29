@@ -1,0 +1,59 @@
+/* 阿迦奢、44秒。 The canvas stays in the hero's coordinate system. */
+@media (min-width:761px) {
+  .hero-copy {display:grid;grid-template-columns:minmax(0,1fr)}
+}
+.hero-copy .hero-actions {min-height:48px;align-items:center}
+#entropy {
+  position:absolute;
+  z-index:2;
+  top:0;
+  left:50%;
+  width:100vw;
+  height:100%;
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+#entropy-control {
+  position:relative;
+  display:grid;
+  place-items:center;
+  padding:0;
+  width:48px;
+  height:48px;
+  border:0;
+  border-radius:50%;
+  cursor:pointer;
+  touch-action:manipulation;
+  color:#f4d495;
+  background:radial-gradient(circle at 36% 28%,#30271d,#0e0e0f 75%);
+  box-shadow:0 0 18px #e9af4920;
+  transition:color .2s,box-shadow .24s;
+}
+#entropy-control[hidden], #entropy[hidden],
+#entropy-control :is(.stop,.remaining),
+.dissolving #entropy-control .reprise {display:none}
+.dissolving #entropy-control :is(.stop,.remaining) {display:block}
+#entropy-control .stop {filter:drop-shadow(0 0 3px #ffc05977)}
+#entropy-control:is(:hover,:focus-visible) {color:#fff0c5;box-shadow:0 0 26px #ffb44555}
+#entropy-control:active svg {transform:scale(.93)}
+/* Keep the button in reach when the original action row falls below the fold. */
+.dissolving #entropy-control.at-edge {
+  position:fixed;
+  right:max(4vw,env(safe-area-inset-right));
+  top:calc(var(--header-h) + 1.45rem);
+}
+#top.dissolving :is(.hero-copy,.hero-system) {
+  opacity:1;
+  transform:none;
+  transition:none;
+}
+#top.dissolving .hero-copy > :not(.hero-actions),
+#top.dissolving :is(.earth-name,.hero-accent,.solar-precession,.solar-core,.solar-static),
+#heroSystem[data-sol-rest] * {animation-play-state:paused}
+#top.dissolving .solar-core {transform:none;transition:none}
+#top.dissolving .solar-static {opacity:0;visibility:hidden}
+#top.dissolving .solar-core.sol-ready::before {opacity:1}
+#top.dissolving .solar-core.sol-ready::after {opacity:0}
+@media (forced-colors:active) {
+  #entropy-control {border:1px solid ButtonText}
+}

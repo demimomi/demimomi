@@ -320,7 +320,8 @@
 
   function tick(now) {
     const dt = last===undefined ? 0 : Math.min(.08,(now-last)/1000);
-    if (dt>=.015 || last===undefined) {
+    const step = host.parentElement.classList.contains('dissolving') ? .039 : .015;
+    if (dt>=step || last===undefined) {
       last=now; t+=dt;
       const damping = 1-Math.exp(-6*dt);
       ax += (wantX+.058*sin(t*.23)-ax)*damping;
@@ -334,7 +335,7 @@
   function sync() {
     cancelAnimationFrame(frame);
     last=undefined;
-    const running=visible && !document.hidden && !motion.matches;
+    const running=visible && !document.hidden && !motion.matches && !host.hasAttribute('data-sol-rest');
     host.classList.toggle('sol-active',running);
     syncDance(running);
     if (running) frame=requestAnimationFrame(tick);
@@ -353,6 +354,8 @@
       visible=entry.isIntersecting;sync();
     },{rootMargin:'40px'}).observe(host);
     document.addEventListener('visibilitychange',sync);
+    // Stop the original sky, corona and video while the intro replaces them.
+    host.addEventListener('sol-visibility',sync);
     motion.addEventListener('change',sync);
     window.addEventListener('pointermove',e=>{
       if (!visible || motion.matches || e.pointerType==='touch') return;
