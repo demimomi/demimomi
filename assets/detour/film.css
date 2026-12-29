@@ -125,14 +125,14 @@
 .detour-controls button:hover {color:#ffda96}
 .detour-controls svg, #detour-switch svg {fill:currentColor}
 .detour-transcript {position:absolute!important;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-.hero-copy:not(.show-detour) #detour-switch {min-height:44px;gap:.6rem;padding:0 .3rem;color:rgba(234,227,213,.72)}
+.hero-copy:not(.show-detour) #detour-switch {min-height:44px;gap:.6rem;padding:0;color:rgba(234,227,213,.72)}
 #detour-switch svg {
   width:58px;height:40px;padding:9px 18px;
-  background:#ff0033;color:white;border-radius:11px;
+  background:linear-gradient(114deg,#f6e2b7,#e4c582 75%,#dfb978);color:#141711;border-radius:11px;
   box-shadow:0 3px 14px #0004;
   transition:transform .2s ease,background .2s ease;
 }
-#detour-switch:is(:hover,:focus-visible) svg {background:#f00;transform:scale(1.06)}
+#detour-switch:is(:hover,:focus-visible) svg {filter:brightness(1.08);transform:scale(1.06)}
 @media(max-width:1100px){
   #detour-switch svg {width:46px;height:32px;padding:6px 13px;border-radius:9px}
 }
