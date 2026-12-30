@@ -28,7 +28,8 @@ button.primary:is(:focus-visible,:hover):not(:disabled){color:#081627;background
 button.primary:focus-visible{box-shadow:inset 0 0 0 3px white;outline:none}
 .mast,.tools,.brand,.title-foot,#place,.timecode,.nameRow,.callsign,.kicker,.explore-controls,.pack,#saving,.hints{display:flex;align-items:center}
 .mast{z-index:3;justify-content:space-between;position:relative}
-[data-mode=title] .mast{position:absolute;top:var(--top);left:var(--side);right:var(--side)}
+[data-mode=title] .mast{position:absolute;top:var(--top);left:var(--side);right:var(--side);pointer-events:none}
+[data-mode=title] .mast :is(a,button){pointer-events:auto}
 .brand{text-decoration:none;gap:12px;font-size:clamp(14px,1.15vw,20px);font-weight:900;letter-spacing:.17em;text-shadow:0 2px 5px #000}
 .brand img{width:1.75em;filter:drop-shadow(0 1px 4px #050a1990)}
 .tools{gap:10px}
@@ -57,11 +58,45 @@ button.primary:focus-visible{box-shadow:inset 0 0 0 3px white;outline:none}
  content:'';position:absolute;left:71.5%;top:1.9%;translate:-50% 0;width:18.35%;aspect-ratio:1;
  background:url(lunar-grin.webp) center/contain no-repeat
 }
+/* The moon and its speech bubble are a single link above the non-interactive scenery. */
+.moon-report{
+ position:absolute;left:71.5%;top:19.7%;translate:-50% -50%;width:16.8%;aspect-ratio:1;
+ pointer-events:auto;border-radius:50%;text-decoration:none;cursor:pointer;transition:box-shadow .2s
+}
+.moon-report::after{content:'';position:absolute;inset:60% -6% 10%}
 .moon-date{
- left:71.5%;top:26%;font-size:max(10px,1.12cqw);line-height:1.14;letter-spacing:.035em;
+ left:50%;top:71.1%;font-size:max(10px,1.12cqw);line-height:1.14;letter-spacing:.035em;
  color:#291428;text-shadow:0 1px #fff9aa,0 0 .2em #ffed88,0 0 .4em #ffe777
 }
 .moon-date span{display:block;font-size:.94em;letter-spacing:0}
+.report-callout{
+ --bubble:#07142a;position:absolute;right:calc(100% + 14px);top:40%;translate:0 -50%;
+ display:flex;align-items:center;gap:.85em;padding:.56em .9em;min-height:44px;white-space:nowrap;
+ font:800 clamp(14px,1.06cqw,19px)/1.4 var(--jp);color:var(--paper);letter-spacing:.04em;
+ background:var(--bubble);border:2px solid var(--sun);border-radius:4px;box-shadow:0 4px #020818bb
+}
+.report-callout::before{
+ content:'';position:absolute;right:-8px;top:50%;width:12px;height:12px;translate:0 -50%;
+ background:var(--bubble);border:solid var(--sun);border-width:2px 2px 0 0;rotate:45deg
+}
+.report-callout::after{content:'';position:absolute;inset:0 -22px 0 100%}
+.report-callout small{display:block;color:var(--sun);font:700 .74em/1.6 var(--code);letter-spacing:.045em}
+.report-callout svg{width:1.12em;height:1.12em;flex:none;color:var(--sun);animation:report-hint 4.8s steps(2) 3}
+@keyframes report-hint{0%,12%,24%,100%{translate:0}6%,18%{translate:2px -2px}}
+.moon-report:is(:hover,:focus-visible,:active){box-shadow:0 0 0 2px #fff7bf,0 0 26px 6px #ffb71e88}
+.moon-report:is(:hover,:focus-visible,:active) .report-callout{--bubble:var(--sun);color:var(--black)}
+.moon-report:is(:hover,:focus-visible,:active) :is(small,svg){color:inherit}
+.moon-report:focus-visible{outline:3px solid var(--ice);outline-offset:5px;background:transparent}
+@media (max-width:1150px), (max-aspect-ratio:4/5){
+ .report-callout{top:100%;right:59%;translate:0;font-size:13px;gap:.55em;padding:.48em .72em}
+ .report-callout::before{top:-8px;right:13%;translate:0;rotate:-45deg}
+ .report-callout::after{inset:-16px 0 100% 45%}
+}
+@media (max-height:600px) and (orientation:landscape){
+ .report-callout{top:44%;right:calc(100% + 12px);translate:0 -50%;font-size:12px;gap:.5em;padding:.4em .6em}
+ .report-callout::before{top:50%;right:-8px;translate:0 -50%;rotate:45deg}
+ .report-callout::after{inset:0 -22px 0 100%}
+}
 @container (width < 840px){
  .moon-date{scale:.9 1;letter-spacing:0}
 }
