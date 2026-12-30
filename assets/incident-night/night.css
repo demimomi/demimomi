@@ -40,7 +40,23 @@ button.primary:focus-visible{box-shadow:inset 0 0 0 3px white;outline:none}
 .tools button:hover,#talk:hover,#directions button:hover,#interact:hover,.ghost:hover,.back:hover,.close:hover{border-color:var(--sun);background:#192e47}
 #title{--w:min(41vw,72vh);--art:max(100vw,150svh);position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:center;padding:calc(var(--top) + 66px) 0 calc(9vh + 18px);overflow:hidden}
 .panorama,#sky,#title:after{position:absolute;inset:0;pointer-events:none}
-.panorama{z-index:-3;background:#060e20 url(skyline.webp) 66% 32%/cover no-repeat}
+/* Keep both inscriptions in the coordinate system of the 1672 × 941 artwork. */
+.panorama{z-index:-3;container-type:size;overflow:hidden;--x:66%;--y:32%}
+.skyline{
+ position:absolute;left:var(--x);top:var(--y);translate:calc(-1 * var(--x)) calc(-1 * var(--y));
+ width:max(100cqw,100cqh * 1672 / 941);aspect-ratio:1672/941;container-type:inline-size;
+ background:#060e20 url(skyline.webp) center/100% 100% no-repeat
+}
+.jacket-date,.moon-date{position:absolute;translate:-50% -50%;text-align:center;font-weight:900;white-space:nowrap}
+.jacket-date{
+ left:74.95%;top:51.4%;font-size:max(10px,1.24cqw);line-height:1.35;letter-spacing:.035em;
+ color:#ffe589;background:#0b101c;padding:0 .42em;border:1px solid #f4af33;box-shadow:0 .13em #321523
+}
+.moon-date{
+ left:71.5%;top:19.7%;font-size:max(12px,1.78cqw);line-height:1.25;letter-spacing:.09em;
+ color:#291428;text-shadow:0 1px #fff9aa,0 0 .22em #ffed88
+}
+.moon-date span{display:block;font-size:.93em;letter-spacing:.015em}
 #title:after{content:'';z-index:-2;background:linear-gradient(90deg,rgba(2,7,20,.33),#020a1d33 34%,transparent 64%),linear-gradient(0deg,#030919d6,transparent 14%,transparent 90%,#040b1a2b)}
 #sky{width:100%;height:100%;z-index:-1}
 .title-main{margin-left:7.6vw;width:var(--w);position:relative;padding:0 0 2vh;animation:enter .6s both}
@@ -82,13 +98,14 @@ h1{font-size:1rem;line-height:1}
 #pet{position:absolute;width:7%;height:14%;left:78.8%;top:70%;cursor:help}
 #pet span:not(:empty){position:absolute;bottom:100%;background:#071122ef;border:1px solid var(--sun);font-size:13px;letter-spacing:.03em;color:var(--sun);white-space:nowrap;padding:8px 14px;animation:enter .2s both}
 noscript{background:var(--black);position:fixed;bottom:0;width:100%;padding:1em}
-@media(min-aspect-ratio:2/1) and (min-width:901px){
- .panorama{background-size:auto 118%;background-position:right 32%;mask-image:linear-gradient(90deg,transparent calc(100% - 207vh),black calc(100% - 151vh))}
+@media(min-aspect-ratio:2/1) and (min-width:901px) and (min-height:601px){
+ .panorama{--x:100%;mask-image:linear-gradient(90deg,transparent calc(100% - 207vh),black calc(100% - 151vh))}
+ .skyline{width:calc(118cqh * 1672 / 941)}
  #title{background:radial-gradient(at 27% 54%,#112647,#030919);padding-left:max(0px,(100vw - 216vh)/2)}
 }
 @media(max-aspect-ratio:3/2) and (min-width:701px){
  #title{--w:min(47vw,65vh)}
- .panorama{background-position:61% 34%}
+ .panorama{--x:61%;--y:34%}
  .title-main{margin-left:6vw}
 }
 @media(max-width:700px) and (orientation:portrait), (max-aspect-ratio:4/5){
@@ -100,7 +117,7 @@ noscript{background:var(--black);position:fixed;bottom:0;width:100%;padding:1em}
  .tools button:not(:last-child,:has(i:only-child)){padding:0 10px}
  #sound span{display:none}
  #title,#title.saved{--w:min(82vw,48vh);padding:calc(var(--top) + 43px) 0 max(73px,calc(env(safe-area-inset-bottom) + 65px));align-items:end;min-height:100svh}
- .panorama{bottom:auto;height:64%;background-size:cover;background-position:83% 50%}
+ .panorama{bottom:auto;height:64%;--x:83%;--y:50%}
  #title:after{background:linear-gradient(0deg,#050e20 0,#050e20 36%,#050e2091 46%,transparent 56%,transparent 85%,#03091a95),linear-gradient(90deg,#02071661,transparent 70%)}
  .title-main{margin:0 auto;padding:0;width:min(86vw,50vh)}
  .title-overline{font-size:10px;gap:.85em;margin-bottom:10px}
@@ -713,7 +730,13 @@ details dd{margin:5px 0 12px;color:var(--pale)}
 #directions button,#interact,.action{touch-action:manipulation}
 @media (orientation:landscape) and (max-height:600px){
  .title-foot .timecode{display:none}
- #title .panorama{background-size:cover;background-position:65% 38%}
+ #title .panorama{--x:65%;--y:38%}
 }
 @media(max-width:620px) and (min-width:601px){#side .bag{font-size:11px}}
 
+@media (orientation:portrait) and (max-height:700px){
+ .moon-date{top:23%}
+}
+@media (min-aspect-ratio:2/1) and (max-height:600px){
+ #title .panorama{--y:25%}
+}
