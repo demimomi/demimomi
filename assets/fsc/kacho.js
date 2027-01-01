@@ -411,6 +411,12 @@
       g.addColorStop(0,'#fffdf139');g.addColorStop(1,'#fff9e500');
       c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r);c.restore();
     }
+    // Feather the moving strip over the mountains and the stroke of ink.
+    const edges=c.createLinearGradient(0,0,640,0);
+    edges.addColorStop(0,'transparent');edges.addColorStop(.19,'#000');
+    edges.addColorStop(.81,'#000');edges.addColorStop(1,'transparent');
+    c.globalCompositeOperation='destination-in';
+    c.fillStyle=edges;c.fillRect(0,0,640,104);
     return band;
   }
 
@@ -510,7 +516,22 @@
         const end=-1.16+tau*smooth(9.65,18.38,t);
         const start=-1.16+(tau-.14)*smooth(29.7,37.3,t);
         const s=r*1.95;
-        c.beginPath();c.moveTo(0,0);c.arc(0,0,2.41*r,start,end);c.closePath();c.clip();
+        // Let the middle bristles lead the outer ones as the brush lifts.
+        function tip(a,reverse) {
+          const x=cos(a),y=sin(a);
+          for(let j=0;j<=48;j++){
+            const u=(reverse?24-j:j-24)/24;
+            const d=r*(1.58+.38*u);
+            const fringe=.017*sin(j*47.2)+.012*cos(j*6.78);
+            const v=r*(.029-.134*u*u+.047*u+fringe);
+            c.lineTo(d*x-v*y,d*y+v*x);
+          }
+        }
+        c.beginPath();c.moveTo(0,0);
+        if(t>29.7)tip(start,false);
+        c.arc(0,0,2.41*r,start,end);
+        if(t<18.38)tip(end,true);
+        c.closePath();c.clip();
         c.globalAlpha=.95*span(t,9.7,12,29,36.6);
         c.drawImage(prints.seal,-s,-s,2*s,2*s);
       }
