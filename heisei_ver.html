@@ -922,7 +922,7 @@
                           <div class="code-window">
                             <div class="code-title">★ ひとこと掲示板 ★<span>書き込みプレビュー</span></div>
                             <div class="osi-post">
-                              <b>ちょっと早いけど</b>　<span>投稿者：<strong>みけ</strong></span><br>
+                              <b>ちょっと早いけど</b>　<span>投稿者：<strong>Yuki</strong></span><br>
                               今年もキリ番、踏めませんでした（笑）<br>
                               <span id="osi-greeting">よいお年を～(^^)/</span>
                             </div>
@@ -955,7 +955,7 @@
                                   <path fill="#354058" d="M21 28h12v1H21zM28 21h4v1h-4z"/>
                                   <path fill="#15841e" d="M5 27h3v2H5z"/>
                                 </svg>
-                                みけのパソコン
+                                Yukiのパソコン
                               </span>
                               <span class="osi-server">
                                 <svg viewBox="0 0 42 36" shape-rendering="crispEdges">
@@ -997,7 +997,7 @@
                             <div class="code-title">★ ひとこと掲示板 ★<span>返信が１件あります</span></div>
                             <div class="osi-post">
                               <b>Re: ちょっと早いけど</b>　<span>投稿者：<strong>管理人</strong></span><br>
-                              みけさん、ごめん！　<span>さっき自分で踏んじゃいました(^^ゞ</span><br>
+                              Yukiさん、ごめん！　<span>さっき自分で踏んじゃいました(^^ゞ</span><br>
                               来年もまた遊びに来てね。<span>よいお年を～(^^)/</span>
                             </div>
                           </div>
@@ -1217,13 +1217,13 @@ model = AutoModel.from_pretrained(
         if (!back) route.push({ phase: "reply", x: 1, y: 0, ms: 1450 });
       }
       const captions = {
-        "out-down": "投稿　みけから送信 ↓",
-        "out-wire": "みけ → 掲示板",
+        "out-down": "投稿　Yukiから送信 ↓",
+        "out-wire": "Yuki → 掲示板",
         "out-up": "投稿　掲示板で受信 ↑",
         "reply": "管理人が返信中…",
         "back-down": "返信　掲示板から送信 ↓",
-        "back-wire": "掲示板 → みけ",
-        "back-up": "返信　みけが受信 ↑"
+        "back-wire": "掲示板 → Yuki",
+        "back-up": "返信　Yukiが受信 ↑"
       };
       let index = -1, elapsed = 0, last = 0, request = 0, paused = false;
 
@@ -1245,14 +1245,14 @@ model = AutoModel.from_pretrained(
         let title, note;
         if (phase === "reply") {
           title = "★ 掲示板に到着 ★";
-          note = "管理人「おっ、みけさんだ。お返事、お返事っと…」";
+          note = "管理人「おっ、Yukiさんだ。お返事、お返事っと…」";
         } else if (y === 7) {
           title = back ? "← 返信を運んでいます" : "投稿を運んでいます →";
           note = "０と１の信号が回線を渡ります。";
         } else {
           title = "第" + (7 - y) + "層　" + layer.querySelector("strong").lastChild.textContent;
           note = phase.endsWith("up") ? receive[y] : layer.querySelector("span").textContent;
-          if (back && y === 0) note = x ? "掲示板が管理人の返信を送り出します。" : "みけさんのブラウザに返信が届きました！";
+          if (back && y === 0) note = x ? "掲示板が管理人の返信を送り出します。" : "Yukiさんのブラウザに返信が届きました！";
         }
         find(".osi-info b").textContent = title;
         find(".osi-info span").textContent = note;
