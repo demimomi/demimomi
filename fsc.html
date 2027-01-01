@@ -456,6 +456,8 @@ footer { width: min(calc(100% - var(--gutter)*2),var(--max)); min-height: 99px; 
 
 </style>
 
+<link rel="stylesheet" href="assets/fsc/kacho.css?v=1">
+<script defer src="assets/fsc/kacho.js?v=1"></script>
 </head>
 <body>
 <div aria-hidden="true" class="scroll-progress" id="scrollProgress"></div>
@@ -573,6 +575,20 @@ footer { width: min(calc(100% - var(--gutter)*2),var(--max)); min-height: 99px; 
 <div aria-hidden="true" class="garden-hint"><svg viewBox="0 0 34 14" stroke="currentColor" stroke-width="1" fill="none"><path d="M6 2L1 7l5 5M1 7h10m12 0h10L28 2m5 5-5 5"/><circle cx="17" cy="7" r="3"/></svg><span>左右にドラッグ</span></div>
 <div class="hero-coordinate">TOKYO / EARTH / HUMAN</div>
 <button aria-label="アニメーションを一時停止" aria-pressed="false" class="motion-control" hidden="" id="motionControl" title="アニメーションを一時停止" type="button"><svg aria-hidden="true" viewbox="0 0 16 16"><g class="pause-shape" fill="currentColor"><path d="M4 2h2v12H4zm6 0h2v12h-2z"></path></g><path class="play-shape" d="M4 2l10 6-10 6z" fill="currentColor"></path></svg></button></div>
+<div id="kacho-stage" hidden aria-hidden="true">
+  <img id="kacho-painting" alt="" decoding="async" draggable="false">
+  <canvas id="kacho-ink" width="1" height="1"></canvas>
+</div>
+<button type="button" id="kacho-toggle" hidden aria-controls="kacho-stage" aria-label="花鳥風月の44秒を再演">
+  <svg viewBox="0 0 48 48" width="46" height="46" fill="none" aria-hidden="true">
+    <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-opacity=".3"/>
+    <circle class="time" cx="24" cy="24" r="21" stroke="#99743d" stroke-width="1.6" pathLength="1"
+      stroke-dasharray="1 1" stroke-linecap="round" transform="rotate(-90 24 24)"/>
+    <rect class="stop" x="18" y="18" width="12" height="12" rx="1.6" fill="currentColor"/>
+    <path class="again" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+      d="M16 21a8.5 8.5 0 1 1 1 8 M16 15v6h6"/>
+  </svg>
+</button>
 </section>
 <div aria-hidden="true" class="signal-strip">
 <div class="signal-window">
@@ -1115,7 +1131,7 @@ model = AutoModel.<span class="tok-fn">from_pretrained</span>(
   }
 
   const refreshStudies = paperStudies();
-  const shouldRun = () => !paused && inView && !document.hidden;
+  const shouldRun = () => !paused && inView && !document.hidden && !hero.hasAttribute('data-kacho-still');
   const art = hero.querySelector('.art-frame');
   const proof = art.querySelector('.garden-print');
   const printable = new Promise(resolve => {
@@ -1195,6 +1211,8 @@ model = AutoModel.<span class="tok-fn">from_pretrained</span>(
     if (shouldRun() && !frameId) { lastTime = 0; frameId = requestAnimationFrame(loop); }
     else if (!shouldRun() && frameId) { cancelAnimationFrame(frameId); frameId = 0; lastTime = 0; }
   }
+  // One final garden frame at the hand-off. Keep the visitor's pause state.
+  hero.addEventListener('kacho:exposure', syncAnimation);
   pause.hidden = false;
   pause.addEventListener('click', () => { paused = !paused; syncAnimation(); });
   if (reduced.addEventListener) reduced.addEventListener('change', () => {

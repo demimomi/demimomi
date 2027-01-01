@@ -1,0 +1,55 @@
+/* 花鳥風月 — ink, paper and water share the garden's page coordinates. */
+#kacho-stage {
+  position:absolute;
+  top:var(--header-h);
+  left:50%;
+  transform:translateX(-50%);
+  width:100vw;
+  height:calc(min(100%,100svh) - var(--header-h));
+  z-index:6;
+  pointer-events:none;
+  overflow:hidden;
+  isolation:isolate;
+}
+#kacho-stage > * {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  user-select:none;
+}
+#kacho-painting {opacity:0}
+#kacho-toggle {
+  position:absolute;
+  top:calc(var(--header-h) + clamp(17px,3.3svh,34px));
+  right:0;
+  z-index:9;
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  background:#f6f4ebdf;
+  color:#2f493d;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  touch-action:manipulation;
+}
+#kacho-toggle:is(:hover,:focus-visible) {background:#fffaf0;color:#8c542c}
+#kacho-toggle:active svg {transform:scale(.94)}
+#kacho-toggle :is(.stop,.time),.kacho #kacho-toggle .again {display:none}
+.kacho #kacho-toggle :is(.stop,.time) {display:block}
+#top.kacho > .reveal {opacity:1;transform:none;transition:none}
+#top.kacho .motion-control {visibility:hidden}
+#top.kacho .hero-system {pointer-events:none}
+#top.kacho .slow-orbit {animation-play-state:paused}
+@media(max-width:640px) {
+  #kacho-toggle {top:calc(var(--header-h) + 1.75rem)}
+}
+@media print {
+  #kacho-stage,#kacho-toggle {display:none!important}
+}
+@media(forced-colors:active) {
+  #kacho-toggle {border:1px solid ButtonText}
+}
