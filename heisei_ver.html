@@ -335,6 +335,62 @@
       text-align: left;
       white-space: nowrap;
     }
+
+    .news-table .osi-news { padding: 0; }
+    .osi-news summary {
+      display: grid;
+      grid-template-columns: 102px 1fr;
+      cursor: pointer;
+    }
+    .osi-news summary::-webkit-details-marker { display: none; }
+    .osi-news summary > * { padding: 5px 7px; }
+    .osi-news time {
+      display: grid;
+      align-content: center;
+      border-right: 1px solid #888;
+      background: #e7e7e7;
+      color: #333;
+      font-weight: bold;
+    }
+    .osi-news time small { color: var(--navy); }
+    .osi-news summary strong { color: var(--blue); text-decoration: underline; }
+    .osi-news summary > span::before { content: "▶ "; color: var(--blue); }
+    .osi-news details[open] summary > span::before { content: "▼ "; }
+    .osi-news summary:hover strong,
+    .osi-news summary:focus-visible strong { color: var(--red); background: var(--yellow); }
+    .osi-news article { padding: 0 8px 6px; scroll-margin-top: 11em; }
+    .osi-news .code-window { margin: 4px 0 8px; }
+    .osi-post { margin: 3px; padding: 5px 8px; border: 2px inset #eee; background: #ffffdd; }
+    .osi-post b { color: #800000; }
+    .osi-post strong { color: #006040; }
+    .osi-post span, .osi-news .osi-subject { display: inline-block; }
+    .osi-news p { margin: 6px 0; }
+    .osi-layers { margin: 0; padding: 0; list-style: none; border: 1px solid #7793b4; }
+    .osi-layers li {
+      display: grid;
+      grid-template-columns: 14em 1fr;
+      align-items: center;
+      gap: 0 6px;
+      padding: 4px 6px;
+    }
+    .osi-layers li:nth-child(odd) { background: #eaf3ff; }
+    .osi-layers strong { color: var(--navy); }
+    .osi-layers b {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 0 4px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+    }
+    @media (max-width: 740px) {
+      .osi-layers li { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .osi-news summary { grid-template-columns: 1fr; }
+      .osi-news time { display: block; border: 0; border-bottom: 1px solid #888; }
+    }
+
     .profile-table th {
       width: 125px;
       color: #000080;
@@ -687,6 +743,49 @@
               <h2>What's New - 更新履歴</h2>
               <table class="news-table">
                 <tbody>
+                  <tr>
+                    <td colspan="2" class="osi-news">
+                      <details>
+                        <summary>
+                          <time datetime="2026-12-26">2026.12.26<small>（土）</small></time>
+                          <span>
+                            <strong>OSI参照モデル</strong>　<span class="osi-subject"><strong>「よいお年を」が届くまで</strong> <span class="new">NEW!</span></span><br>
+                            通信のしくみを７つの層に分けて考えます。
+                          </span>
+                        </summary>
+                        <article id="osi" aria-label="掲示板でたどるOSI参照モデルの７層">
+                          <div class="code-window">
+                            <div class="code-title">★ ひとこと掲示板 ★<span>書き込みプレビュー</span></div>
+                            <div class="osi-post">
+                              <b>ちょっと早いけど</b>　<span>投稿者：<strong>みけ</strong></span><br>
+                              今年もキリ番、踏めませんでした（笑）<br>
+                              <span>よいお年を～(^^)/</span>
+                            </div>
+                          </div>
+                          <p>↓［送信］をポチッ。第７層から第１層へ。</p>
+                          <ol class="osi-layers" reversed>
+                            <li><strong><b>第7層</b>アプリケーション層</strong>ブラウザが掲示板に投稿を依頼します。</li>
+                            <li><strong><b>第6層</b>プレゼンテーション層</strong>日本語も顔文字も、共通の形式で表します。</li>
+                            <li><strong><b>第5層</b>セッション層</strong>対話の開始・進行・終了を管理します。</li>
+                            <li><strong><b>第4層</b>トランスポート層</strong>TCPは再送で抜けを補い、順に届けます。</li>
+                            <li><strong><b>第3層</b>ネットワーク層</strong>宛先のIPアドレスをもとに経路を選びます。</li>
+                            <li><strong><b>第2層</b>データリンク層</strong>フレームにまとめ、隣の機器へ渡します。</li>
+                            <li><strong><b>第1層</b>物理層</strong>０と１を電気や光、電波で伝えます。</li>
+                          </ol>
+                          <p>↑ 掲示板のサーバーでは第１層から第７層へ。しばらくして、掲示板をのぞくと……</p>
+                          <div class="code-window">
+                            <div class="code-title">★ ひとこと掲示板 ★<span>返信が１件あります</span></div>
+                            <div class="osi-post">
+                              <b>Re: ちょっと早いけど</b>　<span>投稿者：<strong>管理人</strong></span><br>
+                              みけさん、ごめん！　<span>さっき自分で踏んじゃいました(^^ゞ</span><br>
+                              来年もまた遊びに来てね。<span>よいお年を～(^^)/</span>
+                            </div>
+                          </div>
+                          <p class="section-note">※ 実際のWeb通信では、ひとつの仕組みが複数の層の役割を兼ねることもあります。</p>
+                        </article>
+                      </details>
+                    </td>
+                  </tr>
                   <tr id="physical-ai-certificate">
                     <th scope="row">2026.11</th>
                     <td>
