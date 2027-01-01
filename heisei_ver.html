@@ -383,6 +383,171 @@
       color: #fff;
       font-size: 12px;
     }
+    /* The bulletin board doubles as a little dial-up connection window. */
+    #osi [hidden] { display: none; }
+    #osi .osi-console { margin: 6px 0; scroll-margin-block: 8px; }
+    #osi.is-running .osi-console { position: relative; z-index: 46; }
+    .osi-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border: 2px outset #eee;
+      background: var(--silver);
+    }
+    .osi-tools button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 2px 9px;
+      font: inherit;
+      font-weight: bold;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .osi-tools button:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+    .osi-tools [role="status"] {
+      flex: 1;
+      padding: 3px 5px;
+      border: 2px inset #eee;
+      background: #fff;
+      color: var(--navy);
+      font-size: 12px;
+    }
+    .osi-nodes {
+      grid-template-columns: 1fr 1fr;
+      padding: 5px 0;
+      background: #000044;
+      background-image: radial-gradient(#687bae 1px, transparent 1px);
+      background-size: 23px 19px;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      text-shadow: 1px 1px #000;
+    }
+    .osi-nodes > span {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+    .osi-nodes svg { width: 42px; height: 36px; }
+    .osi-screen { fill: #6b93b6; }
+    .is-left .osi-pc, .is-right .osi-server { color: var(--letter); }
+    .is-left .osi-pc .osi-screen, .is-right .osi-server .osi-screen { fill: #7bffab; }
+    .osi-path { position: relative; }
+    .osi-trip { display: none; }
+    .is-running .osi-trip { display: block; }
+    .is-running .osi-nodes { display: grid; }
+    .is-running .osi-path {
+      --step: 30px;
+      background: #142e67;
+      box-shadow: inset 0 0 0 2px #000044;
+    }
+    .is-running .osi-layers { border: 0; }
+    .is-running .osi-layers li {
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      height: var(--step);
+      padding: 1px 3px;
+      background: transparent;
+    }
+    .is-running .osi-layers li > * { display: none; }
+    .is-running .osi-layers li::before,
+    .is-running .osi-layers li::after {
+      content: attr(data-label);
+      box-sizing: border-box;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+      background: #dbeeff;
+      border: 2px outset #eef7ff;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .is-running .osi-layers li::after { background: #dcf5e8; border-color: #ecfff6; color: #104637; }
+    .is-left .osi-layers li.is-current::before,
+    .is-right .osi-layers li.is-current::after {
+      background: var(--letter);
+      border-style: inset;
+      color: transparent;
+    }
+    .osi-wire {
+      box-sizing: border-box;
+      height: var(--step);
+      background: #000044;
+      padding: 0 25%;
+    }
+    .osi-wire::before {
+      content: "";
+      display: block;
+      height: 46%;
+      border: 2px dashed #70f4f0;
+      border-top: 0;
+    }
+    #osi-mail {
+      position: absolute;
+      display: flex;
+      width: max-content;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transform: translate(-50%,-50%);
+      padding: 1px 5px;
+      border: 1px solid #352200;
+      background: var(--letter);
+      color: #381c00;
+      box-shadow: 2px 2px #0006;
+      font-weight: bold;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    #osi.is-running { --letter: #ffff70; }
+    #osi.is-back { --letter: #73ffff; --flap: #eaffff; --envelope: #53d1fc; --paper: #a3ecff; }
+    .is-running #osi-send svg { display: none; }
+    #osi-mail svg, .osi-tools svg { width: 20px; height: 16px; }
+    .osi-info {
+      padding: 4px 7px;
+      border: 2px inset #eee;
+      background: #00142b;
+      color: white;
+      font-size: 12px;
+    }
+    .osi-info b { display: block; color: var(--letter); }
+    .osi-info span { display: block; min-height: 3.1em; }
+    .osi-meter {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 2px;
+      height: 6px;
+      margin: 3px 0 1px;
+    }
+    .osi-meter i { background: #344968; }
+    .osi-meter .lit { background: var(--letter); }
+    @media (min-width: 420px) {
+      .osi-info span { min-height: 1.55em; }
+    }
+    @media (max-width: 410px) {
+      .osi-nodes > span { flex-direction: column; gap: 0; }
+      .osi-tools button { padding-inline: 6px; }
+      .is-running .osi-layers li::before,
+      .is-running .osi-layers li::after, #osi-mail { font-size: 11px; }
+      #osi-mail { gap: 2px; padding-inline: 2px; }
+      #osi-mail svg { width: 16px; }
+    }
+    @media (max-width: 350px) {
+      .is-running .osi-layers li::before,
+      .is-running .osi-layers li::after { font-size: 10px; }
+    }
+    @media (max-height: 410px) {
+      .is-running .osi-path { --step: 26px; }
+      .osi-nodes { padding: 2px 0; }
+      .osi-nodes svg { height: 24px; }
+      #osi-mail { padding-block: 0; }
+    }
     @media (max-width: 740px) {
       .osi-layers li { grid-template-columns: 1fr; }
     }
@@ -759,21 +924,76 @@
                             <div class="osi-post">
                               <b>ちょっと早いけど</b>　<span>投稿者：<strong>みけ</strong></span><br>
                               今年もキリ番、踏めませんでした（笑）<br>
-                              <span>よいお年を～(^^)/</span>
+                              <span id="osi-greeting">よいお年を～(^^)/</span>
                             </div>
                           </div>
-                          <p>↓［送信］をポチッ。第７層から第１層へ。</p>
-                          <ol class="osi-layers" reversed>
-                            <li><strong><b>第7層</b>アプリケーション層</strong>ブラウザが掲示板に投稿を依頼します。</li>
-                            <li><strong><b>第6層</b>プレゼンテーション層</strong>日本語も顔文字も、共通の形式で表します。</li>
-                            <li><strong><b>第5層</b>セッション層</strong>対話の開始・進行・終了を管理します。</li>
-                            <li><strong><b>第4層</b>トランスポート層</strong>TCPは再送で抜けを補い、順に届けます。</li>
-                            <li><strong><b>第3層</b>ネットワーク層</strong>宛先のIPアドレスをもとに経路を選びます。</li>
-                            <li><strong><b>第2層</b>データリンク層</strong>フレームにまとめ、隣の機器へ渡します。</li>
-                            <li><strong><b>第1層</b>物理層</strong>０と１を電気や光、電波で伝えます。</li>
-                          </ol>
-                          <p>↑ 掲示板のサーバーでは第１層から第７層へ。しばらくして、掲示板をのぞくと……</p>
-                          <div class="code-window">
+                          <div class="osi-console">
+                            <div class="osi-tools" hidden>
+                              <button class="retro-button" id="osi-send" type="button">
+                                <svg viewBox="0 0 20 16" aria-hidden="true">
+                                  <g id="osi-envelope" shape-rendering="crispEdges" stroke="#281900">
+                                    <path fill="var(--envelope, #ffcf53)" d="M1 2h18v12H1z"/>
+                                    <path fill="var(--paper, #fff1ab)" d="M1 14l9-7 9 7Z"/>
+                                    <path fill="var(--flap, #fffef0)" d="M1 2l9 7 9-7Z"/>
+                                    <path fill="#cf3030" stroke="none" d="M8 7h4v3H8z"/>
+                                  </g>
+                                </svg>
+                                <span>送信</span>
+                              </button>
+                              <button class="retro-button" id="osi-step" type="button" hidden>次へ</button>
+                              <span role="status" aria-atomic="true">ポチッと押すと、７層をひと往復！</span>
+                            </div>
+                            <p id="osi-down">↓［送信］をポチッ。第７層から第１層へ。</p>
+                            <div class="osi-trip osi-nodes" aria-hidden="true">
+                              <span class="osi-pc">
+                                <svg viewBox="0 0 42 36" shape-rendering="crispEdges">
+                                  <path fill="#55596b" d="M6 4h31v24H6zM3 28h36v6H3z"/>
+                                  <path fill="#eeeada" d="M4 1h31v24H4zM1 26h36v6H1z"/>
+                                  <path fill="#a69f99" d="M33 3h2v22H5v-2h28zM3 30h34v2H3z"/>
+                                  <path fill="#122341" stroke="#8a8c94" d="M7 4h25v16H7z"/>
+                                  <path class="osi-screen" d="M10 13v-2h2V9h2v2h2v2h-2v-2h-2v2zm13 0v-2h2V9h2v2h2v2h-2v-2h-2v2zM17 15h5v1h-5z"/>
+                                  <path fill="#354058" d="M21 28h12v1H21zM28 21h4v1h-4z"/>
+                                  <path fill="#15841e" d="M5 27h3v2H5z"/>
+                                </svg>
+                                みけのパソコン
+                              </span>
+                              <span class="osi-server">
+                                <svg viewBox="0 0 42 36" shape-rendering="crispEdges">
+                                  <path fill="#525873" d="M8 3h29v31H8z"/>
+                                  <path fill="#eeeddf" d="M6 1h28v31H6z"/>
+                                  <path fill="#8e8e94" d="M32 2h2v30H7v-2h25z"/>
+                                  <path fill="#182c42" d="M9 4h21v6H9zM9 12h21v6H9zM9 20h21v6H9z"/>
+                                  <path class="osi-screen" d="M11 6h3v2h-3zM11 14h3v2h-3zM11 22h3v2h-3z"/>
+                                  <path fill="#ffb648" d="M16 6h2v2h-2zM16 14h2v2h-2zM16 22h2v2h-2z"/>
+                                  <path fill="#8d9db5" d="M21 6h7v1h-7zM21 14h7v1h-7zM21 22h7v1h-7z"/>
+                                </svg>
+                                掲示板サーバー
+                              </span>
+                            </div>
+                            <div class="osi-path">
+                              <ol class="osi-layers" reversed>
+                                <li><strong><b>第7層</b>アプリケーション層</strong><span>ブラウザが掲示板に投稿を依頼します。</span></li>
+                                <li><strong><b>第6層</b>プレゼンテーション層</strong><span>日本語も顔文字も、共通の形式で表します。</span></li>
+                                <li><strong><b>第5層</b>セッション層</strong><span>対話の開始・進行・終了を管理します。</span></li>
+                                <li><strong><b>第4層</b>トランスポート層</strong><span>TCPは再送で抜けを補い、順に届けます。</span></li>
+                                <li><strong><b>第3層</b>ネットワーク層</strong><span>宛先のIPアドレスをもとに経路を選びます。</span></li>
+                                <li><strong><b>第2層</b>データリンク層</strong><span>フレームにまとめ、隣の機器へ渡します。</span></li>
+                                <li><strong><b>第1層</b>物理層</strong><span>０と１を電気や光、電波で伝えます。</span></li>
+                              </ol>
+                              <div class="osi-trip osi-wire" aria-hidden="true">
+                                <div id="osi-mail">
+                                  <svg viewBox="0 0 20 16"><use href="#osi-envelope"/></svg>
+                                  <span></span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="osi-trip osi-info">
+                              <b></b><span></span>
+                              <div class="osi-meter" aria-hidden="true"></div>
+                            </div>
+                          </div>
+                          <p id="osi-up">↑ 掲示板のサーバーでは第１層から第７層へ。しばらくして、掲示板をのぞくと……</p>
+                          <div class="code-window" id="osi-reply">
                             <div class="code-title">★ ひとこと掲示板 ★<span>返信が１件あります</span></div>
                             <div class="osi-post">
                               <b>Re: ちょっと早いけど</b>　<span>投稿者：<strong>管理人</strong></span><br>
@@ -949,6 +1169,183 @@ model = AutoModel.from_pretrained(
       <div>Human signal online ●</div>
     </footer>
   </div>
+  <script>
+    (() => {
+      "use strict";
+
+      const board = document.getElementById("osi");
+      const find = selector => board.querySelector(selector);
+      const panel = find(".osi-console");
+      const send = find("#osi-send");
+      const step = find("#osi-step");
+      const status = find('[role="status"]');
+      const prompt = status.textContent;
+      const mail = find("#osi-mail");
+      const reply = find("#osi-reply");
+      const layers = [...board.querySelectorAll(".osi-layers li")];
+      const meter = find(".osi-meter");
+      const lights = Array.from({ length: layers.length * 2 }, () => meter.appendChild(document.createElement("i")));
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const receive = [
+        "掲示板に「よいお年を～(^^)/」が届きました！",
+        "共通の形式から、日本語と顔文字を読み取ります。",
+        "相手との対話の続きを受け取ります。",
+        "TCPがデータを元の順番にそろえます。",
+        "宛先のIPアドレスを確認します。",
+        "フレームを確かめ、中のデータを取り出します。",
+        "届いた信号を０と１に戻します。"
+      ];
+      layers.forEach((li, i) => {
+        li.dataset.label = (7 - i) + " " + li.querySelector("strong").lastChild.textContent;
+      });
+      mail.querySelector("span").textContent = find("#osi-greeting").textContent;
+
+      // One column per endpoint, seven layers and one connecting wire.
+      const route = [];
+      for (const back of [false, true]) {
+        const leg = back ? "back-" : "out-";
+        const from = back ? 1 : 0;
+        const to = 1 - from;
+        for (let y = 0; y < 7; y++) {
+          route.push({ phase: leg + "down", x: from, y, ms: 560 });
+        }
+        route.push({ phase: leg + "wire", x: from, y: 7, ms: 320 });
+        route.push({ phase: leg + "wire", x: to, y: 7, ms: 1000 });
+        for (let y = 6; y >= 0; y--) {
+          route.push({ phase: leg + "up", x: to, y, ms: y === 0 ? 900 : 560 });
+        }
+        if (!back) route.push({ phase: "reply", x: 1, y: 0, ms: 1450 });
+      }
+      const captions = {
+        "out-down": "投稿　みけから送信 ↓",
+        "out-wire": "みけ → 掲示板",
+        "out-up": "投稿　掲示板で受信 ↑",
+        "reply": "管理人が返信中…",
+        "back-down": "返信　掲示板から送信 ↓",
+        "back-wire": "掲示板 → みけ",
+        "back-up": "返信　みけが受信 ↑"
+      };
+      let index = -1, elapsed = 0, last = 0, request = 0, paused = false;
+
+      function showFrame(n) {
+        index = n;
+        const { phase, x, y } = route[n];
+        const back = phase.startsWith("back-");
+        const layer = layers[y];
+        board.classList.toggle("is-back", back);
+        board.classList.toggle("is-left", x === 0);
+        board.classList.toggle("is-right", x === 1);
+        layers.forEach(li => li.classList.toggle("is-current", li === layer));
+        const progress = y === 7 ? 7 : phase.endsWith("down") ? y + 1 : 14 - y;
+        lights.forEach((light, i) => light.classList.toggle("lit", i < progress));
+        if (board.dataset.phase !== phase) {
+          board.dataset.phase = phase;
+          status.textContent = captions[phase];
+        }
+        let title, note;
+        if (phase === "reply") {
+          title = "★ 掲示板に到着 ★";
+          note = "管理人「おっ、みけさんだ。お返事、お返事っと…」";
+        } else if (y === 7) {
+          title = back ? "← 返信を運んでいます" : "投稿を運んでいます →";
+          note = "０と１の信号が回線を渡ります。";
+        } else {
+          title = "第" + (7 - y) + "層　" + layer.querySelector("strong").lastChild.textContent;
+          note = phase.endsWith("up") ? receive[y] : layer.querySelector("span").textContent;
+          if (back && y === 0) note = x ? "掲示板が管理人の返信を送り出します。" : "みけさんのブラウザに返信が届きました！";
+        }
+        find(".osi-info b").textContent = title;
+        find(".osi-info span").textContent = note;
+      }
+
+      function position(progress) {
+        const a = route[Math.max(0, index - 1)], b = route[index];
+        const t = progress * progress * (3 - 2 * progress);
+        mail.style.left = (25 + 50 * (a.x + (b.x - a.x) * t)) + "%";
+        mail.style.top = (12.5 * (0.5 + a.y + (b.y - a.y) * t)) + "%";
+      }
+
+      function finish(delivered) {
+        cancelAnimationFrame(request);
+        index = -1;
+        paused = false;
+        board.classList.remove("is-running", "is-left", "is-right", "is-back");
+        board.dataset.phase = delivered ? "done" : "idle";
+        layers.forEach(li => li.classList.remove("is-current"));
+        reply.hidden = !delivered;
+        step.hidden = true;
+        send.querySelector("span").textContent = delivered ? "もう一度送信" : "送信";
+        status.textContent = delivered ? "おかえり！ 返信が届きました。" : prompt;
+      }
+
+      function tick(now) {
+        elapsed += Math.max(0, Math.min(100, now - last));
+        last = now;
+        const current = route[index];
+        if (elapsed >= current.ms) {
+          if (index + 1 === route.length) return finish(true);
+          elapsed -= current.ms;
+          showFrame(index + 1);
+        }
+        const duration = index && route[index].x !== route[index - 1].x ? 820 : 270;
+        position(Math.min(1, elapsed / duration));
+        request = requestAnimationFrame(tick);
+      }
+
+      function resume() {
+        paused = false;
+        step.hidden = true;
+        send.querySelector("span").textContent = "一時停止";
+        last = performance.now();
+        request = requestAnimationFrame(tick);
+      }
+
+      send.addEventListener("click", () => {
+        if (motion.matches) return finish(true);
+        if (index < 0) {
+          reply.hidden = true;
+          board.classList.add("is-running");
+          elapsed = 0;
+          showFrame(0);
+          position(1);
+          const box = panel.getBoundingClientRect();
+          if (box.top < 0 || box.bottom > innerHeight) {
+            panel.scrollIntoView({ block: "nearest", behavior: "instant" });
+          }
+          resume();
+        } else if (paused) {
+          resume();
+        } else {
+          cancelAnimationFrame(request);
+          paused = true;
+          step.hidden = false;
+          send.querySelector("span").textContent = "再開";
+        }
+      });
+      step.addEventListener("click", () => {
+        if (!paused) return;
+        if (index + 1 === route.length) {
+          finish(true);
+          send.focus({ preventScroll: true });
+          return;
+        }
+        showFrame(index + 1);
+        elapsed = route[index].ms;
+        position(1);
+      });
+      board.closest("details").addEventListener("toggle", event => {
+        if (!event.target.open && index >= 0) finish(false);
+      });
+      motion.addEventListener("change", () => {
+        if (motion.matches && index >= 0) finish(true);
+      });
+      find("#osi-down").hidden = true;
+      find("#osi-up").textContent = "送るときは第７層から第１層へ。受け取るときは第１層から第７層へ。";
+      find(".osi-tools").after(reply);
+      find(".osi-tools").hidden = false;
+      finish(false);
+    })();
+  </script>
   <script>
     (() => {
       "use strict";
